@@ -8,6 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
+  /* ============================================================
+     CATATAN CEPAT UNTUK EDIT NANTI:
+     - Warna utama  → cari ":root { ... }" (bagian --yellow, --blue, dll)
+     - Font         → cari "font-family" (Caveat = tulisan tangan judul)
+     - Ukuran HP    → cari "@media (max-width: 640px)"
+     - Tombol login → cari ".btn-login"
+     ============================================================ */
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { min-height: 100%; }
   body {
@@ -30,18 +38,19 @@
   }
   input, textarea { user-select: text; -webkit-user-select: text; }
 
+  /* PALET WARNA — ubah di sini kalau mau ganti tema */
   :root {
-    --ink: #1f2937;
-    --ink-soft: #4b5563;
+    --ink: #1f2937;         /* warna tinta utama */
+    --ink-soft: #4b5563;    /* tinta sekunder */
     --ink-faint: #9ca3af;
-    --paper: #fbf6e9;
-    --paper-card: #fffdf5;
-    --yellow: #ffd93d;
+    --paper: #fbf6e9;       /* warna kertas */
+    --paper-card: #fffdf5;  /* warna kartu */
+    --yellow: #ffd93d;      /* aksen utama (kuning stabilo) */
     --yellow-soft: #ffeaa0;
     --orange: #ff8a4c;
-    --red: #e63946;
-    --green: #2a9d8f;
-    --blue: #2563eb;
+    --red: #e63946;         /* untuk error / tombol berbahaya */
+    --green: #2a9d8f;       /* untuk sukses */
+    --blue: #2563eb;        /* aksen fokus */
     --blue-soft: #93c5fd;
   }
 
@@ -662,6 +671,26 @@
     50% { transform: scale(1.35); }
   }
 
+  /* ====== TOMBOL LAPORAN (di tab Tulis Laporan) ====== */
+  .report-btn {
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 20px;
+    font-family: 'Caveat', cursive;
+    font-size: 24px; font-weight: 700;
+    color: #1f2937;
+    background: #ffeaa0;
+    border: 2.5px solid #1f2937;
+    border-radius: 14px 50px 12px 50px / 50px 12px 50px 14px;
+    box-shadow: 3px 3px 0 #1f2937;
+    transition: all 0.15s ease;
+  }
+  .report-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #1f2937;
+    background: #ffd93d;
+  }
+
   /* ====== RESPONSIVE MOBILE ====== */
   @media (max-width: 640px) {
     #loginView { padding: 20px 14px; align-items: flex-start; padding-top: 32px; }
@@ -722,6 +751,8 @@
 
     .toast-wrap { top: 10px; right: 10px; left: 10px; }
     .toast { min-width: 0; max-width: none; font-size: 16px; }
+
+    .report-btn { font-size: 22px; padding: 12px 18px; }
   }
 
   @media (max-width: 360px) {
@@ -729,12 +760,15 @@
     .btn-login { font-size: 20px; }
     .tab { font-size: 17px; padding: 8px 12px; }
     .confirm-btn { font-size: 18px; }
+    .report-btn { font-size: 20px; padding: 10px 16px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ====== LOGIN VIEW ====== -->
+<!-- ============================================================
+     BAGIAN 1: LOGIN VIEW
+     ============================================================ -->
 <div id="loginView">
   <div class="login-card sketch-box">
     <div class="tape"></div>
@@ -750,6 +784,7 @@
       <div class="brand-subtitle">~ catat semua laporanmu di sini ~</div>
     </div>
 
+    <!-- Pesan error inline (bukan alert popup) -->
     <div class="error-note" id="errorBox">
       <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"/>
@@ -760,6 +795,7 @@
     </div>
 
     <form id="loginForm" autocomplete="off">
+      <!-- Kolom Nama + autocomplete dari Sheet "Data" -->
       <div class="field">
         <div class="field-label-row">
           <label for="nama">Nama</label>
@@ -784,6 +820,7 @@
         </div>
       </div>
 
+      <!-- Kolom Password -->
       <div class="field">
         <label for="password">Password</label>
         <div class="field-wrap">
@@ -812,7 +849,9 @@
   </div>
 </div>
 
-<!-- ====== SUCCESS OVERLAY ====== -->
+<!-- ============================================================
+     BAGIAN 2: OVERLAY SUKSES LOGIN
+     ============================================================ -->
 <div class="success-overlay" id="successOverlay">
   <div class="success-card sketch-box">
     <div class="success-stamp">
@@ -825,7 +864,9 @@
   </div>
 </div>
 
-<!-- ====== LOGOUT CONFIRM DIALOG ====== -->
+<!-- ============================================================
+     BAGIAN 3: DIALOG KONFIRMASI LOGOUT
+     ============================================================ -->
 <div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-card sketch-box">
     <div class="confirm-icon">
@@ -844,10 +885,14 @@
   </div>
 </div>
 
-<!-- ====== TOAST WRAP ====== -->
+<!-- ============================================================
+     BAGIAN 4: TOAST (notifikasi pojok kanan atas)
+     ============================================================ -->
 <div class="toast-wrap" id="toastWrap"></div>
 
-<!-- ====== APP VIEW ====== -->
+<!-- ============================================================
+     BAGIAN 5: APP VIEW (menu utama setelah login)
+     ============================================================ -->
 <div id="appView" class="hidden">
   <header class="topbar">
     <div class="topbar-left">
@@ -878,6 +923,7 @@
     </div>
   </header>
 
+  <!-- TAB MENU -->
   <nav class="tabs">
     <button class="tab active" data-tab="dashboard">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -905,6 +951,7 @@
   </nav>
 
   <main class="content">
+    <!-- TAB: DASHBOARD -->
     <section id="tab-dashboard">
       <div class="page-head">
         <h1 id="dashTitle">Dashboard</h1>
@@ -923,6 +970,7 @@
       </div>
     </section>
 
+    <!-- TAB: LIHAT LAPORAN -->
     <section id="tab-lihat" class="hidden">
       <div class="page-head">
         <h1>Lihat Laporan</h1>
@@ -941,55 +989,100 @@
       </div>
     </section>
 
+    <!-- TAB: TULIS LAPORAN
+         === UNTUK MENAMBAH JENIS LAPORAN LAIN, TINGGAL COPY <a class="report-btn"> DI BAWAH === -->
     <section id="tab-tulis" class="hidden">
-  <div class="page-head">
-    <h1>Tulis Laporan</h1>
-    <p>Pilih jenis laporan yang mau dibuat.</p>
-  </div>
+      <div class="page-head">
+        <h1>Tulis Laporan</h1>
+        <p>Pilih jenis laporan yang mau dibuat.</p>
+      </div>
 
-  <div class="placeholder-card" style="text-align:left;">
-    <a href="mutasi.html" style="text-decoration:none; display:inline-flex; align-items:center; gap:10px; padding:14px 20px; font-family:'Caveat', cursive; font-size:24px; font-weight:700; color:#1f2937; background:#ffeaa0; border:2.5px solid #1f2937; border-radius:14px 50px 12px 50px / 50px 12px 50px 14px; box-shadow:3px 3px 0 #1f2937;">
-      📋 Mutasi KSPT
-    </a>
-    <span class="badge" style="margin-top:16px;"><span class="badge-dot"></span>8 jenis laporan lain menyusul</span>
-  </div>
-</section>
+      <div class="placeholder-card" style="text-align:left;">
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+          <a href="mutasi.html" class="report-btn">📋 Mutasi KSPT</a>
+          <!-- CONTOH TAMBAHAN NANTI:
+          <a href="laporan2.html" class="report-btn">📋 Nama Laporan 2</a>
+          -->
+        </div>
+        <span class="badge" style="margin-top:18px;"><span class="badge-dot"></span>8 jenis laporan lain menyusul</span>
+      </div>
+    </section>
   </main>
 </div>
 
 <script>
+/* ============================================================================
+   ============================================================================
+   ⚠️  PANDUAN CEPAT SEBELUM MENGUBAH KODE  ⚠️
+   ============================================================================
+
+   1. GANTI URL APPS SCRIPT
+      Cari: const API_URL = '...'
+      Ganti isi string dengan URL /exec dari Deploy Apps Script Anda.
+      (Kalau URL berubah, cukup ubah DI SINI saja.)
+
+   2. MENAMBAH JENIS LAPORAN BARU
+      Lihat bagian <section id="tab-tulis"> di HTML di atas.
+      Copy baris:  <a href="mutasi.html" class="report-btn">📋 Mutasi KSPT</a>
+      Ganti href + teks labelnya. Selesai.
+
+   3. UBAH WARNA / TEMA
+      Ada di <style> → cari blok ":root { ... }"
+      Semua warna didefinisikan sebagai variabel di situ.
+
+   4. UBAH NAMA APLIKASI / BRANDING
+      Cari teks "Laporan Rutin KSPT" (muncul 3 tempat):
+        - <title> di <head>
+        - .brand-title di login
+        - .topbar-title di header app
+
+   5. MENAMBAH / MENGUBAH TAB MENU
+      Cari: <nav class="tabs">
+      Setiap tab = <button class="tab" data-tab="NAMA">...</button>
+      Lalu tambah <section id="tab-NAMA"> di bawah <main class="content">.
+      Jangan lupa update array ['dashboard','lihat','tulis'] di fungsi switchTab().
+
+   6. LOGOUT
+      Fungsi utama: doLogout() di bagian paling bawah script.
+
+   7. SESSION / LOGIN
+      Disimpan di sessionStorage dengan key 'kspt_user'.
+      Dibaca oleh: getSession().
+      Dihapus oleh: clearSession().
+
+   ============================================================================ */
+
 /* ============================================================
-   KONFIGURASI
+   KONFIGURASI UTAMA — GANTI URL DI SINI SAJA
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
 
 /* ============================================================
-   ELEMENTS
+   ELEMENTS (ambil referensi DOM sekali saja)
    ============================================================ */
-const loginView = document.getElementById('loginView');
-const appView = document.getElementById('appView');
-const form = document.getElementById('loginForm');
-const namaInput = document.getElementById('nama');
-const passwordInput = document.getElementById('password');
-const btnLogin = document.getElementById('btnLogin');
-const errorBox = document.getElementById('errorBox');
-const errorText = document.getElementById('errorText');
-const togglePw = document.getElementById('togglePw');
-const eyeIcon = document.getElementById('eyeIcon');
+const loginView      = document.getElementById('loginView');
+const appView        = document.getElementById('appView');
+const form           = document.getElementById('loginForm');
+const namaInput      = document.getElementById('nama');
+const passwordInput  = document.getElementById('password');
+const btnLogin       = document.getElementById('btnLogin');
+const errorBox       = document.getElementById('errorBox');
+const errorText      = document.getElementById('errorText');
+const togglePw       = document.getElementById('togglePw');
+const eyeIcon        = document.getElementById('eyeIcon');
 const successOverlay = document.getElementById('successOverlay');
-const welcomeText = document.getElementById('welcomeText');
-const userAvatar = document.getElementById('userAvatar');
-const userName = document.getElementById('userName');
-const dashTitle = document.getElementById('dashTitle');
-const inlineName = document.getElementById('inlineName');
-const btnLogout = document.getElementById('btnLogout');
-const tabs = document.querySelectorAll('.tab');
-const toastWrap = document.getElementById('toastWrap');
-const acDropdown = document.getElementById('acDropdown');
+const welcomeText    = document.getElementById('welcomeText');
+const userAvatar     = document.getElementById('userAvatar');
+const userName       = document.getElementById('userName');
+const dashTitle      = document.getElementById('dashTitle');
+const btnLogout      = document.getElementById('btnLogout');
+const tabs           = document.querySelectorAll('.tab');
+const toastWrap      = document.getElementById('toastWrap');
+const acDropdown     = document.getElementById('acDropdown');
 const btnRefreshNames = document.getElementById('btnRefreshNames');
 const confirmOverlay = document.getElementById('confirmOverlay');
 const btnCancelLogout = document.getElementById('btnCancelLogout');
-const btnOkLogout = document.getElementById('btnOkLogout');
+const btnOkLogout    = document.getElementById('btnOkLogout');
 
 /* State autocomplete */
 let allNames = [];
@@ -997,7 +1090,7 @@ let acActiveIndex = -1;
 let acVisible = false;
 
 /* ============================================================
-   TOGGLE PASSWORD
+   TOGGLE PASSWORD (ikon mata)
    ============================================================ */
 togglePw.addEventListener('click', () => {
   const isHidden = passwordInput.type === 'password';
@@ -1008,13 +1101,14 @@ togglePw.addEventListener('click', () => {
 });
 
 /* ============================================================
-   TOAST
+   TOAST — notifikasi pojok kanan atas
+   Panggil: showToast('Pesan', 'success'|'info'|'warn')
    ============================================================ */
 function showToast(message, type = 'success', duration = 2600) {
   const icons = {
     success: '<polyline points="20 6 9 17 4 12"/>',
-    info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
-    warn: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+    info:    '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    warn:    '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
   };
   const toast = document.createElement('div');
   toast.className = 'toast ' + type;
@@ -1033,7 +1127,7 @@ function showToast(message, type = 'success', duration = 2600) {
 }
 
 /* ============================================================
-   HELPERS
+   HELPERS LOGIN
    ============================================================ */
 function showError(msg) {
   errorText.textContent = msg;
@@ -1049,7 +1143,8 @@ function setLoading(on) {
 }
 
 /* ============================================================
-   SESSION
+   SESSION — simpan user login di sessionStorage
+   Key: 'kspt_user'  →  { nama: 'Awaluddin' }
    ============================================================ */
 function getSession() {
   try {
@@ -1061,7 +1156,7 @@ function setSession(user) { sessionStorage.setItem('kspt_user', JSON.stringify(u
 function clearSession() { sessionStorage.removeItem('kspt_user'); }
 
 /* ============================================================
-   AUTOCOMPLETE LOGIC
+   AUTOCOMPLETE — daftar nama dari Sheet "Data"
    ============================================================ */
 async function loadNames(showToastOnError = false) {
   btnRefreshNames.classList.add('spinning');
@@ -1087,9 +1182,7 @@ async function loadNames(showToastOnError = false) {
 function renderAutocomplete(query) {
   const q = (query || '').trim().toLowerCase();
   let filtered = allNames;
-  if (q) {
-    filtered = allNames.filter(n => n.toLowerCase().includes(q));
-  }
+  if (q) filtered = allNames.filter(n => n.toLowerCase().includes(q));
 
   acActiveIndex = -1;
 
@@ -1100,23 +1193,15 @@ function renderAutocomplete(query) {
   }
 
   acDropdown.innerHTML = '';
-  filtered.forEach((name, idx) => {
+  filtered.forEach((name) => {
     const item = document.createElement('div');
     item.className = 'ac-item';
-    item.dataset.index = idx;
     item.innerHTML = `
       <div class="ac-item-avatar">${escapeHtml(name.charAt(0).toUpperCase())}</div>
       <div class="ac-item-name">${highlightMatch(name, q)}</div>
       <div class="ac-item-arrow">→</div>
     `;
-    // pakai mousedown agar tidak hilang karena blur
-    item.addEventListener('mousedown', (e) => {
-      e.preventDefault();
-      selectName(name);
-    });
-    item.addEventListener('touchstart', (e) => {
-      // cukup biarkan click tetap jalan; mousedown juga akan trigger di mobile modern
-    }, { passive: true });
+    item.addEventListener('mousedown', (e) => { e.preventDefault(); selectName(name); });
     acDropdown.appendChild(item);
   });
   showAc();
@@ -1128,8 +1213,8 @@ function highlightMatch(name, q) {
   const idx = lower.indexOf(q);
   if (idx === -1) return escapeHtml(name);
   const before = name.slice(0, idx);
-  const match = name.slice(idx, idx + q.length);
-  const after = name.slice(idx + q.length);
+  const match  = name.slice(idx, idx + q.length);
+  const after  = name.slice(idx + q.length);
   return `${escapeHtml(before)}<mark style="background: var(--yellow); padding: 0 2px; border-radius: 3px;">${escapeHtml(match)}</mark>${escapeHtml(after)}`;
 }
 
@@ -1139,15 +1224,8 @@ function escapeHtml(s) {
   }[c]));
 }
 
-function showAc() {
-  acDropdown.classList.add('show');
-  acVisible = true;
-}
-function hideAc() {
-  acDropdown.classList.remove('show');
-  acVisible = false;
-  acActiveIndex = -1;
-}
+function showAc() { acDropdown.classList.add('show'); acVisible = true; }
+function hideAc() { acDropdown.classList.remove('show'); acVisible = false; acActiveIndex = -1; }
 
 function selectName(name) {
   namaInput.value = name;
@@ -1156,16 +1234,9 @@ function selectName(name) {
   passwordInput.focus();
 }
 
-/* ============================================================
-   EVENT AUTOCOMPLETE
-   ============================================================ */
-namaInput.addEventListener('focus', () => {
-  renderAutocomplete(namaInput.value);
-});
-namaInput.addEventListener('input', () => {
-  renderAutocomplete(namaInput.value);
-  hideError();
-});
+/* Event autocomplete */
+namaInput.addEventListener('focus', () => renderAutocomplete(namaInput.value));
+namaInput.addEventListener('input', () => { renderAutocomplete(namaInput.value); hideError(); });
 
 namaInput.addEventListener('keydown', (e) => {
   if (!acVisible) {
@@ -1173,10 +1244,7 @@ namaInput.addEventListener('keydown', (e) => {
     return;
   }
   const items = acDropdown.querySelectorAll('.ac-item');
-  if (!items.length) {
-    if (e.key === 'Escape') hideAc();
-    return;
-  }
+  if (!items.length) { if (e.key === 'Escape') hideAc(); return; }
 
   if (e.key === 'ArrowDown') {
     e.preventDefault();
@@ -1189,8 +1257,7 @@ namaInput.addEventListener('keydown', (e) => {
   } else if (e.key === 'Enter') {
     if (acActiveIndex >= 0 && items[acActiveIndex]) {
       e.preventDefault();
-      const name = items[acActiveIndex].querySelector('.ac-item-name').textContent;
-      selectName(name);
+      selectName(items[acActiveIndex].querySelector('.ac-item-name').textContent);
     }
   } else if (e.key === 'Escape') {
     hideAc();
@@ -1203,19 +1270,16 @@ function updateActive(items) {
   if (active) active.scrollIntoView({ block: 'nearest' });
 }
 
-/* Tutup dropdown kalau klik di luar */
+/* Tutup dropdown saat klik di luar / pindah ke password */
 document.addEventListener('mousedown', (e) => {
   if (!acVisible) return;
   const wrap = namaInput.closest('.field-wrap');
   if (wrap && !wrap.contains(e.target)) hideAc();
 });
-/* Tutup juga saat pindah fokus ke password */
 passwordInput.addEventListener('focus', () => hideAc());
 
 btnRefreshNames.addEventListener('click', () => {
-  loadNames(true).then(() => {
-    if (acVisible) renderAutocomplete(namaInput.value);
-  });
+  loadNames(true).then(() => { if (acVisible) renderAutocomplete(namaInput.value); });
 });
 
 /* ============================================================
@@ -1226,7 +1290,7 @@ form.addEventListener('submit', async (e) => {
   hideError();
   hideAc();
 
-  const nama = namaInput.value.trim();
+  const nama     = namaInput.value.trim();
   const password = passwordInput.value.trim();
 
   if (!nama || !password) {
@@ -1265,26 +1329,34 @@ form.addEventListener('submit', async (e) => {
 });
 
 /* ============================================================
-   ENTER APP
+   ENTER APP — dipanggil setelah login sukses / sesi ditemukan
+   ⚠️ JANGAN hapus try/catch — biar error tidak mematikan semua event
    ============================================================ */
 function enterApp(user) {
-  userName.textContent = user.nama;
-  userAvatar.textContent = user.nama.charAt(0).toUpperCase();
-  dashTitle.textContent = `Halo, ${user.nama} 👋`;
-  inlineName.textContent = user.nama;
+  try {
+    userName.textContent   = user.nama;
+    userAvatar.textContent = user.nama.charAt(0).toUpperCase();
+    dashTitle.textContent  = `Halo, ${user.nama} 👋`;
 
-  loginView.classList.add('hidden');
-  appView.classList.remove('hidden');
+    loginView.classList.add('hidden');
+    appView.classList.remove('hidden');
 
-  namaInput.value = '';
-  passwordInput.value = '';
-  hideAc();
-  setLoading(false);
-  switchTab('dashboard');
+    namaInput.value     = '';
+    passwordInput.value = '';
+    hideAc();
+    setLoading(false);
+    switchTab('dashboard');
+  } catch (err) {
+    console.error('Gagal masuk ke app:', err);
+    // Fallback minimal: pastikan appView tetap tampil
+    loginView.classList.add('hidden');
+    appView.classList.remove('hidden');
+  }
 }
 
 /* ============================================================
-   TABS
+   TABS — pindah antar tab Dashboard / Lihat / Tulis
+   Kalau tambah tab baru: tambahkan juga nama-nya di array di bawah
    ============================================================ */
 function switchTab(name) {
   tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
@@ -1296,14 +1368,10 @@ function switchTab(name) {
 tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
 /* ============================================================
-   LOGOUT
+   LOGOUT — dialog konfirmasi (Batal / Ya, Keluar)
    ============================================================ */
-btnLogout.addEventListener('click', () => {
-  confirmOverlay.classList.add('show');
-});
-btnCancelLogout.addEventListener('click', () => {
-  confirmOverlay.classList.remove('show');
-});
+btnLogout.addEventListener('click', () => confirmOverlay.classList.add('show'));
+btnCancelLogout.addEventListener('click', () => confirmOverlay.classList.remove('show'));
 btnOkLogout.addEventListener('click', () => {
   confirmOverlay.classList.remove('show');
   doLogout();
@@ -1325,10 +1393,10 @@ function doLogout() {
 }
 
 /* ============================================================
-   INIT
+   INIT — jalan saat halaman pertama dibuka
    ============================================================ */
 (function init() {
-  loadNames(); // siapkan data di background — tidak ditampilkan
+  loadNames(); // preload daftar nama (background)
   const user = getSession();
   if (user && user.nama) enterApp(user);
 })();
