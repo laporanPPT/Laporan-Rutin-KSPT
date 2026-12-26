@@ -412,7 +412,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-size: 8px; text-align: center; color: #0b3b6f;
   font-weight: 600; line-height: 1.15;
 }
-.doc-logo img { width: 90px; max-height: 50px; object-fit: contain; margin-bottom: 2px; }
+.doc-logo img {
+  width: 90px;
+  max-height: 50px;
+  object-fit: contain;
+  margin-bottom: 2px;
+  mix-blend-mode: multiply;   /* trik: latar putih/hitam jadi "menyatu" dengan kertas */
+}
 .doc-title { text-align: center; }
 .doc-title .t1 { font-size: 12px; letter-spacing: 1px; font-weight: 700; }
 .doc-title .t2 { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; margin-top: 4px; }
