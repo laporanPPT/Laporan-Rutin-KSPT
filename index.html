@@ -11,12 +11,11 @@
 /* ============================================================
    📘 PANDUAN EDIT CEPAT (index.html)
    ------------------------------------------------------------
-   • Warna utama    → cari ":root { ... }" di bawah
-   • Font judul     → 'Caveat'  |  Font isi → 'Patrick Hand'
-   • Tombol login   → cari ".btn-login"
-   • Kartu login    → cari ".login-card"
-   • Ukuran HP      → cari "@media (max-width: 640px)"
-   • Tombol laporan → cari ".report-btn"
+   • URL Apps Script  → cari "const API_URL"
+   • Warna utama      → cari ":root {"
+   • Tombol laporan   → cari "<a class=\"report-btn\""
+   • Filter laporan   → cari "<section id=\"tab-lihat\""
+   • Ukuran HP        → cari "@media (max-width: 640px)"
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,9 +36,9 @@ body {
   min-height: 100vh;
   position: relative;
 }
-input, textarea { user-select: text; -webkit-user-select: text; }
+input, textarea, select { user-select: text; -webkit-user-select: text; font-family: inherit; }
 
-/* === PALET WARNA — ubah di sini kalau mau ganti tema === */
+/* PALET WARNA */
 :root {
   --ink: #1f2937;
   --ink-soft: #4b5563;
@@ -57,7 +56,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 
 .hidden { display: none !important; }
 
-/* === Kartu sketsa (border aneh ala gambar tangan) === */
+/* Kartu sketsa */
 .sketch-box {
   background: var(--paper-card);
   border: 2.5px solid var(--ink);
@@ -106,8 +105,9 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   border-radius: 50% 45% 55% 50% / 50% 55% 45% 50%;
   box-shadow: 3px 3px 0 var(--ink);
   transform: rotate(-4deg); margin-bottom: 4px;
+  overflow: hidden;
 }
-.brand-logo svg { width: 32px; height: 32px; stroke: var(--ink); stroke-width: 2.5; }
+.brand-logo img { width: 100%; height: 100%; object-fit: contain; }
 .brand-title {
   font-family: 'Caveat', cursive;
   font-size: 34px; font-weight: 700;
@@ -115,7 +115,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 }
 .brand-subtitle { font-size: 15px; color: var(--ink-soft); font-style: italic; }
 
-/* === Form field === */
+/* Form field */
 .field { position: relative; margin-bottom: 20px; }
 .field-label-row {
   display: flex; align-items: center; justify-content: space-between;
@@ -135,8 +135,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   color: var(--ink-soft); background: transparent;
   border: 1.5px solid var(--ink-soft);
   border-radius: 8px 18px 8px 18px;
-  cursor: pointer;
-  transition: all 0.15s ease; margin-bottom: 2px;
+  cursor: pointer; transition: all 0.15s ease; margin-bottom: 2px;
 }
 .btn-refresh-names:hover { color: var(--ink); border-color: var(--ink); background: var(--yellow-soft); }
 .btn-refresh-names svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.5; }
@@ -159,22 +158,17 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .underline-accent {
   position: absolute; left: 0; right: 0; bottom: 0;
   height: 4px; background: var(--yellow);
-  border-radius: 4px;
-  transform: scaleX(0); transform-origin: left;
-  transition: transform 0.3s ease;
-  pointer-events: none; opacity: 0.8;
+  border-radius: 4px; transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease; pointer-events: none; opacity: 0.8;
 }
 .field-icon {
-  position: absolute; left: 6px; top: 50%;
-  transform: translateY(-50%);
-  width: 22px; height: 22px;
-  stroke: var(--ink-soft); pointer-events: none;
+  position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; stroke: var(--ink-soft); pointer-events: none;
   transition: stroke 0.2s ease;
 }
 .field input:focus ~ .field-icon { stroke: var(--blue); }
 .toggle-pw {
-  position: absolute; right: 2px; top: 50%;
-  transform: translateY(-50%);
+  position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
   width: 40px; height: 40px;
   display: grid; place-items: center;
   background: transparent; border: 2px solid transparent;
@@ -185,7 +179,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .toggle-pw:hover { color: var(--ink); border-color: var(--ink); }
 .toggle-pw svg { width: 20px; height: 20px; }
 
-/* === Autocomplete dropdown (pilih nama) === */
+/* Autocomplete dropdown */
 .autocomplete-dropdown {
   position: absolute; left: 0; right: 0; top: 100%;
   margin-top: 4px; z-index: 30;
@@ -211,8 +205,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   font-family: 'Caveat', cursive; font-size: 20px; font-weight: 600;
   color: var(--ink); cursor: pointer;
   border-bottom: 1.5px dashed rgba(31,41,55,0.2);
-  transition: background 0.1s ease;
-  min-height: 46px;
+  transition: background 0.1s ease; min-height: 46px;
 }
 .ac-item:last-child { border-bottom: none; }
 .ac-item:hover, .ac-item.active { background: var(--yellow-soft); }
@@ -230,7 +223,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   color: var(--ink-soft); font-style: italic;
 }
 
-/* === Tombol login === */
+/* Tombol login */
 .btn-login {
   width: 100%; height: 56px; margin-top: 6px;
   font-family: 'Caveat', cursive;
@@ -239,8 +232,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   border: 2.5px solid var(--ink);
   border-radius: 250px 18px 240px 18px / 18px 240px 18px 250px;
   box-shadow: 4px 4px 0 var(--ink);
-  cursor: pointer;
-  transition: all 0.15s ease;
+  cursor: pointer; transition: all 0.15s ease;
   position: relative;
   display: flex; align-items: center; justify-content: center; gap: 8px;
 }
@@ -252,8 +244,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   border: 3px solid rgba(31,41,55,0.25);
   border-top-color: var(--ink);
   border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-  display: none;
+  animation: spin 0.7s linear infinite; display: none;
 }
 .btn-login.loading .spinner { display: block; }
 
@@ -263,7 +254,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   color: var(--ink-soft); transform: rotate(-0.5deg);
 }
 
-/* === Inline error (bukan popup) === */
+/* Inline error */
 .error-note {
   display: none; align-items: flex-start; gap: 10px;
   padding: 12px 14px; margin-bottom: 18px;
@@ -284,7 +275,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   80% { transform: rotate(0deg) translateX(4px); }
 }
 
-/* === Overlay sukses login === */
+/* Overlay sukses login */
 .success-overlay {
   position: fixed; inset: 0; z-index: 50;
   display: none; align-items: center; justify-content: center;
@@ -324,7 +315,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 }
 .success-card p { font-size: 17px; color: var(--ink-soft); font-style: italic; }
 
-/* === Dialog konfirmasi logout === */
+/* Dialog konfirmasi logout */
 .confirm-overlay {
   position: fixed; inset: 0; z-index: 80;
   display: none; align-items: center; justify-content: center;
@@ -334,8 +325,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .confirm-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
 .confirm-card {
   width: 100%; max-width: 380px;
-  padding: 32px 28px 24px;
-  text-align: center;
+  padding: 32px 28px 24px; text-align: center;
   transform: rotate(-1.2deg);
   animation: confirmPop 0.45s cubic-bezier(0.34,1.56,0.64,1);
 }
@@ -349,8 +339,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   border-radius: 50% 46% 54% 50% / 50% 52% 48% 50%;
   background: var(--orange);
   border: 3px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  transform: rotate(-4deg);
+  box-shadow: 4px 4px 0 var(--ink); transform: rotate(-4deg);
 }
 .confirm-icon svg { width: 38px; height: 38px; stroke: var(--ink); stroke-width: 2.8; }
 .confirm-title {
@@ -364,8 +353,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   flex: 1; min-height: 48px; padding: 10px 18px;
   font-family: 'Caveat', cursive;
   font-size: 22px; font-weight: 700; cursor: pointer;
-  border: 2.5px solid var(--ink);
-  transition: all 0.15s ease;
+  border: 2.5px solid var(--ink); transition: all 0.15s ease;
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
 .confirm-btn.cancel {
@@ -382,7 +370,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .confirm-btn.ok:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
 .confirm-btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
 
-/* === Toast notifikasi === */
+/* Toast */
 .toast-wrap {
   position: fixed; top: 18px; right: 18px; z-index: 100;
   display: flex; flex-direction: column; gap: 12px; pointer-events: none;
@@ -419,7 +407,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .toast.warn .toast-icon { background: var(--orange); }
 
 /* ============================================================
-   APP VIEW (menu utama setelah login)
+   APP VIEW
    ============================================================ */
 #appView { min-height: 100vh; display: flex; flex-direction: column; }
 
@@ -439,9 +427,9 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   border: 2.5px solid var(--ink);
   border-radius: 50% 45% 55% 50%;
   box-shadow: 2px 2px 0 var(--ink);
-  flex-shrink: 0;
+  flex-shrink: 0; overflow: hidden;
 }
-.topbar-logo svg { width: 22px; height: 22px; stroke: var(--ink); stroke-width: 2.5; }
+.topbar-logo img { width: 100%; height: 100%; object-fit: contain; }
 .topbar-title {
   font-family: 'Caveat', cursive;
   font-size: 24px; font-weight: 700; color: var(--ink);
@@ -491,7 +479,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .btn-logout:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
 .btn-logout svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 2.5; transition: stroke 0.15s; }
 
-/* === Tab menu === */
+/* Tab menu */
 .tabs {
   display: flex; gap: 10px;
   padding: 16px 22px;
@@ -515,7 +503,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .tab.active { background: var(--yellow); transform: rotate(0deg) translateY(2px); box-shadow: 1px 1px 0 var(--ink); }
 .tab svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 2.3; }
 
-/* === Konten === */
+/* Konten */
 .content {
   flex: 1; padding: 28px 22px 48px;
   max-width: 1100px; width: 100%; margin: 0 auto;
@@ -579,7 +567,110 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   50% { transform: scale(1.35); }
 }
 
-/* === Tombol pilih jenis laporan === */
+/* === FILTER & DAFTAR LAPORAN (tab Lihat Laporan) === */
+.report-filter {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  padding: 16px; margin-bottom: 20px;
+  background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px 6px 20px 6px / 6px 20px 6px 18px;
+  box-shadow: 4px 5px 0 rgba(31,41,55,0.9);
+  align-items: flex-end;
+}
+.filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 140px; flex: 1; }
+.filter-field label {
+  font-family: 'Caveat', cursive; font-size: 18px; font-weight: 600; color: var(--ink);
+}
+.filter-field input,
+.filter-field select {
+  padding: 8px 12px;
+  font-family: 'Patrick Hand', cursive; font-size: 16px;
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 10px 20px 10px 20px; outline: none;
+}
+.filter-field input:focus,
+.filter-field select:focus {
+  border-color: var(--blue); background: #fff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+.report-btn-clear {
+  min-height: 44px; padding: 8px 16px;
+  font-family: 'Caveat', cursive; font-size: 19px; font-weight: 700;
+  color: var(--ink); background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 40px 14px 40px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer; transition: all 0.15s ease;
+}
+.report-btn-clear:hover { background: var(--yellow); transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
+
+.report-list { display: flex; flex-direction: column; gap: 16px; }
+.report-empty {
+  padding: 32px 20px; text-align: center;
+  font-family: 'Caveat', cursive; font-size: 20px;
+  color: var(--ink-soft); font-style: italic;
+  background: var(--paper-card);
+  border: 2.5px dashed var(--ink-soft);
+  border-radius: 18px;
+}
+.report-item {
+  background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px 6px 20px 6px / 6px 20px 6px 18px;
+  box-shadow: 4px 5px 0 rgba(31,41,55,0.9);
+  padding: 16px 18px;
+  transition: all 0.15s ease;
+}
+.report-item:hover {
+  transform: translate(-2px,-2px);
+  box-shadow: 6px 7px 0 rgba(31,41,55,0.9);
+}
+.report-item-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-bottom: 10px;
+}
+.report-item-title {
+  font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700;
+  color: var(--ink); flex: 1;
+}
+.report-pill {
+  padding: 3px 10px;
+  font-family: 'Caveat', cursive; font-size: 16px; font-weight: 700;
+  background: var(--yellow-soft);
+  border: 2px solid var(--ink); border-radius: 999px;
+  color: var(--ink);
+}
+.report-pill.blue { background: var(--blue-soft); }
+.report-item-body {
+  font-family: 'Patrick Hand', cursive; font-size: 15px;
+  color: var(--ink-soft); line-height: 1.5;
+}
+.report-item-body b { color: var(--ink); }
+.report-item-preview {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 12px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  max-height: 180px; overflow-y: auto;
+}
+.report-item-btn {
+  margin-top: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  font-family: 'Caveat', cursive; font-size: 18px; font-weight: 700;
+  color: var(--ink); background: var(--yellow);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px 40px 12px 40px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer; transition: all 0.15s ease;
+}
+.report-item-btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
+
+/* Tombol pilih jenis laporan */
 .report-btn {
   text-decoration: none;
   display: inline-flex; align-items: center; gap: 10px;
@@ -607,7 +698,6 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   .brand-title { font-size: 28px; }
   .brand-subtitle { font-size: 14px; }
   .brand-logo { width: 56px; height: 56px; }
-  .brand-logo svg { width: 28px; height: 28px; }
 
   .field label { font-size: 19px; }
   .field input { height: 48px; font-size: 17px; padding: 0 42px 0 42px; }
@@ -635,7 +725,6 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 
   .topbar { padding: 10px 14px; gap: 8px; }
   .topbar-logo { width: 38px; height: 38px; }
-  .topbar-logo svg { width: 20px; height: 20px; }
   .topbar-title { font-size: 20px; }
   .topbar-title small { font-size: 11px; }
   .user-name { display: none; }
@@ -660,6 +749,12 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   .toast { min-width: 0; max-width: none; font-size: 16px; }
 
   .report-btn { font-size: 22px; padding: 12px 18px; }
+
+  /* Filter laporan di HP */
+  .report-filter { padding: 12px; gap: 10px; }
+  .filter-field { min-width: 100%; }
+  .report-btn-clear { width: 100%; justify-content: center; }
+  .report-item-title { font-size: 20px; }
 }
 
 @media (max-width: 360px) {
@@ -682,16 +777,16 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 
     <div class="brand">
       <div class="brand-logo">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 12l2 2 4-4"/>
-          <circle cx="12" cy="12" r="9"/>
-        </svg>
+        <img
+          src="https://drive.google.com/uc?export=view&id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc"
+          alt="Logo"
+          onerror="this.style.display='none'; this.parentNode.innerHTML='<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'#1f2937\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M9 12l2 2 4-4\'/><circle cx=\'12\' cy=\'12\' r=\'9\'/></svg>';"
+        />
       </div>
       <div class="brand-title">Laporan Rutin KSPT</div>
       <div class="brand-subtitle">~ catat semua laporanmu di sini ~</div>
     </div>
 
-    <!-- Error inline (bukan popup) -->
     <div class="error-note" id="errorBox">
       <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"/>
@@ -702,7 +797,6 @@ input, textarea { user-select: text; -webkit-user-select: text; }
     </div>
 
     <form id="loginForm" autocomplete="off">
-      <!-- Nama + autocomplete dari Sheet "Data" -->
       <div class="field">
         <div class="field-label-row">
           <label for="nama">Nama</label>
@@ -726,7 +820,6 @@ input, textarea { user-select: text; -webkit-user-select: text; }
         </div>
       </div>
 
-      <!-- Password -->
       <div class="field">
         <label for="password">Password</label>
         <div class="field-wrap">
@@ -803,10 +896,11 @@ input, textarea { user-select: text; -webkit-user-select: text; }
   <header class="topbar">
     <div class="topbar-left">
       <div class="topbar-logo">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 12l2 2 4-4"/>
-          <circle cx="12" cy="12" r="9"/>
-        </svg>
+        <img
+          src="https://drive.google.com/uc?export=view&id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc"
+          alt="Logo"
+          onerror="this.style.display='none'"
+        />
       </div>
       <div class="topbar-title">
         Laporan Rutin KSPT
@@ -879,23 +973,39 @@ input, textarea { user-select: text; -webkit-user-select: text; }
     <section id="tab-lihat" class="hidden">
       <div class="page-head">
         <h1>Lihat Laporan</h1>
-        <p>Telusuri dan filter laporan yang sudah dibuat.</p>
+        <p>Semua laporan Mutasi KSPT yang sudah dikirim.</p>
       </div>
-      <div class="placeholder-card">
-        <div class="placeholder-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
+
+      <div class="report-filter">
+        <div class="filter-field">
+          <label for="filterTanggal">Tanggal</label>
+          <input type="date" id="filterTanggal" />
         </div>
-        <h2>Daftar laporan segera hadir</h2>
-        <p>Nanti di sini akan ada tabel laporan dengan filter tanggal, jenis laporan, dan pencarian.</p>
-        <span class="badge"><span class="badge-dot"></span>Menunggu konfigurasi sheet laporan</span>
+        <div class="filter-field">
+          <label for="filterShift">Shift</label>
+          <select id="filterShift">
+            <option value="">Semua Shift</option>
+            <option value="Shift 1">Shift 1</option>
+            <option value="Shift 2">Shift 2</option>
+            <option value="Shift 3">Shift 3</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterGerbang">Gerbang</label>
+          <select id="filterGerbang">
+            <option value="">Semua Gerbang</option>
+          </select>
+        </div>
+        <button type="button" class="report-btn-clear" id="btnResetFilter">🔄 Reset</button>
+      </div>
+
+      <div class="report-list" id="reportList">
+        <div class="report-empty">Memuat laporan...</div>
       </div>
     </section>
 
     <!-- TAB: TULIS LAPORAN
-         ==== UNTUK MENAMBAH LAPORAN BARU: copy baris <a class="report-btn"> ==== -->
+         ==== TAMBAH LAPORAN BARU: copy <a class="report-btn"> ==== -->
     <section id="tab-tulis" class="hidden">
       <div class="page-head">
         <h1>Tulis Laporan</h1>
@@ -905,7 +1015,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
       <div class="placeholder-card" style="text-align:left;">
         <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
           <a href="mutasi.html" class="report-btn">📋 Mutasi KSPT</a>
-          <!-- CONTOH TAMBAHAN NANTI:
+          <!-- CONTOH:
           <a href="laporan2.html" class="report-btn">📋 Nama Laporan 2</a>
           -->
         </div>
@@ -922,7 +1032,6 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 
    1. GANTI URL APPS SCRIPT
       Cari: const API_URL = '...'
-      Ganti isi string dengan URL /exec dari Deploy Apps Script.
 
    2. MENAMBAH JENIS LAPORAN BARU
       Di HTML, cari <section id="tab-tulis">.
@@ -931,26 +1040,30 @@ input, textarea { user-select: text; -webkit-user-select: text; }
    3. UBAH WARNA / TEMA
       Ada di <style> → cari ":root { ... }"
 
-   4. UBAH NAMA APLIKASI / BRANDING
-      Cari "Laporan Rutin KSPT" (muncul 3 tempat: <title>, .brand-title, .topbar-title)
+   4. UBAH NAMA APLIKASI
+      Cari "Laporan Rutin KSPT"
 
-   5. MENAMBAH / MENGUBAH TAB MENU
-      Cari <nav class="tabs">.
-      Tambah <button class="tab" data-tab="NAMA">.
-      Tambah <section id="tab-NAMA"> di bawah <main class="content">.
-      Update array ['dashboard','lihat','tulis'] di switchTab().
+   5. TAMBAH TAB MENU
+      Tambah <button class="tab" data-tab="NAMA"> di <nav class="tabs">
+      Tambah <section id="tab-NAMA"> di bawah <main class="content">
+      Update array ['dashboard','lihat','tulis'] di switchTab()
 
    6. LOGOUT
-      Fungsi utama: doLogout().
+      Fungsi utama: doLogout()
 
    7. SESSION
-      Disimpan di sessionStorage key 'kspt_user' → { nama: '...' }
-      Dibaca: getSession() | Ditulis: setSession() | Dihapus: clearSession()
+      sessionStorage key 'kspt_user' → { nama: '...' }
+
+   8. LIHAT LAPORAN
+      Filter: #filterTanggal, #filterShift, #filterGerbang
+      Daftar: #reportList
+      Fungsi: loadLaporanList()
+      Klik "Lihat Detail" → buka mutasi.html?view=ID
 
    ============================================================================ */
 
 /* ============================================================
-   KONFIGURASI UTAMA — GANTI URL DI SINI SAJA
+   KONFIGURASI UTAMA
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
 
@@ -980,6 +1093,11 @@ const btnRefreshNames = document.getElementById('btnRefreshNames');
 const confirmOverlay  = document.getElementById('confirmOverlay');
 const btnCancelLogout = document.getElementById('btnCancelLogout');
 const btnOkLogout     = document.getElementById('btnOkLogout');
+const filterTanggal   = document.getElementById('filterTanggal');
+const filterShift     = document.getElementById('filterShift');
+const filterGerbang   = document.getElementById('filterGerbang');
+const btnResetFilter  = document.getElementById('btnResetFilter');
+const reportList      = document.getElementById('reportList');
 
 /* State autocomplete */
 let allNames = [];
@@ -998,7 +1116,7 @@ togglePw.addEventListener('click', () => {
 });
 
 /* ============================================================
-   TOAST — panggil: showToast('Pesan', 'success'|'info'|'warn')
+   TOAST
    ============================================================ */
 function showToast(message, type = 'success', duration = 2600) {
   const icons = {
@@ -1039,7 +1157,7 @@ function setLoading(on) {
 }
 
 /* ============================================================
-   SESSION — key 'kspt_user' → { nama: '...' }
+   SESSION
    ============================================================ */
 function getSession() {
   try {
@@ -1051,7 +1169,7 @@ function setSession(user) { sessionStorage.setItem('kspt_user', JSON.stringify(u
 function clearSession() { sessionStorage.removeItem('kspt_user'); }
 
 /* ============================================================
-   AUTOCOMPLETE — daftar nama dari Sheet "Data"
+   AUTOCOMPLETE NAMA
    ============================================================ */
 async function loadNames(showToastOnError = false) {
   btnRefreshNames.classList.add('spinning');
@@ -1113,20 +1231,14 @@ function highlightMatch(name, q) {
 }
 
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 }
 
 function showAc() { acDropdown.classList.add('show'); acVisible = true; }
 function hideAc() { acDropdown.classList.remove('show'); acVisible = false; acActiveIndex = -1; }
-
-function selectName(name) {
-  namaInput.value = name;
-  hideAc();
-  hideError();
-  passwordInput.focus();
-}
+function selectName(name) { namaInput.value = name; hideAc(); hideError(); passwordInput.focus(); }
 
 namaInput.addEventListener('focus', () => renderAutocomplete(namaInput.value));
 namaInput.addEventListener('input', () => { renderAutocomplete(namaInput.value); hideError(); });
@@ -1203,17 +1315,15 @@ form.addEventListener('submit', async (e) => {
 });
 
 /* ============================================================
-   ENTER APP — dipanggil setelah login sukses / sesi ditemukan
+   ENTER APP
    ============================================================ */
 function enterApp(user) {
   try {
     userName.textContent   = user.nama;
     userAvatar.textContent = user.nama.charAt(0).toUpperCase();
     dashTitle.textContent  = `Halo, ${user.nama} 👋`;
-
     loginView.classList.add('hidden');
     appView.classList.remove('hidden');
-
     namaInput.value     = '';
     passwordInput.value = '';
     hideAc();
@@ -1227,7 +1337,7 @@ function enterApp(user) {
 }
 
 /* ============================================================
-   TABS — kalau tambah tab baru, tambahkan namanya di array
+   TABS
    ============================================================ */
 function switchTab(name) {
   tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
@@ -1235,6 +1345,10 @@ function switchTab(name) {
     const el = document.getElementById('tab-' + k);
     if (el) el.classList.toggle('hidden', k !== name);
   });
+  // Auto-load daftar laporan saat tab "lihat" dibuka
+  if (name === 'lihat') {
+    loadGerbangOptions().then(loadLaporanList);
+  }
 }
 tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
@@ -1260,10 +1374,89 @@ function doLogout() {
 }
 
 /* ============================================================
+   LIHAT LAPORAN — filter + daftar
+   ============================================================ */
+let gerbangCache = [];
+
+async function loadGerbangOptions() {
+  if (gerbangCache.length) return;
+  try {
+    const res = await fetch(API_URL + '?action=gerbang');
+    const data = await res.json();
+    if (data.success && Array.isArray(data.gerbang)) {
+      gerbangCache = data.gerbang;
+      data.gerbang.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g; opt.textContent = g;
+        filterGerbang.appendChild(opt);
+      });
+    }
+  } catch (err) { console.error(err); }
+}
+
+async function loadLaporanList() {
+  reportList.innerHTML = '<div class="report-empty">Memuat laporan...</div>';
+  const params = new URLSearchParams({ action: 'laporan', jenis: 'Mutasi' });
+  if (filterTanggal.value) params.set('tanggal', filterTanggal.value);
+  if (filterShift.value)   params.set('shift',   filterShift.value);
+  if (filterGerbang.value) params.set('gerbang', filterGerbang.value);
+
+  try {
+    const res = await fetch(API_URL + '?' + params.toString());
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message || 'Gagal memuat');
+    renderLaporan(data.laporan || []);
+  } catch (err) {
+    console.error(err);
+    reportList.innerHTML = '<div class="report-empty">Gagal memuat laporan. Coba lagi nanti.</div>';
+  }
+}
+
+function renderLaporan(list) {
+  if (!list.length) {
+    reportList.innerHTML = '<div class="report-empty">Belum ada laporan yang cocok dengan filter.</div>';
+    return;
+  }
+  reportList.innerHTML = '';
+  list.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'report-item';
+    div.innerHTML = `
+      <div class="report-item-head">
+        <div class="report-item-title">${escapeHtml(item.gerbang || '-')} — ${escapeHtml(item.tanggal || '-')}</div>
+        <span class="report-pill">${escapeHtml(item.shift || '-')}</span>
+        <span class="report-pill blue">${escapeHtml(item.nama || '-')}</span>
+      </div>
+      <div class="report-item-body">
+        <b>Jumlah detail:</b> ${item.jumlahDetail || 0} baris<br>
+        <b>Dikirim:</b> ${escapeHtml(item.timestampKirim || '-')}
+      </div>
+      <div class="report-item-preview">${escapeHtml(item.detailPretty || '(kosong)')}</div>
+      <button type="button" class="report-item-btn" data-id="${escapeHtml(item.id)}">📋 Lihat Detail</button>
+    `;
+    div.querySelector('.report-item-btn').addEventListener('click', () => {
+      window.location.href = 'mutasi.html?view=' + encodeURIComponent(item.id);
+    });
+    reportList.appendChild(div);
+  });
+}
+
+[filterTanggal, filterShift, filterGerbang].forEach(el => {
+  el.addEventListener('change', loadLaporanList);
+});
+btnResetFilter.addEventListener('click', () => {
+  filterTanggal.value = '';
+  filterShift.value   = '';
+  filterGerbang.value = '';
+  loadLaporanList();
+});
+
+/* ============================================================
    INIT
    ============================================================ */
 (function init() {
   loadNames();
+  loadGerbangOptions();
   const user = getSession();
   if (user && user.nama) enterApp(user);
 })();
