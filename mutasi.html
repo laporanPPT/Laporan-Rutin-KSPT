@@ -11,12 +11,11 @@
 /* ============================================================
    📘 PANDUAN EDIT CEPAT (mutasi.html)
    ------------------------------------------------------------
-   • URL Apps Script   → cari "const API_URL"
-   • Key draft         → cari "const DRAFT_KEY"
-   • Maks baris detail → cari "const MAX_ROWS"
-   • Shift otomatis    → cari "function autoShift("
-   • Tanda tangan      → cari "renderDoc(" → blok ".doc-sign"
-   • Mode view laporan → cari "MODE VIEW" di <script>
+   • URL Apps Script   → const API_URL
+   • Key draft         → const DRAFT_KEY
+   • Maks baris detail → const MAX_ROWS
+   • Shift otomatis    → function autoShift()
+   • Tanda tangan      → renderDoc() → blok .doc-sign
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,7 +51,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 
 .hidden { display: none !important; }
 
-/* === Topbar === */
+/* Topbar */
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; justify-content: space-between;
@@ -99,7 +98,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .user-name { font-size: 15px; font-weight: 700; color: var(--ink); }
 
-/* === Layout === */
+/* Layout */
 .container { max-width: 920px; margin: 0 auto; padding: 24px 18px 64px; }
 .page-head { margin-bottom: 22px; }
 .page-head h1 {
@@ -109,7 +108,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .page-head p { font-size: 17px; color: var(--ink-soft); font-style: italic; }
 
-/* === Kartu === */
+/* Card */
 .card {
   background: var(--paper-card);
   border: 2.5px solid var(--ink);
@@ -132,7 +131,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   transform: rotate(-4deg);
 }
 
-/* === Form fields === */
+/* Form fields */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field { position: relative; margin-bottom: 16px; }
 .field label {
@@ -162,11 +161,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .field input[readonly] { background: #fff6d8; color: var(--ink-soft); font-style: italic; }
 .field textarea { min-height: 72px; resize: vertical; line-height: 1.4; }
 
-/* === Detail aktivitas === */
+/* Detail aktivitas — 2 kolom berdampingan (jam + deskripsi) */
 .detail-list { display: flex; flex-direction: column; gap: 14px; }
 .detail-row {
   display: grid;
-  grid-template-columns: 130px 1fr 44px;
+  grid-template-columns: 140px 1fr 44px;
   gap: 10px; align-items: start;
   padding: 12px;
   background: var(--paper);
@@ -182,7 +181,14 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .detail-row .time-field label,
 .detail-row .desc-field label { font-size: 17px; margin-bottom: 2px; }
 .detail-row input[type="time"] { text-align: center; font-size: 18px; }
-.detail-row textarea { min-height: 78px; }
+/* Deskripsi auto-grow sesuai isi */
+.detail-row textarea {
+  min-height: 42px;
+  height: auto;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.35;
+}
 
 .btn-remove-row {
   width: 40px; height: 40px;
@@ -220,7 +226,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-size: 19px; color: var(--ink-soft);
 }
 
-/* === Action bar === */
+/* Action bar */
 .action-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 .btn-primary, .btn-secondary {
   flex: 1 1 200px; min-height: 54px; padding: 12px 20px;
@@ -252,7 +258,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 #btnReset:hover { background: var(--red); color: #fff; }
 
-/* === Confirm dialog === */
+/* Confirm dialog */
 .confirm-overlay {
   position: fixed; inset: 0; z-index: 80;
   display: none; align-items: center; justify-content: center;
@@ -323,7 +329,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .confirm-btn.ok:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
 .confirm-btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
-/* === Toast === */
+/* Toast */
 .toast-wrap {
   position: fixed; top: 18px; right: 18px; z-index: 100;
   display: flex; flex-direction: column; gap: 12px; pointer-events: none;
@@ -359,7 +365,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .toast.info .toast-icon { background: var(--blue-soft); }
 .toast.warn .toast-icon { background: var(--orange); }
 
-/* === PREVIEW CETAK === */
+/* Preview overlay */
 .preview-overlay {
   position: fixed; inset: 0; z-index: 90;
   display: none; align-items: flex-start; justify-content: center;
@@ -386,6 +392,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .preview-toolbar button.close { background: var(--paper-card); }
 .preview-toolbar button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
 
+/* === Dokumen resmi === */
 .doc {
   background: #fff; color: #000;
   font-family: Arial, Helvetica, sans-serif;
@@ -432,7 +439,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   background: #d9d9d9; border: 1px solid #000;
   text-align: center; font-weight: 700;
   padding: 4px; letter-spacing: 0.5px; font-size: 11px;
-  margin-bottom: 0;
 }
 .doc-traffic-body {
   border: 1px solid #000; border-top: none;
@@ -454,12 +460,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-sign .sig-role { font-weight: 700; }
 .doc-sign .sig-space { flex: 1; display: flex; align-items: center; justify-content: center; }
 .doc-sign .sig-space img { max-height: 42px; max-width: 120px; object-fit: contain; }
-.doc-sign .sig-space svg { max-height: 42px; opacity: 0.85; }
 .doc-sign .sig-name {
   font-weight: 700; text-decoration: underline; margin-bottom: 2px;
 }
 
-/* === Mobile === */
+/* Mobile */
 @media (max-width: 640px) {
   .container { padding: 18px 12px 56px; }
   .topbar { padding: 10px 14px; }
@@ -471,6 +476,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .card-title { font-size: 23px; }
 
   .grid-2 { grid-template-columns: 1fr; gap: 0; }
+  /* Di HP: jam + tombol hapus sejajar, deskripsi di bawah full */
   .detail-row {
     grid-template-columns: 1fr 44px;
     grid-template-areas: "time remove" "desc desc";
@@ -494,7 +500,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .doc-sign .sig-cell { min-height: 100px; padding: 6px 4px; }
 }
 
-/* === Print === */
 @media print {
   body { background: #fff !important; }
   .topbar, .container, .preview-toolbar, .confirm-overlay, .toast-wrap { display: none !important; }
@@ -510,9 +515,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 </head>
 <body>
 
-<!-- ============================================================
-     BAGIAN 1: TOPBAR
-     ============================================================ -->
+<!-- TOPBAR -->
 <header class="topbar">
   <div class="topbar-left">
     <button class="back-btn" id="btnBack" title="Kembali ke menu">
@@ -531,19 +534,15 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </header>
 
-<!-- ============================================================
-     BAGIAN 2: MODE FORM (default) — TULIS LAPORAN BARU
-     ============================================================ -->
+<!-- MODE FORM (tulis laporan baru) -->
 <div class="container" id="formContainer">
   <div class="page-head">
     <h1>Tulis Mutasi KSPT</h1>
     <p>Isi detail pemantauan per jam, lalu cek ringkasan sebelum kirim.</p>
   </div>
 
-  <!-- A. INFORMASI UMUM -->
   <div class="card">
     <div class="card-title"><span class="num">A</span> Informasi Umum</div>
-
     <div class="grid-2">
       <div class="field">
         <label for="tanggal">Tanggal</label>
@@ -556,7 +555,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
         </select>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="field">
         <label for="shift">Shift <small style="font-family:'Patrick Hand';font-size:13px;color:var(--ink-soft);">(otomatis, bisa diubah)</small></label>
@@ -573,7 +571,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     </div>
   </div>
 
-  <!-- B. DETAIL AKTIVITAS -->
   <div class="card">
     <div class="card-title"><span class="num">B</span> Detail Aktivitas</div>
     <div class="detail-list" id="detailList"></div>
@@ -588,7 +585,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     </div>
   </div>
 
-  <!-- C. URAIAN KONDISI TRAFFIC -->
   <div class="card">
     <div class="card-title"><span class="num">C</span> Uraian Kondisi Traffic</div>
     <div class="field">
@@ -597,7 +593,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     </div>
   </div>
 
-  <!-- ACTIONS -->
   <div class="action-bar">
     <button type="button" class="btn-secondary" id="btnPreview">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -615,17 +610,14 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- ============================================================
-     BAGIAN 3: MODE VIEW — TAMPILKAN LAPORAN LAMA (dari ?view=ID)
-     ============================================================ -->
+<!-- MODE VIEW (laporan lama, tanpa form) -->
 <div class="container hidden" id="viewContainer">
   <div class="page-head">
     <h1>Detail Laporan Mutasi</h1>
-    <p>Mode baca-saja. Kamu bisa cetak ulang lewat tombol di bawah.</p>
+    <p>Mode baca-saja. Bisa dicetak / disimpan PDF.</p>
   </div>
-  <div class="card" id="viewInfoCard">
-    <div class="card-title">Informasi Laporan</div>
-    <div id="viewInfo" style="font-family:'Patrick Hand',cursive;font-size:16px;line-height:1.7;"></div>
+  <div class="card">
+    <div id="viewDocContainer"></div>
   </div>
   <div class="action-bar">
     <button type="button" class="btn-secondary" id="btnViewBack">← Kembali</button>
@@ -633,9 +625,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- ============================================================
-     BAGIAN 4: DIALOG KONFIRMASI SEBELUM SIMPAN
-     ============================================================ -->
+<!-- KONFIRMASI -->
 <div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-card">
     <div class="confirm-icon">
@@ -655,10 +645,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- ============================================================
-     BAGIAN 5: PREVIEW HASIL (dipakai mode form: "Lihat Hasil"
-               & mode view: tombol Cetak)
-     ============================================================ -->
+<!-- PREVIEW CETAK -->
 <div class="preview-overlay" id="previewOverlay">
   <div class="preview-wrap">
     <div class="preview-toolbar">
@@ -669,9 +656,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- ============================================================
-     BAGIAN 6: TOAST
-     ============================================================ -->
+<!-- TOAST -->
 <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
@@ -679,45 +664,25 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    ⚠️  PANDUAN CEPAT SEBELUM MENGUBAH KODE  ⚠️
    ============================================================================
 
-   1. GANTI URL APPS SCRIPT
-      Cari: const API_URL = '...'
-
-   2. GANTI KEY DRAFT
-      Cari: const DRAFT_KEY = 'kspt_mutasi_draft_v1'
-
-   3. JAM AUTO SHIFT
-      Cari: function autoShift(dateObj)
-
-   4. MAKS BARIS DETAIL
-      Cari: const MAX_ROWS = 15
-
-   5. TANDA TANGAN DI PREVIEW
-      Cari fungsi renderDoc(data) → blok ".doc-sign".
-
-   6. MODE VIEW (laporan lama)
-      URL: mutasi.html?view=ID
-      Fungsi: initViewMode(id)
-      - Ambil data laporan dari server (action=laporanDetail)
-      - Tampilkan info + tombol Cetak
-
-   7. KIRIM LAPORAN BARU
-      Fungsi: btnOkConfirm handler (POST action=saveMutasi)
-      Setelah sukses → reset form + hapus draft + toast
-      TIDAK membuka preview (lihat hasil di menu Lihat Laporan)
+   1. URL APPS SCRIPT → const API_URL
+   2. KEY DRAFT       → const DRAFT_KEY
+   3. MAKS BARIS      → const MAX_ROWS
+   4. SHIFT OTOMATIS  → function autoShift()
+   5. KIRIM LAPORAN   → btnOkConfirm handler → fetch POST action=saveMutasi
+      Setelah sukses → reset form, hapus draft, toast sukses
+      (Tidak buka preview — lihat hasil di menu "Lihat Laporan")
+   6. MODE VIEW       → mutasi.html?view=ID → initViewMode(id)
+      Langsung render dokumen cetak (tanpa form)
+   7. AUTO-GROW       → textarea deskripsi (detail-row .row-desc)
 
    ============================================================================ */
 
-/* ============================================================
-   KONFIGURASI UTAMA
-   ============================================================ */
 const API_URL   = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
 const DRAFT_KEY = 'kspt_mutasi_draft_v1';
 const MAX_ROWS  = 15;
 const LOGO_URL  = 'https://drive.google.com/uc?export=view&id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc';
 
-/* ============================================================
-   ELEMENTS
-   ============================================================ */
+/* Elements */
 const btnBack          = document.getElementById('btnBack');
 const pageTitle        = document.getElementById('pageTitle');
 const pageSubtitle     = document.getElementById('pageSubtitle');
@@ -725,7 +690,7 @@ const userAvatar       = document.getElementById('userAvatar');
 const userName         = document.getElementById('userName');
 const formContainer    = document.getElementById('formContainer');
 const viewContainer    = document.getElementById('viewContainer');
-const viewInfo         = document.getElementById('viewInfo');
+const viewDocContainer = document.getElementById('viewDocContainer');
 const btnViewBack      = document.getElementById('btnViewBack');
 const btnViewPrint     = document.getElementById('btnViewPrint');
 const tanggalInput     = document.getElementById('tanggal');
@@ -749,9 +714,7 @@ const btnClosePreview  = document.getElementById('btnClosePreview');
 const btnPrint         = document.getElementById('btnPrint');
 const toastWrap        = document.getElementById('toastWrap');
 
-/* ============================================================
-   SESSION
-   ============================================================ */
+/* Session */
 function getSession() {
   try {
     const raw = sessionStorage.getItem('kspt_user');
@@ -759,9 +722,7 @@ function getSession() {
   } catch { return null; }
 }
 
-/* ============================================================
-   WAKTU GMT+8 & SHIFT OTOMATIS
-   ============================================================ */
+/* Waktu GMT+8 & shift */
 function nowGMT8() {
   const now = new Date();
   const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -782,13 +743,11 @@ function autoShift(dateObj) {
 }
 function formatTanggalID(iso) {
   if (!iso) return '-';
-  const [y, m, d] = iso.split('-');
+  const [y, m, d] = String(iso).split('-');
   return `${d}/${m}/${y}`;
 }
 
-/* ============================================================
-   TOAST
-   ============================================================ */
+/* Toast */
 function showToast(message, type = 'success', duration = 2600) {
   const icons = {
     success: '<polyline points="20 6 9 17 4 12"/>',
@@ -811,9 +770,15 @@ function showToast(message, type = 'success', duration = 2600) {
   }, duration);
 }
 
-/* ============================================================
-   DAFTAR GERBANG
-   ============================================================ */
+/* Escape */
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
+
+/* Gerbang */
 async function loadGerbang() {
   try {
     const res = await fetch(API_URL + '?action=gerbang');
@@ -839,9 +804,7 @@ function populateGerbang(list) {
   if (saved && list.includes(saved)) gerbangSelect.value = saved;
 }
 
-/* ============================================================
-   DETAIL AKTIVITAS
-   ============================================================ */
+/* Detail rows — 2 kolom berdampingan (jam + deskripsi auto-grow) */
 function makeDetailRow(jam = '', deskripsi = '') {
   const row = document.createElement('div');
   row.className = 'detail-row';
@@ -872,9 +835,17 @@ function makeDetailRow(jam = '', deskripsi = '') {
     row.style.transform = 'translateX(-20px)';
     setTimeout(() => { row.remove(); updateCounter(); saveDraft(); }, 180);
   });
-  row.querySelectorAll('input,textarea').forEach(el => {
-    el.addEventListener('input', saveDraft);
-  });
+
+  // Auto-resize textarea deskripsi mengikuti isi
+  const ta = row.querySelector('.row-desc');
+  const autoResize = () => {
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(42, ta.scrollHeight) + 'px';
+  };
+  ta.addEventListener('input', () => { autoResize(); saveDraft(); });
+  setTimeout(autoResize, 0);
+
+  row.querySelector('.row-jam').addEventListener('input', saveDraft);
   return row;
 }
 function updateCounter() {
@@ -893,9 +864,7 @@ function addRow(jam = '', desc = '') {
 }
 btnAddRow.addEventListener('click', () => addRow());
 
-/* ============================================================
-   DRAFT (localStorage)
-   ============================================================ */
+/* Draft (localStorage) */
 function saveDraft() {
   const user = getSession();
   const rows = [];
@@ -923,19 +892,7 @@ function loadDraft() {
 }
 function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
 
-/* ============================================================
-   ESCAPE HELPERS
-   ============================================================ */
-function escapeHtml(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
-}
-function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
-
-/* ============================================================
-   INIT FORM (mode default — tulis laporan baru)
-   ============================================================ */
+/* Init form mode */
 function initFormMode() {
   const user = getSession();
   if (!user || !user.nama) { window.location.href = 'index.html'; return; }
@@ -944,7 +901,6 @@ function initFormMode() {
   userAvatar.textContent = user.nama.charAt(0).toUpperCase();
   namaInput.value        = user.nama;
 
-  // Pulihkan draft kalau ada & milik user yang sama
   const draft = loadDraft();
   if (draft && draft.nama === user.nama) {
     tanggalInput.value  = draft.tanggal  || getTodayGMT8();
@@ -983,20 +939,21 @@ function initFormMode() {
   });
 }
 
-/* ============================================================
-   BACK BUTTON (mode form)
-   ============================================================ */
+/* Back button */
 btnBack.addEventListener('click', () => {
   showToast('Data tersimpan otomatis. Kembali ke menu...', 'info', 1200);
   setTimeout(() => { window.location.href = 'index.html'; }, 600);
 });
 
-/* ============================================================
-   RESET DRAFT
-   ============================================================ */
+/* Reset */
 btnReset.addEventListener('click', () => {
   if (!confirm('Yakin mau reset semua isian? Data draft akan dihapus.')) return;
   clearDraft();
+  resetFormToBlank();
+  showToast('Form sudah direset. Mulai baru!', 'info');
+});
+
+function resetFormToBlank() {
   const user = getSession();
   tanggalInput.value  = getTodayGMT8();
   shiftSelect.value   = autoShift(nowGMT8());
@@ -1006,12 +963,9 @@ btnReset.addEventListener('click', () => {
   detailList.appendChild(makeDetailRow());
   updateCounter();
   gerbangSelect.selectedIndex = 0;
-  showToast('Form sudah direset. Mulai baru!', 'info');
-});
+}
 
-/* ============================================================
-   COLLECT & VALIDATE
-   ============================================================ */
+/* Collect & validate */
 function collectData() {
   const rows = [];
   detailList.querySelectorAll('.detail-row').forEach(r => {
@@ -1044,11 +998,9 @@ function validateForm(data) {
   return true;
 }
 
-/* ============================================================
-   RENDER DOKUMEN (preview cetak)
-   ============================================================ */
-function renderDoc(data) {
-  const rowsSorted = [...data.rows].sort((a,b) => (a.jam||'').localeCompare(b.jam||''));
+/* Render dokumen — fleksibel: target container mana pun */
+function renderDocTo(target, data) {
+  const rowsSorted = [...(data.rows || [])].sort((a,b) => (a.jam||'').localeCompare(b.jam||''));
   const detailHtml = rowsSorted.map(r => `
     <tr>
       <td class="time">${escapeHtml(r.jam)}</td>
@@ -1059,104 +1011,99 @@ function renderDoc(data) {
   const nowStr = formatTanggalID(data.tanggal);
   const trafficText = data.traffic || 'Arus lain terpantau di bawah normal.';
 
-  docPreview.innerHTML = `
-    <div class="doc-header">
-      <div class="doc-logo">
-        <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'" />
-        <div>Mengutamakan Keselamatan</div>
-        <div>PT Mahkota Motor Nusantara</div>
-        <div>PT Makassar Airport Network</div>
+  target.innerHTML = `
+    <div class="doc">
+      <div class="doc-header">
+        <div class="doc-logo">
+          <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'" />
+          <div>Mengutamakan Keselamatan</div>
+          <div>PT Mahkota Motor Nusantara</div>
+          <div>PT Makassar Airport Network</div>
+        </div>
+        <div class="doc-title">
+          <div class="t1">FORM</div>
+          <div class="t2">MUTASI KSPT</div>
+        </div>
+        <div class="doc-meta">
+          <table>
+            <tr><td>No. Dok</td><td>: FO OJT 01.05</td></tr>
+            <tr><td>Tgl Terbit</td><td>: 22.04.2026</td></tr>
+            <tr><td>No. Rev</td><td>: 01</td></tr>
+          </table>
+        </div>
       </div>
-      <div class="doc-title">
-        <div class="t1">FORM</div>
-        <div class="t2">MUTASI KSPT</div>
-      </div>
-      <div class="doc-meta">
-        <table>
-          <tr><td>No. Dok</td><td>: FO OJT 01.05</td></tr>
-          <tr><td>Tgl Terbit</td><td>: 22.04.2026</td></tr>
-          <tr><td>No. Rev</td><td>: 01</td></tr>
-        </table>
-      </div>
-    </div>
 
-    <table class="doc-info">
-      <tr>
-        <td class="lbl">Gerbang</td>
-        <td class="val">: ${escapeHtml(data.gerbang)}</td>
-        <td class="lbl">Hari/Tanggal</td>
-        <td class="val">: ${nowStr}</td>
-        <td class="val" style="text-align:right;">${escapeHtml(data.shift)}</td>
-      </tr>
-    </table>
-
-    <table class="doc-table">
-      <thead>
+      <table class="doc-info">
         <tr>
-          <th style="width:70px;">Waktu</th>
-          <th>URAIAN PEMANTAUAN<br><span style="font-weight:700;">DESKRIPSI</span></th>
+          <td class="lbl">Gerbang</td>
+          <td class="val">: ${escapeHtml(data.gerbang)}</td>
+          <td class="lbl">Hari/Tanggal</td>
+          <td class="val">: ${nowStr}</td>
+          <td class="val" style="text-align:right;">${escapeHtml(data.shift)}</td>
         </tr>
-      </thead>
-      <tbody>
-        ${detailHtml}
-      </tbody>
-    </table>
+      </table>
 
-    <div class="doc-traffic-title">Uraian Kondisi Traffic</div>
-    <div class="doc-traffic-body">${escapeHtml(trafficText)}</div>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th style="width:70px;">Waktu</th>
+            <th>URAIAN PEMANTAUAN<br><span style="font-weight:700;">DESKRIPSI</span></th>
+          </tr>
+        </thead>
+        <tbody>${detailHtml}</tbody>
+      </table>
 
-    <!-- Tanda tangan dinamis -->
-    <div class="doc-sign">
-      <div class="sig-cell">
-        <div class="sig-role">Menerima,</div>
-        <div class="sig-space">
-          ${data.ttdMenerima
-            ? `<img src="${escapeAttr(data.ttdMenerima)}" alt="TTD Menerima" onerror="this.style.display='none'" />`
-            : ''}
+      <div class="doc-traffic-title">Uraian Kondisi Traffic</div>
+      <div class="doc-traffic-body">${escapeHtml(trafficText)}</div>
+
+      <div class="doc-sign">
+        <div class="sig-cell">
+          <div class="sig-role">Menerima,</div>
+          <div class="sig-space">
+            ${data.ttdMenerima
+              ? `<img src="${escapeAttr(data.ttdMenerima)}" alt="TTD Menerima" onerror="this.style.display='none'" />`
+              : ''}
+          </div>
+          <div>
+            <div class="sig-name">${escapeHtml(data.namaMenerima || '(.....................)')}</div>
+            <div>KSPT ${escapeHtml(data.shiftMenerima || '')}</div>
+          </div>
         </div>
-        <div>
-          <div class="sig-name">${escapeHtml(data.namaMenerima || '(.....................)')}</div>
-          <div>KSPT ${escapeHtml(data.shiftMenerima || '')}</div>
+        <div class="sig-cell">
+          <div class="sig-role">Menyerahkan,</div>
+          <div class="sig-space">
+            ${data.ttdMenyerahkan
+              ? `<img src="${escapeAttr(data.ttdMenyerahkan)}" alt="TTD Menyerahkan" onerror="this.style.display='none'" />`
+              : ''}
+          </div>
+          <div>
+            <div class="sig-name">${escapeHtml(data.nama)}</div>
+            <div>${escapeHtml(data.shift)}</div>
+          </div>
         </div>
-      </div>
-      <div class="sig-cell">
-        <div class="sig-role">Menyerahkan,</div>
-        <div class="sig-space">
-          ${data.ttdMenyerahkan
-            ? `<img src="${escapeAttr(data.ttdMenyerahkan)}" alt="TTD Menyerahkan" onerror="this.style.display='none'" />`
-            : ''}
-        </div>
-        <div>
-          <div class="sig-name">${escapeHtml(data.nama)}</div>
-          <div>${escapeHtml(data.shift)}</div>
-        </div>
-      </div>
-      <div class="sig-cell">
-        <div class="sig-role">Mengetahui,</div>
-        <div class="sig-space"></div>
-        <div>
-          <div class="sig-name">Bambang Haryanto</div>
-          <div>Head Of Toll Gate Operation</div>
+        <div class="sig-cell">
+          <div class="sig-role">Mengetahui,</div>
+          <div class="sig-space"></div>
+          <div>
+            <div class="sig-name">Bambang Haryanto</div>
+            <div>Head Of Toll Gate Operation</div>
+          </div>
         </div>
       </div>
     </div>
   `;
 }
 
-/* ============================================================
-   PREVIEW (tombol "Lihat Hasil")
-   ============================================================ */
+/* Preview (tombol "Lihat Hasil") */
 btnPreview.addEventListener('click', () => {
   const data = collectData();
-  renderDoc(data);
+  renderDocTo(docPreview, data);
   previewOverlay.classList.add('show');
 });
 btnClosePreview.addEventListener('click', () => previewOverlay.classList.remove('show'));
 btnPrint.addEventListener('click', () => window.print());
 
-/* ============================================================
-   SUBMIT — dialog konfirmasi
-   ============================================================ */
+/* Submit */
 btnSubmit.addEventListener('click', () => {
   const data = collectData();
   if (!validateForm(data)) return;
@@ -1169,16 +1116,12 @@ btnSubmit.addEventListener('click', () => {
   `;
   confirmOverlay.classList.add('show');
 });
-
 btnCancelConfirm.addEventListener('click', () => confirmOverlay.classList.remove('show'));
 confirmOverlay.addEventListener('click', (e) => {
   if (e.target === confirmOverlay) confirmOverlay.classList.remove('show');
 });
 
-/* ============================================================
-   YA, KIRIM — kirim ke Sheet, lalu reset form (TIDAK buka preview)
-   Lihat hasil di menu Lihat Laporan
-   ============================================================ */
+/* YA, KIRIM — kirim ke Sheet, reset form (tanpa buka preview) */
 btnOkConfirm.addEventListener('click', () => {
   confirmOverlay.classList.remove('show');
   const data = collectData();
@@ -1201,8 +1144,6 @@ btnOkConfirm.addEventListener('click', () => {
       showToast(resp.message || 'Gagal menyimpan laporan.', 'warn', 3400);
       return;
     }
-
-    // Sukses: hapus draft + reset form (tanpa buka preview)
     clearDraft();
     resetFormToBlank();
     showToast('Laporan terkirim! Cek di menu "Lihat Laporan".', 'success', 3400);
@@ -1215,31 +1156,17 @@ btnOkConfirm.addEventListener('click', () => {
   });
 });
 
-function resetFormToBlank() {
-  const user = getSession();
-  tanggalInput.value  = getTodayGMT8();
-  shiftSelect.value   = autoShift(nowGMT8());
-  trafficInput.value  = '';
-  namaInput.value     = user ? user.nama : '';
-  detailList.innerHTML = '';
-  detailList.appendChild(makeDetailRow());
-  updateCounter();
-  gerbangSelect.selectedIndex = 0;
-}
-
 /* ============================================================
    MODE VIEW — mutasi.html?view=ID
-   Tampilkan laporan lama (baca-saja) dari server
+   Tampilkan preview cetak saja (tanpa form isi)
    ============================================================ */
 function initViewMode(id) {
-  // Sembunyikan form, tampilkan view
   formContainer.classList.add('hidden');
   viewContainer.classList.remove('hidden');
   pageTitle.textContent = 'Detail Laporan';
   pageSubtitle.textContent = 'Mode baca-saja';
   btnBack.style.display = 'none';
 
-  // Set user chip (kalau ada sesi)
   const user = getSession();
   if (user && user.nama) {
     userName.textContent   = user.nama;
@@ -1249,60 +1176,53 @@ function initViewMode(id) {
     userAvatar.textContent = '?';
   }
 
-  viewInfo.innerHTML = '<em>Memuat laporan...</em>';
+  viewDocContainer.innerHTML = '<em>Memuat laporan...</em>';
 
   fetch(API_URL + '?action=laporanDetail&id=' + encodeURIComponent(id))
     .then(res => res.json())
     .then(resp => {
       if (!resp.success || !resp.laporan) {
-        viewInfo.innerHTML = '<span style="color:var(--red);">Gagal memuat laporan: ' +
+        viewDocContainer.innerHTML = '<span style="color:var(--red);">Gagal memuat laporan: ' +
           escapeHtml(resp.message || 'tidak ditemukan') + '</span>';
         return;
       }
       const d = resp.laporan;
-      // Data untuk renderDoc
       const data = {
-        tanggal: d.tanggal,
-        gerbang: d.gerbang,
-        shift: d.shift,
-        nama: d.nama,
-        traffic: d.traffic,
-        rows: d.rows || [],
-        namaMenerima: d.namaMenerima,
-        shiftMenerima: d.shiftMenerima,
+        tanggal:        d.tanggal,
+        gerbang:        d.gerbang,
+        shift:          d.shift,
+        nama:           d.nama,
+        traffic:        d.traffic,
+        rows:           d.rows || [],
+        namaMenerima:   d.namaMenerima,
+        shiftMenerima:  d.shiftMenerima,
         ttdMenyerahkan: d.ttdMenyerahkan,
-        ttdMenerima: d.ttdMenerima
+        ttdMenerima:    d.ttdMenerima
       };
-      window.__viewData = data; // simpan untuk tombol Print
-
-      viewInfo.innerHTML = `
-        <div><b>ID:</b> ${escapeHtml(d.id || '-')}</div>
-        <div><b>Tanggal:</b> ${escapeHtml(formatTanggalID(d.tanggal))}</div>
-        <div><b>Gerbang:</b> ${escapeHtml(d.gerbang || '-')}</div>
-        <div><b>Shift:</b> ${escapeHtml(d.shift || '-')}</div>
-        <div><b>Petugas (Menyerahkan):</b> ${escapeHtml(d.nama || '-')}</div>
-        <div><b>Petugas (Menerima):</b> ${escapeHtml(d.namaMenerima || '(.....................)')}</div>
-        <div><b>Dikirim:</b> ${escapeHtml(d.timestampKirim || '-')}</div>
-        <div><b>Jumlah detail:</b> ${d.jumlahDetail || 0} baris</div>
-      `;
+      window.__viewData = data;
+      renderDocTo(viewDocContainer, data);
     })
     .catch(err => {
       console.error(err);
-      viewInfo.innerHTML = '<span style="color:var(--red);">Tidak bisa terhubung ke server.</span>';
+      viewDocContainer.innerHTML = '<span style="color:var(--red);">Tidak bisa terhubung ke server.</span>';
     });
 }
 
 btnViewBack.addEventListener('click', () => { window.location.href = 'index.html'; });
 btnViewPrint.addEventListener('click', () => {
   if (!window.__viewData) { showToast('Laporan belum siap dicetak.', 'warn'); return; }
-  renderDoc(window.__viewData);
-  previewOverlay.classList.add('show');
-  // Setelah preview muncul, tombol "Cetak / PDF" di toolbar yang dipakai user
+  const d = window.__viewData;
+  const safe = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+  const filename = `${safe(d.gerbang)}-${safe(d.tanggal)}-${safe(d.shift)}`;
+  const oldTitle = document.title;
+  document.title = filename;
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { document.title = oldTitle; }, 800);
+  }, 150);
 });
 
-/* ============================================================
-   INIT — deteksi mode berdasarkan query string
-   ============================================================ */
+/* INIT — deteksi mode */
 (function init() {
   const params = new URLSearchParams(window.location.search);
   const viewId = params.get('view');
