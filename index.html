@@ -12,6 +12,7 @@
    📘 PANDUAN EDIT CEPAT (index.html)
    ------------------------------------------------------------
    • URL Apps Script   → cari "const API_URL"
+   • URL Logo          → cari "const LOGO_URL" + 2 <img> HTML
    • Warna utama       → cari ":root {"
    • Tambah laporan    → cari "<section id=\"tab-tulis\">"
    • Filter laporan    → cari "<section id=\"tab-lihat\">"
@@ -103,7 +104,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   transform: rotate(-4deg); margin-bottom: 4px;
   overflow: hidden;
 }
-.brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+.brand-logo img { width: 100%; height: 100%; object-fit: contain; background: transparent; }
 .brand-title {
   font-family: 'Caveat', cursive;
   font-size: 34px; font-weight: 700;
@@ -415,7 +416,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   box-shadow: 2px 2px 0 var(--ink);
   flex-shrink: 0; overflow: hidden;
 }
-.topbar-logo img { width: 100%; height: 100%; object-fit: contain; }
+.topbar-logo img { width: 100%; height: 100%; object-fit: contain; background: transparent; }
 .topbar-title {
   font-family: 'Caveat', cursive;
   font-size: 24px; font-weight: 700; color: var(--ink);
@@ -569,7 +570,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   background: #ffd93d;
 }
 
-/* === Tab Lihat Laporan: picker + filter + list === */
+/* === Tab Lihat Laporan === */
 .report-type-picker {
   display: flex; flex-wrap: wrap; gap: 12px;
   margin-bottom: 20px;
@@ -669,7 +670,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   white-space: nowrap;
 }
 
-/* === Modal popup laporan (preview + unduh) === */
+/* === Modal popup laporan === */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 85;
   display: none; align-items: flex-start; justify-content: center;
@@ -703,7 +704,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .modal-toolbar button.close { background: var(--paper-card); }
 .modal-toolbar button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
 
-/* Dokumen cetak (dipakai di modal) */
+/* Dokumen cetak */
 .doc-header {
   display: grid; grid-template-columns: 130px 1fr 170px;
   align-items: center; gap: 8px;
@@ -715,11 +716,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-size: 8px; text-align: center; color: #0b3b6f;
   font-weight: 600; line-height: 1.15;
 }
+/* Logo: JANGAN pakai mix-blend-mode — PNG transparan sudah cukup */
 .doc-logo img {
   width: 90px;
   max-height: 50px;
   object-fit: contain;
   margin-bottom: 2px;
+  background: transparent;
 }
 .doc-title { text-align: center; }
 .doc-title .t1 { font-size: 12px; letter-spacing: 1px; font-weight: 700; }
@@ -764,10 +767,10 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .doc-sign .sig-role { font-weight: 700; }
 .doc-sign .sig-space { flex: 1; display: flex; align-items: center; justify-content: center; }
-.doc-sign .sig-space img { max-height: 42px; max-width: 120px; object-fit: contain; }
+.doc-sign .sig-space img { max-height: 42px; max-width: 120px; object-fit: contain; background: transparent; }
 .doc-sign .sig-name { font-weight: 700; text-decoration: underline; margin-bottom: 2px; }
 
-/* Print CSS — hanya modal dokumen yang dicetak */
+/* Print */
 @media print {
   body { background: #fff !important; }
   .topbar, .tabs, .content, .login-card, .success-overlay,
@@ -873,9 +876,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 </head>
 <body>
 
-<!-- ============================================================
-     BAGIAN 1: LOGIN VIEW
-     ============================================================ -->
+<!-- LOGIN VIEW -->
 <div id="loginView">
   <div class="login-card sketch-box">
     <div class="tape"></div>
@@ -883,9 +884,9 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     <div class="brand">
       <div class="brand-logo">
         <img
-          src="https://drive.google.com/thumbnail?id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc&sz=w400"
+          src="https://lh3.googleusercontent.com/d/1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc=w400"
           alt="Logo"
-          onerror="this.style.display='none'; this.parentNode.innerHTML='<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'#1f2937\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M9 12l2 2 4-4\'/><circle cx=\'12\' cy=\'12\' r=\'9\'/></svg>';"
+          onerror="this.style.display='none'"
         />
       </div>
       <div class="brand-title">Laporan Rutin KSPT</div>
@@ -953,9 +954,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- ============================================================
-     BAGIAN 2: OVERLAY SUKSES LOGIN
-     ============================================================ -->
+<!-- SUKSES LOGIN -->
 <div class="success-overlay" id="successOverlay">
   <div class="success-card sketch-box">
     <div class="success-stamp">
@@ -968,9 +967,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- ============================================================
-     BAGIAN 3: DIALOG KONFIRMASI LOGOUT
-     ============================================================ -->
+<!-- LOGOUT CONFIRM -->
 <div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-card sketch-box">
     <div class="confirm-icon">
@@ -989,14 +986,10 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- ============================================================
-     BAGIAN 4: TOAST
-     ============================================================ -->
+<!-- TOAST -->
 <div class="toast-wrap" id="toastWrap"></div>
 
-<!-- ============================================================
-     BAGIAN 5: MODAL POPUP LAPORAN (preview + unduh)
-     ============================================================ -->
+<!-- MODAL POPUP -->
 <div class="modal-overlay" id="reportModal">
   <div class="modal-card" id="reportModalCard">
     <div class="modal-toolbar">
@@ -1007,15 +1000,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- ============================================================
-     BAGIAN 6: APP VIEW
-     ============================================================ -->
+<!-- APP VIEW -->
 <div id="appView" class="hidden">
   <header class="topbar">
     <div class="topbar-left">
       <div class="topbar-logo">
         <img
-          src="https://drive.google.com/thumbnail?id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc&sz=w400"
+          src="https://lh3.googleusercontent.com/d/1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc=w400"
           alt="Logo"
           onerror="this.style.display='none'"
         />
@@ -1068,7 +1059,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </nav>
 
   <main class="content">
-    <!-- TAB: DASHBOARD -->
     <section id="tab-dashboard">
       <div class="page-head">
         <h1 id="dashTitle">Dashboard</h1>
@@ -1087,22 +1077,16 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
       </div>
     </section>
 
-    <!-- TAB: LIHAT LAPORAN
-         Alur: pilih jenis dulu → filter → daftar ringkas → klik → popup + unduh -->
     <section id="tab-lihat" class="hidden">
       <div class="page-head">
         <h1>Lihat Laporan</h1>
         <p>Pilih jenis laporan, lalu filter sesuai kebutuhan.</p>
       </div>
 
-      <!-- STEP 1: Pilih jenis laporan -->
       <div class="report-type-picker" id="reportTypePicker">
-        <!-- Saat nambah laporan baru, tambahkan tombol di sini:
-        <button type="button" class="report-type-btn" data-jenis="NamaLaporan">📋 Nama Laporan</button> -->
         <button type="button" class="report-type-btn" data-jenis="Mutasi">📋 Mutasi KSPT</button>
       </div>
 
-      <!-- STEP 2 & 3: Filter + daftar (muncul setelah jenis dipilih) -->
       <div id="reportContent" class="hidden">
         <div class="report-filter">
           <div class="filter-field">
@@ -1133,8 +1117,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
       </div>
     </section>
 
-    <!-- TAB: TULIS LAPORAN
-         Tambah laporan baru: copy <a class="report-btn"> -->
     <section id="tab-tulis" class="hidden">
       <div class="page-head">
         <h1>Tulis Laporan</h1>
@@ -1144,9 +1126,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
       <div class="placeholder-card" style="text-align:left;">
         <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
           <a href="mutasi.html" class="report-btn">📋 Mutasi KSPT</a>
-          <!-- CONTOH TAMBAHAN:
-          <a href="laporan2.html" class="report-btn">📋 Nama Laporan 2</a>
-          -->
         </div>
         <span class="badge" style="margin-top:18px;"><span class="badge-dot"></span>8 jenis laporan lain menyusul</span>
       </div>
@@ -1159,39 +1138,22 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    ⚠️  PANDUAN CEPAT SEBELUM MENGUBAH KODE  ⚠️
    ============================================================================
 
-   1. URL Apps Script
-      Cari: const API_URL = '...'
-
-   2. TAMBAH JENIS LAPORAN DI "Lihat Laporan"
-      - Tambah <button class="report-type-btn" data-jenis="NAMA"> di #reportTypePicker
-      - Tambah handler di JS (cari: handleReportTypeClick)
-      - Kalau backend siap, kirim action=laporan&jenis=NAMA
-
-   3. TAMBAH JENIS LAPORAN DI "Tulis Laporan"
-      - Copy <a class="report-btn" href="halaman.html"> di #tab-tulis
-
-   4. FILTER
-      Filter yang tersedia: Tanggal, Gerbang, Shift
-      Handler: [filterTanggal, filterGerbang, filterShift].forEach(...)
-
-   5. POPUP + UNDUH PDF
-      - Popup: #reportModal → berisi #reportModalDoc (render dokumen)
-      - Tombol Unduh PDF: #btnDownloadModal → window.print() dengan judul file otomatis
-        Format nama file: Gerbang-Tanggal-Shift
-
-   6. LOGOUT: doLogout() | SESSION: sessionStorage 'kspt_user'
+   1. URL Apps Script → const API_URL
+   2. URL Logo → cari "lh3.googleusercontent.com/d/1m6n3Bb..." (ada 3: brand-logo, topbar-logo, const LOGO_URL)
+   3. Tambah jenis laporan (tab Lihat):
+      - Tambah <button class="report-type-btn" data-jenis="NAMA">
+   4. Tambah jenis laporan (tab Tulis):
+      - Copy <a class="report-btn" href="halaman.html">
+   5. Popup + Unduh PDF: #reportModal + #btnDownloadModal
+   6. Logout: doLogout() | Session: sessionStorage 'kspt_user'
 
    ============================================================================ */
 
-/* ============================================================
-   KONFIGURASI
-   ============================================================ */
+/* KONFIGURASI */
 const API_URL = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
 const LOGO_URL = 'https://lh3.googleusercontent.com/d/1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc=w400';
 
-/* ============================================================
-   ELEMENTS
-   ============================================================ */
+/* ELEMENTS */
 const loginView       = document.getElementById('loginView');
 const appView         = document.getElementById('appView');
 const form            = document.getElementById('loginForm');
@@ -1216,7 +1178,6 @@ const confirmOverlay  = document.getElementById('confirmOverlay');
 const btnCancelLogout = document.getElementById('btnCancelLogout');
 const btnOkLogout     = document.getElementById('btnOkLogout');
 
-/* Lihat Laporan */
 const reportTypePicker = document.getElementById('reportTypePicker');
 const reportContent    = document.getElementById('reportContent');
 const filterTanggal    = document.getElementById('filterTanggal');
@@ -1225,13 +1186,11 @@ const filterShift      = document.getElementById('filterShift');
 const btnResetFilter   = document.getElementById('btnResetFilter');
 const reportList       = document.getElementById('reportList');
 
-/* Modal */
 const reportModal        = document.getElementById('reportModal');
 const reportModalDoc     = document.getElementById('reportModalDoc');
 const btnCloseModal      = document.getElementById('btnCloseModal');
 const btnDownloadModal   = document.getElementById('btnDownloadModal');
 
-/* State */
 let allNames = [];
 let acActiveIndex = -1;
 let acVisible = false;
@@ -1239,9 +1198,7 @@ let gerbangCache = [];
 let activeJenis = null;
 let activeModalData = null;
 
-/* ============================================================
-   TOGGLE PASSWORD
-   ============================================================ */
+/* TOGGLE PASSWORD */
 togglePw.addEventListener('click', () => {
   const isHidden = passwordInput.type === 'password';
   passwordInput.type = isHidden ? 'text' : 'password';
@@ -1250,9 +1207,7 @@ togglePw.addEventListener('click', () => {
     : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
 });
 
-/* ============================================================
-   TOAST
-   ============================================================ */
+/* TOAST */
 function showToast(message, type = 'success', duration = 2600) {
   const icons = {
     success: '<polyline points="20 6 9 17 4 12"/>',
@@ -1275,9 +1230,7 @@ function showToast(message, type = 'success', duration = 2600) {
   }, duration);
 }
 
-/* ============================================================
-   ESCAPE
-   ============================================================ */
+/* ESCAPE */
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -1285,9 +1238,7 @@ function escapeHtml(s) {
 }
 function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
 
-/* ============================================================
-   HELPERS LOGIN
-   ============================================================ */
+/* LOGIN HELPERS */
 function showError(msg) {
   errorText.textContent = msg;
   errorBox.classList.remove('show');
@@ -1301,9 +1252,7 @@ function setLoading(on) {
   btnLogin.querySelector('.btn-text').textContent = on ? 'Memeriksa...' : 'Masuk ✎';
 }
 
-/* ============================================================
-   SESSION
-   ============================================================ */
+/* SESSION */
 function getSession() {
   try {
     const raw = sessionStorage.getItem('kspt_user');
@@ -1313,9 +1262,7 @@ function getSession() {
 function setSession(user) { sessionStorage.setItem('kspt_user', JSON.stringify(user)); }
 function clearSession() { sessionStorage.removeItem('kspt_user'); }
 
-/* ============================================================
-   AUTOCOMPLETE NAMA
-   ============================================================ */
+/* AUTOCOMPLETE */
 async function loadNames(showToastOnError = false) {
   btnRefreshNames.classList.add('spinning');
   try {
@@ -1336,19 +1283,16 @@ async function loadNames(showToastOnError = false) {
     btnRefreshNames.classList.remove('spinning');
   }
 }
-
 function renderAutocomplete(query) {
   const q = (query || '').trim().toLowerCase();
   let filtered = allNames;
   if (q) filtered = allNames.filter(n => n.toLowerCase().includes(q));
   acActiveIndex = -1;
-
   if (!filtered.length) {
     acDropdown.innerHTML = `<div class="ac-empty">Nama "${escapeHtml(query)}" tidak ada di daftar. Coba ketik lain atau klik Muat ulang.</div>`;
     showAc();
     return;
   }
-
   acDropdown.innerHTML = '';
   filtered.forEach((name) => {
     const item = document.createElement('div');
@@ -1363,7 +1307,6 @@ function renderAutocomplete(query) {
   });
   showAc();
 }
-
 function highlightMatch(name, q) {
   if (!q) return escapeHtml(name);
   const lower = name.toLowerCase();
@@ -1374,7 +1317,6 @@ function highlightMatch(name, q) {
   const after  = name.slice(idx + q.length);
   return `${escapeHtml(before)}<mark style="background: var(--yellow); padding: 0 2px; border-radius: 3px;">${escapeHtml(match)}</mark>${escapeHtml(after)}`;
 }
-
 function showAc() { acDropdown.classList.add('show'); acVisible = true; }
 function hideAc() { acDropdown.classList.remove('show'); acVisible = false; acActiveIndex = -1; }
 function selectName(name) { namaInput.value = name; hideAc(); hideError(); passwordInput.focus(); }
@@ -1412,9 +1354,7 @@ btnRefreshNames.addEventListener('click', () => {
   loadNames(true).then(() => { if (acVisible) renderAutocomplete(namaInput.value); });
 });
 
-/* ============================================================
-   LOGIN SUBMIT
-   ============================================================ */
+/* LOGIN SUBMIT */
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   hideError();
@@ -1453,9 +1393,7 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-/* ============================================================
-   ENTER APP
-   ============================================================ */
+/* ENTER APP */
 function enterApp(user) {
   try {
     userName.textContent   = user.nama;
@@ -1475,9 +1413,7 @@ function enterApp(user) {
   }
 }
 
-/* ============================================================
-   TABS
-   ============================================================ */
+/* TABS */
 function switchTab(name) {
   tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
   ['dashboard','lihat','tulis'].forEach(k => {
@@ -1486,7 +1422,6 @@ function switchTab(name) {
   });
   if (name === 'lihat') {
     loadGerbangOptions();
-    // Reset pilihan jenis saat masuk tab lihat (user pilih dulu)
     activeJenis = null;
     reportContent.classList.add('hidden');
     reportTypePicker.querySelectorAll('.report-type-btn').forEach(b => b.classList.remove('active'));
@@ -1494,9 +1429,7 @@ function switchTab(name) {
 }
 tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-/* ============================================================
-   LOGOUT
-   ============================================================ */
+/* LOGOUT */
 btnLogout.addEventListener('click', () => confirmOverlay.classList.add('show'));
 btnCancelLogout.addEventListener('click', () => confirmOverlay.classList.remove('show'));
 btnOkLogout.addEventListener('click', () => { confirmOverlay.classList.remove('show'); doLogout(); });
@@ -1515,9 +1448,7 @@ function doLogout() {
   showToast('Kamu sudah keluar. Sampai jumpa!', 'info');
 }
 
-/* ============================================================
-   LIHAT LAPORAN — pilih jenis → filter → daftar → popup
-   ============================================================ */
+/* LIHAT LAPORAN */
 async function loadGerbangOptions() {
   if (gerbangCache.length) return;
   try {
@@ -1534,18 +1465,13 @@ async function loadGerbangOptions() {
   } catch (err) { console.error(err); }
 }
 
-/* Handler klik tombol jenis laporan */
 reportTypePicker.addEventListener('click', (e) => {
   const btn = e.target.closest('.report-type-btn');
   if (!btn) return;
   const jenis = btn.dataset.jenis;
   activeJenis = jenis;
-
-  // Visual aktif
   reportTypePicker.querySelectorAll('.report-type-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-
-  // Tampilkan filter & daftar
   reportContent.classList.remove('hidden');
   loadLaporanList(jenis);
 });
@@ -1553,7 +1479,6 @@ reportTypePicker.addEventListener('click', (e) => {
 async function loadLaporanList(jenis) {
   if (!jenis) jenis = activeJenis;
   if (!jenis) return;
-
   reportList.innerHTML = '<div class="report-empty">Memuat laporan...</div>';
   const params = new URLSearchParams({ action: 'laporan', jenis });
   if (filterTanggal.value) params.set('tanggal', filterTanggal.value);
@@ -1571,8 +1496,6 @@ async function loadLaporanList(jenis) {
   }
 }
 
-/* Render daftar ringkas: Gerbang / Nama / Shift / Jumlah deskripsi
-   Klik item → buka popup */
 function renderLaporan(list) {
   if (!list.length) {
     reportList.innerHTML = '<div class="report-empty">Belum ada laporan yang cocok dengan filter.</div>';
@@ -1596,11 +1519,8 @@ function renderLaporan(list) {
   });
 }
 
-/* ============================================================
-   POPUP DETAIL + UNDUH PDF
-   ============================================================ */
+/* POPUP DETAIL */
 function openReportModal(item) {
-  // Ambil detail lengkap dulu dari server (tanda tangan diambil dinamis)
   reportModalDoc.innerHTML = '<em>Memuat laporan...</em>';
   reportModal.classList.add('show');
 
@@ -1634,9 +1554,9 @@ function renderReportDoc(d) {
 
   reportModalDoc.innerHTML = `
     <div class="doc-header">
-             <div class="doc-logo">
-          <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'" />
-        </div>
+      <div class="doc-logo">
+        <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'" />
+      </div>
       <div class="doc-title">
         <div class="t1">FORM</div>
         <div class="t2">MUTASI KSPT</div>
@@ -1674,16 +1594,16 @@ function renderReportDoc(d) {
     <div class="doc-traffic-body">${escapeHtml(trafficText)}</div>
 
     <div class="doc-sign">
-            <div class="sig-cell">
-        <div class="sig-role">Menyerahkan,</div>
+      <div class="sig-cell">
+        <div class="sig-role">Menerima,</div>
         <div class="sig-space">
-          ${d.ttdMenyerahkan
-            ? `<img src="${escapeAttr(d.ttdMenyerahkan)}" alt="TTD Menyerahkan" onerror="this.style.display='none'" />`
+          ${d.ttdMenerima
+            ? `<img src="${escapeAttr(d.ttdMenerima)}" alt="TTD Menerima" onerror="this.style.display='none'" />`
             : ''}
         </div>
         <div>
-          <div class="sig-name">${escapeHtml(d.nama)}</div>
-          <div>KSPT ${escapeHtml(d.shift)}</div>
+          <div class="sig-name">${escapeHtml(d.namaMenerima || '(.....................)')}</div>
+          <div>KSPT ${escapeHtml(d.shiftMenerima || '')}</div>
         </div>
       </div>
       <div class="sig-cell">
@@ -1695,7 +1615,7 @@ function renderReportDoc(d) {
         </div>
         <div>
           <div class="sig-name">${escapeHtml(d.nama)}</div>
-          <div>${escapeHtml(d.shift)}</div>
+          <div>KSPT ${escapeHtml(d.shift)}</div>
         </div>
       </div>
       <div class="sig-cell">
@@ -1710,39 +1630,31 @@ function renderReportDoc(d) {
   `;
 }
 
-/* Tutup modal */
 btnCloseModal.addEventListener('click', () => reportModal.classList.remove('show'));
 reportModal.addEventListener('click', (e) => {
   if (e.target === reportModal) reportModal.classList.remove('show');
 });
 
-/* Unduh PDF — set judul dokumen agar nama file otomatis
-   Format: Gerbang-Tanggal-Shift  */
 btnDownloadModal.addEventListener('click', () => {
   if (!activeModalData) return;
   const d = activeModalData;
   const safe = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
   const filename = `${safe(d.gerbang)}-${safe(d.tanggal)}-${safe(d.shift)}`;
-  // Ganti judul sementara → browser memakai <title> saat print-to-PDF
   const oldTitle = document.title;
   document.title = filename;
   setTimeout(() => {
     window.print();
-    // kembalikan judul setelah dialog print muncul
     setTimeout(() => { document.title = oldTitle; }, 800);
   }, 150);
 });
 
-/* Util tanggal */
 function formatTanggalID(iso) {
   if (!iso) return '-';
   let s = String(iso).trim();
-  // Defensive: kalau masih ISO '2026-12-24T16:00:00.000Z' → ambil 'YYYY-MM-DD'
   if (s.indexOf('T') > 0) {
     try {
       const dt = new Date(s);
       if (!isNaN(dt.getTime())) {
-        // konversi ke GMT+8
         const utc = dt.getTime() + dt.getTimezoneOffset() * 60000;
         const g8 = new Date(utc + 8 * 3600000);
         const yyyy = g8.getFullYear();
@@ -1757,7 +1669,7 @@ function formatTanggalID(iso) {
   const [y, m, d] = s.split('-');
   return `${d}/${m}/${y}`;
 }
-/* Filter — trigger saat berubah */
+
 [filterTanggal, filterGerbang, filterShift].forEach(el => {
   el.addEventListener('change', () => {
     if (activeJenis) loadLaporanList(activeJenis);
@@ -1770,9 +1682,7 @@ btnResetFilter.addEventListener('click', () => {
   if (activeJenis) loadLaporanList(activeJenis);
 });
 
-/* ============================================================
-   INIT
-   ============================================================ */
+/* INIT */
 (function init() {
   loadNames();
   loadGerbangOptions();
