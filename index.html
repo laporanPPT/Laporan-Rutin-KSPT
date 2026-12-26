@@ -741,8 +741,8 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 /* Baris info gabungan: 1 kotak untuk Gerbang | Tanggal | Shift */
 .doc-info-bar {
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 12px;
+  grid-template-columns: 1fr 1fr 1fr;   /* 3 kolom sama lebar → tengah benar-benar di tengah */
+  gap: 8px;
   align-items: center;
   border: 1px solid #000;
   padding: 5px 10px;
@@ -750,6 +750,10 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-size: 11px;
   background: #fff;
 }
+.doc-info-bar > div { min-width: 0; }
+.doc-info-bar > div:nth-child(1) { text-align: left; }
+.doc-info-bar > div:nth-child(2) { text-align: center; }
+.doc-info-bar > div:nth-child(3) { text-align: right; }
 .doc-info-bar strong { font-weight: 700; }
 
 .doc-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; }
@@ -1605,10 +1609,10 @@ function renderReportDoc(d) {
       </div>
     </div>
 
-       <div class="doc-info-bar">
+           <div class="doc-info-bar">
       <div><strong>Gerbang:</strong> ${escapeHtml(d.gerbang)}</div>
       <div><strong>Hari/Tanggal:</strong> ${nowStr}</div>
-      <div style="text-align:right;"><strong>${escapeHtml(d.shift)}</strong></div>
+      <div><strong>${escapeHtml(d.shift)}</strong></div>
     </div>
 
     <table class="doc-table">
