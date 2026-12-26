@@ -878,7 +878,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     <div class="brand">
       <div class="brand-logo">
         <img
-          src="https://drive.google.com/uc?export=view&id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc"
+          src="https://drive.google.com/thumbnail?id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc&sz=w400"
           alt="Logo"
           onerror="this.style.display='none'; this.parentNode.innerHTML='<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'#1f2937\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M9 12l2 2 4-4\'/><circle cx=\'12\' cy=\'12\' r=\'9\'/></svg>';"
         />
@@ -1010,7 +1010,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     <div class="topbar-left">
       <div class="topbar-logo">
         <img
-          src="https://drive.google.com/uc?export=view&id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc"
+          src="https://drive.google.com/thumbnail?id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc&sz=w400"
           alt="Logo"
           onerror="this.style.display='none'"
         />
@@ -1182,7 +1182,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    KONFIGURASI
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
-const LOGO_URL = 'https://drive.google.com/uc?export=view&id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc';
+const LOGO_URL = 'https://drive.google.com/thumbnail?id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc&sz=w400';
 
 /* ============================================================
    ELEMENTS
@@ -1672,16 +1672,16 @@ function renderReportDoc(d) {
     <div class="doc-traffic-body">${escapeHtml(trafficText)}</div>
 
     <div class="doc-sign">
-      <div class="sig-cell">
-        <div class="sig-role">Menerima,</div>
+            <div class="sig-cell">
+        <div class="sig-role">Menyerahkan,</div>
         <div class="sig-space">
-          ${d.ttdMenerima
-            ? `<img src="${escapeAttr(d.ttdMenerima)}" alt="TTD Menerima" onerror="this.style.display='none'" />`
+          ${d.ttdMenyerahkan
+            ? `<img src="${escapeAttr(d.ttdMenyerahkan)}" alt="TTD Menyerahkan" onerror="this.style.display='none'" />`
             : ''}
         </div>
         <div>
-          <div class="sig-name">${escapeHtml(d.namaMenerima || '(.....................)')}</div>
-          <div>KSPT ${escapeHtml(d.shiftMenerima || '')}</div>
+          <div class="sig-name">${escapeHtml(d.nama)}</div>
+          <div>KSPT ${escapeHtml(d.shift)}</div>
         </div>
       </div>
       <div class="sig-cell">
@@ -1734,10 +1734,27 @@ btnDownloadModal.addEventListener('click', () => {
 /* Util tanggal */
 function formatTanggalID(iso) {
   if (!iso) return '-';
-  const [y, m, d] = String(iso).split('-');
+  let s = String(iso).trim();
+  // Defensive: kalau masih ISO '2026-12-24T16:00:00.000Z' → ambil 'YYYY-MM-DD'
+  if (s.indexOf('T') > 0) {
+    try {
+      const dt = new Date(s);
+      if (!isNaN(dt.getTime())) {
+        // konversi ke GMT+8
+        const utc = dt.getTime() + dt.getTimezoneOffset() * 60000;
+        const g8 = new Date(utc + 8 * 3600000);
+        const yyyy = g8.getFullYear();
+        const mm = String(g8.getMonth() + 1).padStart(2, '0');
+        const dd = String(g8.getDate()).padStart(2, '0');
+        s = `${yyyy}-${mm}-${dd}`;
+      } else {
+        s = s.split('T')[0];
+      }
+    } catch { s = s.split('T')[0]; }
+  }
+  const [y, m, d] = s.split('-');
   return `${d}/${m}/${y}`;
 }
-
 /* Filter — trigger saat berubah */
 [filterTanggal, filterGerbang, filterShift].forEach(el => {
   el.addEventListener('change', () => {
