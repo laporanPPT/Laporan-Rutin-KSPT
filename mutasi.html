@@ -12,10 +12,11 @@
    📘 PANDUAN EDIT CEPAT (mutasi.html)
    ------------------------------------------------------------
    • URL Apps Script   → const API_URL
+   • URL Logo          → const LOGO_URL
    • Key draft         → const DRAFT_KEY
    • Maks baris detail → const MAX_ROWS
    • Shift otomatis    → function autoShift()
-   • Tanda tangan      → renderDoc() → blok .doc-sign
+   • Tanda tangan      → renderDocTo() → blok .doc-sign
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -181,7 +182,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .detail-row .time-field label,
 .detail-row .desc-field label { font-size: 17px; margin-bottom: 2px; }
 .detail-row input[type="time"] { text-align: center; font-size: 18px; }
-/* Deskripsi auto-grow sesuai isi */
 .detail-row textarea {
   min-height: 42px;
   height: auto;
@@ -412,12 +412,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-size: 8px; text-align: center; color: #0b3b6f;
   font-weight: 600; line-height: 1.15;
 }
+/* Logo: JANGAN pakai mix-blend-mode — PNG transparan sudah cukup */
 .doc-logo img {
   width: 90px;
   max-height: 50px;
   object-fit: contain;
   margin-bottom: 2px;
-  mix-blend-mode: multiply;   /* trik: latar putih/hitam jadi "menyatu" dengan kertas */
+  background: transparent;
 }
 .doc-title { text-align: center; }
 .doc-title .t1 { font-size: 12px; letter-spacing: 1px; font-weight: 700; }
@@ -465,7 +466,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .doc-sign .sig-role { font-weight: 700; }
 .doc-sign .sig-space { flex: 1; display: flex; align-items: center; justify-content: center; }
-.doc-sign .sig-space img { max-height: 42px; max-width: 120px; object-fit: contain; }
+.doc-sign .sig-space img { max-height: 42px; max-width: 120px; object-fit: contain; background: transparent; }
 .doc-sign .sig-name {
   font-weight: 700; text-decoration: underline; margin-bottom: 2px;
 }
@@ -481,8 +482,25 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .card { padding: 18px 14px; }
   .card-title { font-size: 23px; }
 
-  .grid-2 { grid-template-columns: 1fr; gap: 0; }
-   /* Di HP: jam + deskripsi tetap berdampingan, tombol hapus di pojok kanan atas */
+  /* Info Umum — TETAP 2 kolom berdampingan di HP */
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .grid-2 .field {
+    margin-bottom: 10px;
+  }
+  .grid-2 .field label {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .grid-2 .field input,
+  .grid-2 .field select {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  /* Detail row: jam + deskripsi berdampingan, tombol hapus di pojok */
   .detail-row {
     grid-template-columns: 78px 1fr;
     grid-template-areas: "time desc" "remove desc";
@@ -556,7 +574,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </header>
 
-<!-- MODE FORM (tulis laporan baru) -->
+<!-- MODE FORM -->
 <div class="container" id="formContainer">
   <div class="page-head">
     <h1>Tulis Mutasi KSPT</h1>
@@ -579,11 +597,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     </div>
     <div class="grid-2">
       <div class="field">
-        <label for="shift">Shift <small style="font-family:'Patrick Hand';font-size:13px;color:var(--ink-soft);">(otomatis, bisa diubah)</small></label>
+        <label for="shift">Shift</label>
         <select id="shift">
-          <option value="Shift 1">Shift 1 (06:30 – 14:30)</option>
-          <option value="Shift 2">Shift 2 (14:30 – 22:30)</option>
-          <option value="Shift 3">Shift 3 (22:30 – 06:30)</option>
+          <option value="Shift 1">Shift 1</option>
+          <option value="Shift 2">Shift 2</option>
+          <option value="Shift 3">Shift 3</option>
         </select>
       </div>
       <div class="field">
@@ -632,7 +650,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- MODE VIEW (laporan lama, tanpa form) -->
+<!-- MODE VIEW -->
 <div class="container hidden" id="viewContainer">
   <div class="page-head">
     <h1>Detail Laporan Mutasi</h1>
@@ -687,24 +705,23 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    ============================================================================
 
    1. URL APPS SCRIPT → const API_URL
-   2. KEY DRAFT       → const DRAFT_KEY
-   3. MAKS BARIS      → const MAX_ROWS
-   4. SHIFT OTOMATIS  → function autoShift()
-   5. KIRIM LAPORAN   → btnOkConfirm handler → fetch POST action=saveMutasi
-      Setelah sukses → reset form, hapus draft, toast sukses
-      (Tidak buka preview — lihat hasil di menu "Lihat Laporan")
-   6. MODE VIEW       → mutasi.html?view=ID → initViewMode(id)
-      Langsung render dokumen cetak (tanpa form)
-   7. AUTO-GROW       → textarea deskripsi (detail-row .row-desc)
+   2. URL LOGO         → const LOGO_URL
+   3. KEY DRAFT        → const DRAFT_KEY
+   4. MAKS BARIS       → const MAX_ROWS
+   5. SHIFT OTOMATIS   → function autoShift()
+   6. KIRIM LAPORAN    → btnOkConfirm → fetch POST action=saveMutasi
+      Sukses → reset form, hapus draft, toast (TIDAK buka preview)
+   7. MODE VIEW        → mutasi.html?view=ID → initViewMode(id)
+   8. AUTO-GROW        → textarea deskripsi (detail-row .row-desc)
 
    ============================================================================ */
 
 const API_URL   = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
 const DRAFT_KEY = 'kspt_mutasi_draft_v1';
 const MAX_ROWS  = 15;
-const LOGO_URL = 'https://lh3.googleusercontent.com/d/1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc=w400';
+const LOGO_URL  = 'https://lh3.googleusercontent.com/d/1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc=w400';
 
-/* Elements */
+/* ELEMENTS */
 const btnBack          = document.getElementById('btnBack');
 const pageTitle        = document.getElementById('pageTitle');
 const pageSubtitle     = document.getElementById('pageSubtitle');
@@ -759,9 +776,9 @@ function getTodayGMT8() {
 }
 function autoShift(dateObj) {
   const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
-  if (mins >= 390 && mins < 870)  return 'Shift 1';   // 06:30–14:30
-  if (mins >= 870 && mins < 1350) return 'Shift 2';   // 14:30–22:30
-  return 'Shift 3';                                    // 22:30–06:30
+  if (mins >= 390 && mins < 870)  return 'Shift 1';
+  if (mins >= 870 && mins < 1350) return 'Shift 2';
+  return 'Shift 3';
 }
 function formatTanggalID(iso) {
   if (!iso) return '-';
@@ -842,7 +859,7 @@ function populateGerbang(list) {
   if (saved && list.includes(saved)) gerbangSelect.value = saved;
 }
 
-/* Detail rows — 2 kolom berdampingan (jam + deskripsi auto-grow) */
+/* Detail rows */
 function makeDetailRow(jam = '', deskripsi = '') {
   const row = document.createElement('div');
   row.className = 'detail-row';
@@ -874,7 +891,6 @@ function makeDetailRow(jam = '', deskripsi = '') {
     setTimeout(() => { row.remove(); updateCounter(); saveDraft(); }, 180);
   });
 
-  // Auto-resize textarea deskripsi mengikuti isi
   const ta = row.querySelector('.row-desc');
   const autoResize = () => {
     ta.style.height = 'auto';
@@ -902,7 +918,7 @@ function addRow(jam = '', desc = '') {
 }
 btnAddRow.addEventListener('click', () => addRow());
 
-/* Draft (localStorage) */
+/* Draft */
 function saveDraft() {
   const user = getSession();
   const rows = [];
@@ -930,7 +946,7 @@ function loadDraft() {
 }
 function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
 
-/* Init form mode */
+/* Init form */
 function initFormMode() {
   const user = getSession();
   if (!user || !user.nama) { window.location.href = 'index.html'; return; }
@@ -977,7 +993,7 @@ function initFormMode() {
   });
 }
 
-/* Back button */
+/* Back */
 btnBack.addEventListener('click', () => {
   showToast('Data tersimpan otomatis. Kembali ke menu...', 'info', 1200);
   setTimeout(() => { window.location.href = 'index.html'; }, 600);
@@ -1036,7 +1052,7 @@ function validateForm(data) {
   return true;
 }
 
-/* Render dokumen — fleksibel: target container mana pun */
+/* Render dokumen */
 function renderDocTo(target, data) {
   const rowsSorted = [...(data.rows || [])].sort((a,b) => (a.jam||'').localeCompare(b.jam||''));
   const detailHtml = rowsSorted.map(r => `
@@ -1052,7 +1068,7 @@ function renderDocTo(target, data) {
   target.innerHTML = `
     <div class="doc">
       <div class="doc-header">
-                <div class="doc-logo">
+        <div class="doc-logo">
           <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'" />
         </div>
         <div class="doc-title">
@@ -1104,7 +1120,7 @@ function renderDocTo(target, data) {
             <div>KSPT ${escapeHtml(data.shiftMenerima || '')}</div>
           </div>
         </div>
-               <div class="sig-cell">
+        <div class="sig-cell">
           <div class="sig-role">Menyerahkan,</div>
           <div class="sig-space">
             ${data.ttdMenyerahkan
@@ -1129,7 +1145,7 @@ function renderDocTo(target, data) {
   `;
 }
 
-/* Preview (tombol "Lihat Hasil") */
+/* Preview */
 btnPreview.addEventListener('click', () => {
   const data = collectData();
   renderDocTo(docPreview, data);
@@ -1156,7 +1172,6 @@ confirmOverlay.addEventListener('click', (e) => {
   if (e.target === confirmOverlay) confirmOverlay.classList.remove('show');
 });
 
-/* YA, KIRIM — kirim ke Sheet, reset form (tanpa buka preview) */
 btnOkConfirm.addEventListener('click', () => {
   confirmOverlay.classList.remove('show');
   const data = collectData();
@@ -1191,10 +1206,7 @@ btnOkConfirm.addEventListener('click', () => {
   });
 });
 
-/* ============================================================
-   MODE VIEW — mutasi.html?view=ID
-   Tampilkan preview cetak saja (tanpa form isi)
-   ============================================================ */
+/* MODE VIEW */
 function initViewMode(id) {
   formContainer.classList.add('hidden');
   viewContainer.classList.remove('hidden');
@@ -1257,7 +1269,7 @@ btnViewPrint.addEventListener('click', () => {
   }, 150);
 });
 
-/* INIT — deteksi mode */
+/* INIT */
 (function init() {
   const params = new URLSearchParams(window.location.search);
   const viewId = params.get('view');
