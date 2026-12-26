@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 <title>Laporan Rutin KSPT — Buku Catatan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,17 +15,16 @@
     color: #1f2937;
     background-color: #fbf6e9;
     background-image:
-      /* garis kertas */
       repeating-linear-gradient(
         transparent 0px, transparent 31px,
         rgba(120, 150, 190, 0.18) 31px, rgba(120, 150, 190, 0.18) 32px
       ),
-      /* tekstur noise halus */
       radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
       radial-gradient(rgba(0,0,0,0.015) 1px, transparent 1px);
     background-size: 100% 32px, 7px 7px, 11px 11px;
     background-position: 0 0, 0 0, 3px 5px;
     user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
     min-height: 100vh;
     position: relative;
   }
@@ -48,24 +47,13 @@
 
   .hidden { display: none !important; }
 
-  /* ====== Kertas miring & bayangan ====== */
+  /* ====== Kartu sketsa ====== */
   .sketch-box {
     background: var(--paper-card);
     border: 2.5px solid var(--ink);
     border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
     box-shadow: 4px 5px 0 rgba(31, 41, 55, 0.9);
     position: relative;
-  }
-  .sketch-box::before {
-    /* highlight marker kuning di sudut */
-    content: "";
-    position: absolute;
-    top: -10px; left: 24px;
-    width: 70px; height: 14px;
-    background: var(--yellow-soft);
-    transform: rotate(-2deg);
-    z-index: -1;
-    opacity: 0.85;
   }
 
   /* ====== LOGIN VIEW ====== */
@@ -76,7 +64,7 @@
     position: relative;
   }
   .login-card {
-    width: 100%; max-width: 430px;
+    width: 100%; max-width: 440px;
     padding: 36px 30px 28px;
     transform: rotate(-0.8deg);
     animation: dropIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -85,8 +73,6 @@
     0%   { opacity: 0; transform: translateY(-30px) rotate(-6deg) scale(0.92); }
     100% { opacity: 1; transform: translateY(0) rotate(-0.8deg) scale(1); }
   }
-
-  /* Pita isolasi di atas kartu */
   .tape {
     position: absolute;
     top: -16px; left: 50%;
@@ -100,7 +86,7 @@
 
   .brand {
     display: flex; flex-direction: column; align-items: center;
-    gap: 6px; margin-bottom: 26px;
+    gap: 6px; margin-bottom: 22px;
   }
   .brand-logo {
     width: 64px; height: 64px;
@@ -125,8 +111,90 @@
     font-style: italic;
   }
 
-  /* ====== FORM FIELD HAND-DRAWN ====== */
-  .field { position: relative; margin-bottom: 22px; }
+  /* ====== CHIP DAFTAR NAMA ====== */
+  .name-picker {
+    margin-bottom: 18px;
+  }
+  .name-picker-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .name-picker-label {
+    font-family: 'Caveat', cursive;
+    font-size: 20px; font-weight: 600;
+    color: var(--ink);
+    transform: rotate(-1deg);
+    transform-origin: left;
+  }
+  .btn-refresh-names {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 14px;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 2px solid var(--ink-soft);
+    border-radius: 8px 20px 8px 20px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-refresh-names:hover { color: var(--ink); border-color: var(--ink); background: var(--yellow-soft); }
+  .btn-refresh-names svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.5; }
+  .btn-refresh-names.spinning svg { animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .name-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+    padding: 4px 2px;
+    scrollbar-width: thin;
+  }
+  .name-chips::-webkit-scrollbar { width: 6px; }
+  .name-chips::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 3px; }
+
+  .name-chip {
+    padding: 8px 14px;
+    font-family: 'Caveat', cursive;
+    font-size: 19px; font-weight: 600;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 14px 40px 14px 40px / 40px 14px 40px 14px;
+    box-shadow: 2px 2px 0 rgba(31,41,55,0.8);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    min-height: 44px;
+    display: inline-flex; align-items: center;
+  }
+  .name-chip:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .name-chip:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .name-chip.active {
+    background: var(--yellow);
+    transform: rotate(-1deg);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .name-chips-empty {
+    font-size: 15px;
+    color: var(--ink-soft);
+    font-style: italic;
+    padding: 6px 2px;
+  }
+  .name-chips-loading {
+    font-size: 15px;
+    color: var(--ink-soft);
+    font-style: italic;
+    padding: 6px 2px;
+  }
+
+  /* ====== FORM FIELD ====== */
+  .field { position: relative; margin-bottom: 20px; }
   .field label {
     display: block;
     font-family: 'Caveat', cursive;
@@ -156,9 +224,7 @@
     border-bottom-color: var(--blue);
     border-bottom-width: 3px;
   }
-  .field input:focus + .underline-accent {
-    transform: scaleX(1);
-  }
+  .field input:focus + .underline-accent { transform: scaleX(1); }
   .underline-accent {
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -184,7 +250,7 @@
   .toggle-pw {
     position: absolute; right: 2px; top: 50%;
     transform: translateY(-50%);
-    width: 34px; height: 34px;
+    width: 40px; height: 40px;
     display: grid; place-items: center;
     background: transparent;
     border: 2px solid transparent;
@@ -193,16 +259,12 @@
     color: var(--ink-soft);
     transition: all 0.2s ease;
   }
-  .toggle-pw:hover {
-    color: var(--ink);
-    border-color: var(--ink);
-    transform: translateY(-50%) rotate(8deg);
-  }
+  .toggle-pw:hover { color: var(--ink); border-color: var(--ink); }
   .toggle-pw svg { width: 20px; height: 20px; }
 
-  /* ====== BUTTON HAND-DRAWN ====== */
+  /* ====== BUTTON ====== */
   .btn-login {
-    width: 100%; height: 54px;
+    width: 100%; height: 56px;
     margin-top: 6px;
     font-family: 'Caveat', cursive;
     font-size: 24px; font-weight: 700;
@@ -216,14 +278,8 @@
     position: relative;
     display: flex; align-items: center; justify-content: center; gap: 8px;
   }
-  .btn-login:hover:not(:disabled) {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--ink);
-  }
-  .btn-login:active:not(:disabled) {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--ink);
-  }
+  .btn-login:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn-login:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
   .btn-login:disabled { opacity: 0.75; cursor: not-allowed; }
   .btn-login .spinner {
     width: 20px; height: 20px;
@@ -234,7 +290,6 @@
     display: none;
   }
   .btn-login.loading .spinner { display: block; }
-  @keyframes spin { to { transform: rotate(360deg); } }
 
   .footer {
     margin-top: 22px;
@@ -245,7 +300,7 @@
     transform: rotate(-0.5deg);
   }
 
-  /* ====== INLINE ERROR (bukan popup — nempel di dalam kartu) ====== */
+  /* ====== INLINE ERROR ====== */
   .error-note {
     display: none;
     align-items: flex-start; gap: 10px;
@@ -259,10 +314,7 @@
     box-shadow: 2px 2px 0 rgba(230, 57, 70, 0.5);
     transform: rotate(-0.6deg);
   }
-  .error-note.show {
-    display: flex;
-    animation: wiggle 0.5s ease;
-  }
+  .error-note.show { display: flex; animation: wiggle 0.5s ease; }
   .error-note svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; stroke: var(--red); }
   @keyframes wiggle {
     0%,100% { transform: rotate(-0.6deg) translateX(0); }
@@ -272,12 +324,13 @@
     80% { transform: rotate(0deg) translateX(4px); }
   }
 
-  /* ====== SUCCESS OVERLAY HAND-DRAWN ====== */
+  /* ====== SUCCESS OVERLAY ====== */
   .success-overlay {
     position: fixed; inset: 0; z-index: 50;
     display: none; align-items: center; justify-content: center;
     background: rgba(251, 246, 233, 0.92);
     backdrop-filter: blur(4px);
+    padding: 20px;
   }
   .success-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -313,12 +366,87 @@
     color: var(--ink); margin-bottom: 4px;
     line-height: 1.1;
   }
-  .success-card p {
-    font-size: 17px; color: var(--ink-soft);
-    font-style: italic;
-  }
+  .success-card p { font-size: 17px; color: var(--ink-soft); font-style: italic; }
 
-  /* ====== TOAST NOTIFIKASI (bukan popup) ====== */
+  /* ====== LOGOUT CONFIRM DIALOG (tengah layar) ====== */
+  .confirm-overlay {
+    position: fixed; inset: 0; z-index: 80;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(31, 41, 55, 0.55);
+    backdrop-filter: blur(6px);
+    padding: 20px;
+  }
+  .confirm-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
+
+  .confirm-card {
+    width: 100%; max-width: 380px;
+    padding: 32px 28px 24px;
+    text-align: center;
+    transform: rotate(-1.2deg);
+    animation: confirmPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes confirmPop {
+    0% { opacity: 0; transform: scale(0.7) rotate(-10deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-1.2deg); }
+  }
+  .confirm-icon {
+    width: 76px; height: 76px; margin: 0 auto 18px;
+    display: grid; place-items: center;
+    border-radius: 50% 46% 54% 50% / 50% 52% 48% 50%;
+    background: var(--orange);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-4deg);
+  }
+  .confirm-icon svg { width: 38px; height: 38px; stroke: var(--ink); stroke-width: 2.8; }
+  .confirm-title {
+    font-family: 'Caveat', cursive;
+    font-size: 30px; font-weight: 700;
+    color: var(--ink); margin-bottom: 6px;
+    line-height: 1.1;
+  }
+  .confirm-msg {
+    font-size: 17px; color: var(--ink-soft);
+    margin-bottom: 22px; line-height: 1.4;
+  }
+  .confirm-actions {
+    display: flex; gap: 12px;
+    justify-content: center;
+  }
+  .confirm-btn {
+    flex: 1;
+    min-height: 48px;
+    padding: 10px 18px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px; font-weight: 700;
+    cursor: pointer;
+    border: 2.5px solid var(--ink);
+    transition: all 0.15s ease;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .confirm-btn.cancel {
+    color: var(--ink);
+    background: var(--paper);
+    border-radius: 14px 40px 14px 40px / 40px 14px 40px 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .confirm-btn.cancel:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .confirm-btn.ok {
+    color: #fff;
+    background: var(--red);
+    border-radius: 40px 14px 40px 14px / 14px 40px 14px 40px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .confirm-btn.ok:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .confirm-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+  /* ====== TOAST ====== */
   .toast-wrap {
     position: fixed;
     top: 18px; right: 18px;
@@ -368,13 +496,13 @@
   .topbar {
     position: sticky; top: 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
     padding: 12px 22px;
-    background: rgba(251, 246, 233, 0.92);
+    background: rgba(251, 246, 233, 0.95);
     backdrop-filter: blur(8px);
     border-bottom: 2.5px solid var(--ink);
   }
-  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .topbar-logo {
     width: 42px; height: 42px;
     display: grid; place-items: center;
@@ -400,7 +528,7 @@
     margin-top: 2px;
   }
 
-  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .user-chip {
     display: flex; align-items: center; gap: 8px;
     padding: 4px 12px 4px 4px;
@@ -427,7 +555,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .btn-logout {
-    height: 40px; padding: 0 14px;
+    height: 44px; padding: 0 14px;
     font-family: 'Caveat', cursive;
     font-size: 19px; font-weight: 700;
     color: var(--ink);
@@ -449,7 +577,7 @@
   .btn-logout:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
   .btn-logout svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 2.5; transition: stroke 0.15s; }
 
-  /* ====== TABS HAND-DRAWN ====== */
+  /* ====== TABS ====== */
   .tabs {
     display: flex; gap: 10px;
     padding: 16px 22px;
@@ -459,7 +587,8 @@
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
     display: flex; align-items: center; gap: 8px;
-    padding: 8px 18px;
+    padding: 10px 18px;
+    min-height: 48px;
     font-family: 'Caveat', cursive;
     font-size: 21px; font-weight: 600;
     color: var(--ink);
@@ -474,15 +603,8 @@
   }
   .tab:nth-child(2) { transform: rotate(0.5deg); }
   .tab:nth-child(3) { transform: rotate(-0.3deg); }
-  .tab:hover {
-    transform: translate(-2px, -2px) rotate(0deg);
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  .tab.active {
-    background: var(--yellow);
-    transform: rotate(0deg) translateY(2px);
-    box-shadow: 1px 1px 0 var(--ink);
-  }
+  .tab:hover { transform: translate(-2px, -2px) rotate(0deg); box-shadow: 4px 4px 0 var(--ink); }
+  .tab.active { background: var(--yellow); transform: rotate(0deg) translateY(2px); box-shadow: 1px 1px 0 var(--ink); }
   .tab svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 2.3; }
 
   /* ====== CONTENT ====== */
@@ -505,12 +627,8 @@
     line-height: 1.05;
     margin-bottom: 4px;
   }
-  .page-head p {
-    font-size: 17px; color: var(--ink-soft);
-    font-style: italic;
-  }
+  .page-head p { font-size: 17px; color: var(--ink-soft); font-style: italic; }
 
-  /* ====== PLACEHOLDER CARD HAND-DRAWN ====== */
   .placeholder-card {
     background: var(--paper-card);
     border: 2.5px solid var(--ink);
@@ -520,16 +638,6 @@
     text-align: center;
     position: relative;
     transform: rotate(0.3deg);
-  }
-  .placeholder-card::before {
-    content: "";
-    position: absolute;
-    top: -12px; right: 40px;
-    width: 60px; height: 20px;
-    background: rgba(255, 138, 76, 0.5);
-    transform: rotate(4deg);
-    border-left: 1px dashed rgba(0,0,0,0.2);
-    border-right: 1px dashed rgba(0,0,0,0.2);
   }
   .placeholder-icon {
     width: 80px; height: 80px; margin: 0 auto 18px;
@@ -577,24 +685,71 @@
     50% { transform: scale(1.35); }
   }
 
-  /* ====== RESPONSIVE ====== */
+  /* ====== RESPONSIVE MOBILE ====== */
   @media (max-width: 640px) {
-    .login-card { padding: 32px 22px 22px; }
+    #loginView { padding: 20px 14px; align-items: flex-start; padding-top: 32px; }
+    .login-card { padding: 30px 20px 22px; transform: rotate(-0.6deg); }
+    .tape { width: 70px; height: 22px; top: -14px; }
     .brand-title { font-size: 28px; }
-    .topbar { padding: 10px 14px; }
+    .brand-subtitle { font-size: 14px; }
+    .brand-logo { width: 56px; height: 56px; }
+    .brand-logo svg { width: 28px; height: 28px; }
+
+    .name-picker-label { font-size: 18px; }
+    .name-chips { max-height: 130px; gap: 6px; }
+    .name-chip { font-size: 17px; padding: 7px 12px; min-height: 40px; }
+
+    .field label { font-size: 19px; }
+    .field input { height: 48px; font-size: 17px; padding: 0 42px 0 42px; }
+    .toggle-pw { width: 42px; height: 42px; }
+    .btn-login { height: 54px; font-size: 22px; }
+
+    .success-card { padding: 28px 24px; transform: rotate(-1.5deg); }
+    .success-card h2 { font-size: 26px; }
+    .success-card p { font-size: 15px; }
+    .success-stamp { width: 72px; height: 72px; }
+    .success-stamp svg { width: 36px; height: 36px; }
+
+    .confirm-card { padding: 26px 20px 20px; }
+    .confirm-title { font-size: 26px; }
+    .confirm-msg { font-size: 16px; }
+    .confirm-icon { width: 64px; height: 64px; }
+    .confirm-icon svg { width: 30px; height: 30px; }
+    .confirm-btn { font-size: 20px; min-height: 50px; }
+
+    .topbar { padding: 10px 14px; gap: 8px; }
+    .topbar-logo { width: 38px; height: 38px; }
+    .topbar-logo svg { width: 20px; height: 20px; }
     .topbar-title { font-size: 20px; }
+    .topbar-title small { font-size: 11px; }
     .user-name { display: none; }
     .user-chip { padding: 3px; }
     .btn-logout span { display: none; }
-    .btn-logout { padding: 0 10px; }
+    .btn-logout { padding: 0 12px; min-width: 44px; height: 44px; justify-content: center; }
+    .btn-logout svg { width: 20px; height: 20px; }
+
     .tabs { padding: 12px 14px; gap: 8px; }
-    .tab { font-size: 18px; padding: 6px 14px; }
+    .tab { font-size: 19px; padding: 9px 14px; min-height: 46px; }
+    .tab svg { width: 18px; height: 18px; }
+
     .content { padding: 20px 14px 36px; }
     .page-head h1 { font-size: 32px; }
+    .page-head p { font-size: 16px; }
     .placeholder-card { padding: 32px 20px; }
     .placeholder-card h2 { font-size: 26px; }
+    .placeholder-icon { width: 68px; height: 68px; }
+    .placeholder-icon svg { width: 32px; height: 32px; }
+
     .toast-wrap { top: 10px; right: 10px; left: 10px; }
-    .toast { min-width: 0; max-width: none; }
+    .toast { min-width: 0; max-width: none; font-size: 16px; }
+  }
+
+  /* Layar sangat sempit */
+  @media (max-width: 360px) {
+    .brand-title { font-size: 25px; }
+    .btn-login { font-size: 20px; }
+    .tab { font-size: 17px; padding: 8px 12px; }
+    .confirm-btn { font-size: 18px; }
   }
 </style>
 </head>
@@ -616,7 +771,6 @@
       <div class="brand-subtitle">~ catat semua laporanmu di sini ~</div>
     </div>
 
-    <!-- Inline error (bukan popup) -->
     <div class="error-note" id="errorBox">
       <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"/>
@@ -624,6 +778,24 @@
         <line x1="12" y1="16" x2="12.01" y2="16"/>
       </svg>
       <span id="errorText">Terjadi kesalahan.</span>
+    </div>
+
+    <!-- Daftar nama dari sheet -->
+    <div class="name-picker">
+      <div class="name-picker-head">
+        <span class="name-picker-label">Pilih nama kamu:</span>
+        <button type="button" class="btn-refresh-names" id="btnRefreshNames" title="Muat ulang daftar nama">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          Muat ulang
+        </button>
+      </div>
+      <div class="name-chips" id="nameChips">
+        <div class="name-chips-loading">Memuat daftar nama...</div>
+      </div>
     </div>
 
     <form id="loginForm" autocomplete="off">
@@ -677,6 +849,25 @@
     </div>
     <h2 id="welcomeText">Selamat datang!</h2>
     <p>Sebentar ya, kita buka halamannya...</p>
+  </div>
+</div>
+
+<!-- ====== LOGOUT CONFIRM DIALOG (tengah layar) ====== -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-card sketch-box">
+    <div class="confirm-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+    </div>
+    <div class="confirm-title">Keluar sekarang?</div>
+    <div class="confirm-msg">Kamu harus login lagi untuk masuk ke laporan berikutnya.</div>
+    <div class="confirm-actions">
+      <button class="confirm-btn cancel" id="btnCancelLogout">Batal</button>
+      <button class="confirm-btn ok" id="btnOkLogout">Ya, Keluar</button>
+    </div>
   </div>
 </div>
 
@@ -825,6 +1016,11 @@ const inlineName = document.getElementById('inlineName');
 const btnLogout = document.getElementById('btnLogout');
 const tabs = document.querySelectorAll('.tab');
 const toastWrap = document.getElementById('toastWrap');
+const nameChips = document.getElementById('nameChips');
+const btnRefreshNames = document.getElementById('btnRefreshNames');
+const confirmOverlay = document.getElementById('confirmOverlay');
+const btnCancelLogout = document.getElementById('btnCancelLogout');
+const btnOkLogout = document.getElementById('btnOkLogout');
 
 /* ============================================================
    TOGGLE PASSWORD
@@ -838,7 +1034,7 @@ togglePw.addEventListener('click', () => {
 });
 
 /* ============================================================
-   TOAST NOTIFIKASI (bukan popup)
+   TOAST
    ============================================================ */
 function showToast(message, type = 'success', duration = 2600) {
   const icons = {
@@ -855,7 +1051,6 @@ function showToast(message, type = 'success', duration = 2600) {
     <span>${message}</span>
   `;
   toastWrap.appendChild(toast);
-  // beri rotasi acak biar makin hand-drawn
   toast.style.transform = `rotate(${(Math.random() * 2 - 1).toFixed(2)}deg)`;
   setTimeout(() => {
     toast.classList.add('out');
@@ -864,7 +1059,7 @@ function showToast(message, type = 'success', duration = 2600) {
 }
 
 /* ============================================================
-   HELPERS LOGIN
+   HELPERS
    ============================================================ */
 function showError(msg) {
   errorText.textContent = msg;
@@ -890,6 +1085,73 @@ function getSession() {
 }
 function setSession(user) { sessionStorage.setItem('kspt_user', JSON.stringify(user)); }
 function clearSession() { sessionStorage.removeItem('kspt_user'); }
+
+/* ============================================================
+   DAFTAR NAMA DARI SHEET
+   ============================================================ */
+async function loadNames(showToastOnError = false) {
+  nameChips.innerHTML = '<div class="name-chips-loading">Memuat daftar nama...</div>';
+  btnRefreshNames.classList.add('spinning');
+  try {
+    const res = await fetch(API_URL + '?action=users');
+    const data = await res.json();
+    if (data.success && Array.isArray(data.users)) {
+      renderNameChips(data.users);
+    } else {
+      nameChips.innerHTML = '<div class="name-chips-empty">Gagal memuat daftar nama. Ketik manual saja.</div>';
+      if (showToastOnError) showToast('Gagal memuat daftar nama', 'warn');
+    }
+  } catch (err) {
+    console.error(err);
+    nameChips.innerHTML = '<div class="name-chips-empty">Tidak bisa terhubung. Ketik manual saja.</div>';
+    if (showToastOnError) showToast('Tidak bisa memuat daftar nama', 'warn');
+  } finally {
+    btnRefreshNames.classList.remove('spinning');
+  }
+}
+
+function renderNameChips(names) {
+  if (!names.length) {
+    nameChips.innerHTML = '<div class="name-chips-empty">Belum ada nama di sheet Data.</div>';
+    return;
+  }
+  nameChips.innerHTML = '';
+  names.forEach(n => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'name-chip';
+    btn.textContent = n;
+    btn.addEventListener('click', () => {
+      // isi input nama
+      namaInput.value = n;
+      // tandai chip aktif
+      document.querySelectorAll('.name-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      // fokus ke password untuk lanjut cepat
+      passwordInput.focus();
+      hideError();
+    });
+    nameChips.appendChild(btn);
+  });
+
+  // Kalau input sudah terisi (misal dari ketikan sebelumnya), tandai chip yang cocok
+  const currentVal = namaInput.value.trim().toLowerCase();
+  if (currentVal) {
+    document.querySelectorAll('.name-chip').forEach(c => {
+      if (c.textContent.toLowerCase() === currentVal) c.classList.add('active');
+    });
+  }
+}
+
+btnRefreshNames.addEventListener('click', () => loadNames(true));
+
+// Sinkronkan chip saat user mengetik manual
+namaInput.addEventListener('input', () => {
+  const v = namaInput.value.trim().toLowerCase();
+  document.querySelectorAll('.name-chip').forEach(c => {
+    c.classList.toggle('active', c.textContent.toLowerCase() === v && v !== '');
+  });
+});
 
 /* ============================================================
    LOGIN SUBMIT
@@ -950,6 +1212,7 @@ function enterApp(user) {
 
   namaInput.value = '';
   passwordInput.value = '';
+  document.querySelectorAll('.name-chip').forEach(c => c.classList.remove('active'));
   setLoading(false);
   switchTab('dashboard');
 }
@@ -967,38 +1230,41 @@ function switchTab(name) {
 tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
 /* ============================================================
-   LOGOUT — pakai toast konfirmasi, bukan confirm()
+   LOGOUT — dialog tengah layar (batal / ya)
    ============================================================ */
-let logoutConfirmTimeout = null;
 btnLogout.addEventListener('click', () => {
-  // Kalau sudah klik sekali, konfirmasi kedua = logout beneran
-  if (btnLogout.dataset.confirm === '1') {
-    doLogout();
-    return;
+  confirmOverlay.classList.add('show');
+});
+btnCancelLogout.addEventListener('click', () => {
+  confirmOverlay.classList.remove('show');
+});
+btnOkLogout.addEventListener('click', () => {
+  confirmOverlay.classList.remove('show');
+  doLogout();
+});
+// klik area gelap = batal
+confirmOverlay.addEventListener('click', (e) => {
+  if (e.target === confirmOverlay) confirmOverlay.classList.remove('show');
+});
+// tombol Esc = batal
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && confirmOverlay.classList.contains('show')) {
+    confirmOverlay.classList.remove('show');
   }
-  btnLogout.dataset.confirm = '1';
-  btnLogout.querySelector('span').textContent = 'Yakin?';
-  showToast('Klik "Yakin?" sekali lagi untuk keluar.', 'warn', 2500);
-  clearTimeout(logoutConfirmTimeout);
-  logoutConfirmTimeout = setTimeout(() => {
-    btnLogout.dataset.confirm = '0';
-    btnLogout.querySelector('span').textContent = 'Keluar';
-  }, 2500);
 });
 
 function doLogout() {
   clearSession();
   appView.classList.add('hidden');
   loginView.classList.remove('hidden');
-  btnLogout.dataset.confirm = '0';
-  btnLogout.querySelector('span').textContent = 'Keluar';
   showToast('Kamu sudah keluar. Sampai jumpa!', 'info');
 }
 
 /* ============================================================
-   AUTO LOGIN
+   INIT
    ============================================================ */
 (function init() {
+  loadNames(); // selalu load daftar nama saat halaman dibuka
   const user = getSession();
   if (user && user.nama) enterApp(user);
 })();
