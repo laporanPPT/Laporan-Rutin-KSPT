@@ -552,7 +552,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   50% { transform: scale(1.35); }
 }
 
-/* === Tombol pilih jenis laporan (tab Tulis) === */
+/* Tombol pilih jenis laporan */
 .report-btn {
   text-decoration: none;
   display: inline-flex; align-items: center; gap: 10px;
@@ -570,7 +570,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   background: #ffd93d;
 }
 
-/* === Tab Lihat Laporan === */
+/* Tab Lihat Laporan */
 .report-type-picker {
   display: flex; flex-wrap: wrap; gap: 12px;
   margin-bottom: 20px;
@@ -670,7 +670,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   white-space: nowrap;
 }
 
-/* === Modal popup laporan === */
+/* Modal popup */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 85;
   display: none; align-items: flex-start; justify-content: center;
@@ -716,7 +716,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-size: 8px; text-align: center; color: #0b3b6f;
   font-weight: 600; line-height: 1.15;
 }
-/* Logo: JANGAN pakai mix-blend-mode — PNG transparan sudah cukup */
+/* Logo: tanpa mix-blend-mode — PNG transparan dari GitHub */
 .doc-logo img {
   width: 90px;
   max-height: 50px;
@@ -884,7 +884,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     <div class="brand">
       <div class="brand-logo">
         <img
-          src="https://lh3.googleusercontent.com/d/1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc=w400"
+          src="https://raw.githubusercontent.com/laporanPPT/Laporan-Rutin-KSPT/main/Margautama-Nusantara-MMN-MAN_085213%20(1).png"
           alt="Logo"
           onerror="this.style.display='none'"
         />
@@ -1006,7 +1006,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     <div class="topbar-left">
       <div class="topbar-logo">
         <img
-          src="https://lh3.googleusercontent.com/d/1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc=w400"
+          src="https://raw.githubusercontent.com/laporanPPT/Laporan-Rutin-KSPT/main/Margautama-Nusantara-MMN-MAN_085213%20(1).png"
           alt="Logo"
           onerror="this.style.display='none'"
         />
@@ -1139,7 +1139,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    ============================================================================
 
    1. URL Apps Script → const API_URL
-   2. URL Logo → cari "lh3.googleusercontent.com/d/1m6n3Bb..." (ada 3: brand-logo, topbar-logo, const LOGO_URL)
+   2. URL Logo → cari "raw.githubusercontent.com/laporanPPT" (ada 3: brand-logo, topbar-logo, const LOGO_URL)
    3. Tambah jenis laporan (tab Lihat):
       - Tambah <button class="report-type-btn" data-jenis="NAMA">
    4. Tambah jenis laporan (tab Tulis):
@@ -1151,7 +1151,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 
 /* KONFIGURASI */
 const API_URL = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
-const LOGO_URL = 'https://lh3.googleusercontent.com/d/1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc=w400';
+const LOGO_URL = 'https://raw.githubusercontent.com/laporanPPT/Laporan-Rutin-KSPT/main/Margautama-Nusantara-MMN-MAN_085213%20(1).png';
 
 /* ELEMENTS */
 const loginView       = document.getElementById('loginView');
@@ -1620,7 +1620,11 @@ function renderReportDoc(d) {
       </div>
       <div class="sig-cell">
         <div class="sig-role">Mengetahui,</div>
-        <div class="sig-space"></div>
+        <div class="sig-space">
+          ${d.ttdMengetahui
+            ? `<img src="${escapeAttr(d.ttdMengetahui)}" alt="TTD Mengetahui" onerror="this.style.display='none'" />`
+            : ''}
+        </div>
         <div>
           <div class="sig-name">Bambang Haryanto</div>
           <div>Head Of Toll Gate Operation</div>
