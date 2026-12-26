@@ -11,11 +11,11 @@
 /* ============================================================
    📘 PANDUAN EDIT CEPAT (index.html)
    ------------------------------------------------------------
-   • URL Apps Script  → cari "const API_URL"
-   • Warna utama      → cari ":root {"
-   • Tombol laporan   → cari "<a class=\"report-btn\""
-   • Filter laporan   → cari "<section id=\"tab-lihat\""
-   • Ukuran HP        → cari "@media (max-width: 640px)"
+   • URL Apps Script   → cari "const API_URL"
+   • Warna utama       → cari ":root {"
+   • Tambah laporan    → cari "<section id=\"tab-tulis\">"
+   • Filter laporan    → cari "<section id=\"tab-lihat\">"
+   • Ukuran HP         → cari "@media (max-width: 640px)"
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,7 +38,6 @@ body {
 }
 input, textarea, select { user-select: text; -webkit-user-select: text; font-family: inherit; }
 
-/* PALET WARNA */
 :root {
   --ink: #1f2937;
   --ink-soft: #4b5563;
@@ -56,7 +55,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 
 .hidden { display: none !important; }
 
-/* Kartu sketsa */
 .sketch-box {
   background: var(--paper-card);
   border: 2.5px solid var(--ink);
@@ -65,9 +63,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   position: relative;
 }
 
-/* ============================================================
-   LOGIN VIEW
-   ============================================================ */
+/* ===== LOGIN ===== */
 #loginView {
   min-height: 100vh;
   display: flex; align-items: center; justify-content: center;
@@ -115,7 +111,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .brand-subtitle { font-size: 15px; color: var(--ink-soft); font-style: italic; }
 
-/* Form field */
 .field { position: relative; margin-bottom: 20px; }
 .field-label-row {
   display: flex; align-items: center; justify-content: space-between;
@@ -179,7 +174,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .toggle-pw:hover { color: var(--ink); border-color: var(--ink); }
 .toggle-pw svg { width: 20px; height: 20px; }
 
-/* Autocomplete dropdown */
 .autocomplete-dropdown {
   position: absolute; left: 0; right: 0; top: 100%;
   margin-top: 4px; z-index: 30;
@@ -223,7 +217,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   color: var(--ink-soft); font-style: italic;
 }
 
-/* Tombol login */
 .btn-login {
   width: 100%; height: 56px; margin-top: 6px;
   font-family: 'Caveat', cursive;
@@ -254,7 +247,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   color: var(--ink-soft); transform: rotate(-0.5deg);
 }
 
-/* Inline error */
 .error-note {
   display: none; align-items: flex-start; gap: 10px;
   padding: 12px 14px; margin-bottom: 18px;
@@ -275,7 +267,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   80% { transform: rotate(0deg) translateX(4px); }
 }
 
-/* Overlay sukses login */
 .success-overlay {
   position: fixed; inset: 0; z-index: 50;
   display: none; align-items: center; justify-content: center;
@@ -315,7 +306,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .success-card p { font-size: 17px; color: var(--ink-soft); font-style: italic; }
 
-/* Dialog konfirmasi logout */
 .confirm-overlay {
   position: fixed; inset: 0; z-index: 80;
   display: none; align-items: center; justify-content: center;
@@ -370,7 +360,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .confirm-btn.ok:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
 .confirm-btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
 
-/* Toast */
 .toast-wrap {
   position: fixed; top: 18px; right: 18px; z-index: 100;
   display: flex; flex-direction: column; gap: 12px; pointer-events: none;
@@ -406,11 +395,8 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .toast.info .toast-icon { background: var(--blue-soft); }
 .toast.warn .toast-icon { background: var(--orange); }
 
-/* ============================================================
-   APP VIEW
-   ============================================================ */
+/* ===== APP VIEW ===== */
 #appView { min-height: 100vh; display: flex; flex-direction: column; }
-
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; justify-content: space-between;
@@ -479,7 +465,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .btn-logout:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
 .btn-logout svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 2.5; transition: stroke 0.15s; }
 
-/* Tab menu */
 .tabs {
   display: flex; gap: 10px;
   padding: 16px 22px;
@@ -503,7 +488,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .tab.active { background: var(--yellow); transform: rotate(0deg) translateY(2px); box-shadow: 1px 1px 0 var(--ink); }
 .tab svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 2.3; }
 
-/* Konten */
 .content {
   flex: 1; padding: 28px 22px 48px;
   max-width: 1100px; width: 100%; margin: 0 auto;
@@ -567,7 +551,41 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   50% { transform: scale(1.35); }
 }
 
-/* === FILTER & DAFTAR LAPORAN (tab Lihat Laporan) === */
+/* === Tombol pilih jenis laporan (tab Tulis) === */
+.report-btn {
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 20px;
+  font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700;
+  color: #1f2937; background: #ffeaa0;
+  border: 2.5px solid #1f2937;
+  border-radius: 14px 50px 12px 50px / 50px 12px 50px 14px;
+  box-shadow: 3px 3px 0 #1f2937;
+  transition: all 0.15s ease;
+}
+.report-btn:hover {
+  transform: translate(-2px,-2px);
+  box-shadow: 5px 5px 0 #1f2937;
+  background: #ffd93d;
+}
+
+/* === Tab Lihat Laporan: picker + filter + list === */
+.report-type-picker {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 20px;
+}
+.report-type-btn {
+  padding: 12px 22px;
+  font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700;
+  color: var(--ink); background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 50px 12px 50px / 50px 12px 50px 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer; transition: all 0.15s ease;
+}
+.report-type-btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+.report-type-btn.active { background: var(--yellow); }
+
 .report-filter {
   display: flex; flex-wrap: wrap; gap: 12px;
   padding: 16px; margin-bottom: 20px;
@@ -605,7 +623,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .report-btn-clear:hover { background: var(--yellow); transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
 
-.report-list { display: flex; flex-direction: column; gap: 16px; }
+.report-list { display: flex; flex-direction: column; gap: 12px; }
 .report-empty {
   padding: 32px 20px; text-align: center;
   font-family: 'Caveat', cursive; font-size: 20px;
@@ -618,21 +636,29 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   background: var(--paper-card);
   border: 2.5px solid var(--ink);
   border-radius: 18px 6px 20px 6px / 6px 20px 6px 18px;
-  box-shadow: 4px 5px 0 rgba(31,41,55,0.9);
-  padding: 16px 18px;
+  box-shadow: 3px 4px 0 rgba(31,41,55,0.9);
+  padding: 14px 16px;
+  cursor: pointer;
   transition: all 0.15s ease;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
 }
-.report-item:hover {
-  transform: translate(-2px,-2px);
-  box-shadow: 6px 7px 0 rgba(31,41,55,0.9);
+.report-item:hover { transform: translate(-2px,-2px); box-shadow: 5px 6px 0 rgba(31,41,55,0.9); }
+.report-item-main {
+  font-family: 'Caveat', cursive;
+  font-size: 22px; font-weight: 700;
+  color: var(--ink); line-height: 1.2;
 }
-.report-item-head {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  margin-bottom: 10px;
+.report-item-sub {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 15px; color: var(--ink-soft);
+  grid-column: 1 / -1;
 }
-.report-item-title {
-  font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700;
-  color: var(--ink); flex: 1;
+.report-item-pills {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  justify-content: flex-end;
 }
 .report-pill {
   padding: 3px 10px;
@@ -640,57 +666,119 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   background: var(--yellow-soft);
   border: 2px solid var(--ink); border-radius: 999px;
   color: var(--ink);
+  white-space: nowrap;
 }
-.report-pill.blue { background: var(--blue-soft); }
-.report-item-body {
-  font-family: 'Patrick Hand', cursive; font-size: 15px;
-  color: var(--ink-soft); line-height: 1.5;
-}
-.report-item-body b { color: var(--ink); }
-.report-item-preview {
-  margin-top: 10px;
-  padding: 10px 12px;
-  background: var(--paper);
-  border: 2px dashed var(--ink-soft);
-  border-radius: 12px;
-  white-space: pre-wrap;
-  font-size: 14px;
-  max-height: 180px; overflow-y: auto;
-}
-.report-item-btn {
-  margin-top: 12px;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 14px;
-  font-family: 'Caveat', cursive; font-size: 18px; font-weight: 700;
-  color: var(--ink); background: var(--yellow);
-  border: 2.5px solid var(--ink);
-  border-radius: 12px 40px 12px 40px;
-  box-shadow: 2px 2px 0 var(--ink);
-  cursor: pointer; transition: all 0.15s ease;
-}
-.report-item-btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
 
-/* Tombol pilih jenis laporan */
-.report-btn {
-  text-decoration: none;
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 14px 20px;
-  font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700;
-  color: #1f2937; background: #ffeaa0;
-  border: 2.5px solid #1f2937;
-  border-radius: 14px 50px 12px 50px / 50px 12px 50px 14px;
-  box-shadow: 3px 3px 0 #1f2937;
+/* === Modal popup laporan (preview + unduh) === */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 85;
+  display: none; align-items: flex-start; justify-content: center;
+  background: rgba(31,41,55,0.7);
+  backdrop-filter: blur(4px);
+  overflow-y: auto; padding: 24px 12px;
+}
+.modal-overlay.show { display: flex; }
+.modal-card {
+  width: 100%; max-width: 780px;
+  background: #fff; color: #000;
+  border: 1px solid #999;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px; line-height: 1.35;
+  padding: 18px 20px;
+}
+.modal-toolbar {
+  display: flex; gap: 10px; justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.modal-toolbar button {
+  padding: 10px 18px;
+  font-family: 'Caveat', cursive; font-size: 20px; font-weight: 700;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 40px 14px 40px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer; background: var(--yellow); color: var(--ink);
   transition: all 0.15s ease;
 }
-.report-btn:hover {
-  transform: translate(-2px,-2px);
-  box-shadow: 5px 5px 0 #1f2937;
-  background: #ffd93d;
+.modal-toolbar button.close { background: var(--paper-card); }
+.modal-toolbar button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+
+/* Dokumen cetak (dipakai di modal) */
+.doc-header {
+  display: grid; grid-template-columns: 130px 1fr 170px;
+  align-items: center; gap: 8px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 8px; margin-bottom: 8px;
+}
+.doc-logo {
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 8px; text-align: center; color: #0b3b6f;
+  font-weight: 600; line-height: 1.15;
+}
+.doc-logo img { width: 90px; max-height: 50px; object-fit: contain; margin-bottom: 2px; }
+.doc-title { text-align: center; }
+.doc-title .t1 { font-size: 12px; letter-spacing: 1px; font-weight: 700; }
+.doc-title .t2 { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; margin-top: 4px; }
+.doc-meta { font-size: 10px; }
+.doc-meta table { width: 100%; border-collapse: collapse; }
+.doc-meta td { padding: 1px 4px; vertical-align: top; }
+.doc-meta td:first-child { width: 62px; }
+
+.doc-info { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 11px; }
+.doc-info td { border: 1px solid #000; padding: 4px 8px; }
+.doc-info .lbl { font-weight: 700; width: 90px; }
+.doc-info .val { font-weight: 600; }
+
+.doc-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; }
+.doc-table th, .doc-table td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+.doc-table th { background: #d9d9d9; text-align: center; font-weight: 700; letter-spacing: 0.5px; }
+.doc-table td.time { width: 70px; text-align: center; white-space: nowrap; }
+.doc-table td.desc { white-space: pre-wrap; }
+
+.doc-traffic-title {
+  background: #d9d9d9; border: 1px solid #000;
+  text-align: center; font-weight: 700;
+  padding: 4px; letter-spacing: 0.5px; font-size: 11px;
+}
+.doc-traffic-body {
+  border: 1px solid #000; border-top: none;
+  padding: 6px 8px; min-height: 26px;
+  font-size: 11px; white-space: pre-wrap;
+  margin-bottom: 10px;
 }
 
-/* ============================================================
-   RESPONSIVE MOBILE
-   ============================================================ */
+.doc-sign {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px; margin-top: 12px; font-size: 11px;
+}
+.doc-sign .sig-cell {
+  border: 1px solid #000;
+  padding: 8px 8px 6px; text-align: center;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 130px;
+}
+.doc-sign .sig-role { font-weight: 700; }
+.doc-sign .sig-space { flex: 1; display: flex; align-items: center; justify-content: center; }
+.doc-sign .sig-space img { max-height: 42px; max-width: 120px; object-fit: contain; }
+.doc-sign .sig-name { font-weight: 700; text-decoration: underline; margin-bottom: 2px; }
+
+/* Print CSS — hanya modal dokumen yang dicetak */
+@media print {
+  body { background: #fff !important; }
+  .topbar, .tabs, .content, .login-card, .success-overlay,
+  .confirm-overlay, .toast-wrap, .modal-toolbar { display: none !important; }
+  .modal-overlay {
+    position: static !important; display: block !important;
+    background: #fff !important; padding: 0 !important;
+    overflow: visible !important; backdrop-filter: none !important;
+  }
+  .modal-card {
+    border: none; box-shadow: none; padding: 0;
+    font-size: 10.5px; max-width: none;
+  }
+}
+
+/* ===== MOBILE ===== */
 @media (max-width: 640px) {
   #loginView { padding: 20px 14px; align-items: flex-start; padding-top: 32px; }
   .login-card { padding: 30px 20px 22px; transform: rotate(-0.6deg); }
@@ -707,8 +795,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .autocomplete-dropdown { max-height: 220px; }
   .ac-item { font-size: 19px; min-height: 48px; padding: 10px 12px; }
   .ac-item-avatar { width: 30px; height: 30px; font-size: 17px; }
-  .btn-refresh-names { font-size: 12px; padding: 2px 6px; }
-  .btn-refresh-names svg { width: 11px; height: 11px; }
 
   .success-card { padding: 28px 24px; transform: rotate(-1.5deg); }
   .success-card h2 { font-size: 26px; }
@@ -750,11 +836,25 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 
   .report-btn { font-size: 22px; padding: 12px 18px; }
 
-  /* Filter laporan di HP */
+  .report-type-btn { font-size: 20px; padding: 10px 18px; }
   .report-filter { padding: 12px; gap: 10px; }
   .filter-field { min-width: 100%; }
   .report-btn-clear { width: 100%; justify-content: center; }
-  .report-item-title { font-size: 20px; }
+
+  .report-item-main { font-size: 19px; }
+  .report-item-sub { font-size: 14px; }
+  .report-pill { font-size: 14px; }
+
+  .modal-card { padding: 12px 10px; font-size: 10px; }
+  .doc-header { grid-template-columns: 80px 1fr 120px; gap: 4px; }
+  .doc-logo img { width: 64px; max-height: 30px; }
+  .doc-logo { font-size: 6px; }
+  .doc-title .t1 { font-size: 9px; }
+  .doc-title .t2 { font-size: 13px; }
+  .doc-meta { font-size: 8px; }
+  .doc-info, .doc-table, .doc-traffic-body, .doc-sign { font-size: 9px; }
+  .doc-table td.time { width: 50px; }
+  .doc-sign .sig-cell { min-height: 100px; padding: 6px 4px; }
 }
 
 @media (max-width: 360px) {
@@ -890,7 +990,20 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 <div class="toast-wrap" id="toastWrap"></div>
 
 <!-- ============================================================
-     BAGIAN 5: APP VIEW
+     BAGIAN 5: MODAL POPUP LAPORAN (preview + unduh)
+     ============================================================ -->
+<div class="modal-overlay" id="reportModal">
+  <div class="modal-card" id="reportModalCard">
+    <div class="modal-toolbar">
+      <button type="button" class="close" id="btnCloseModal">Tutup</button>
+      <button type="button" id="btnDownloadModal">⬇ Unduh PDF</button>
+    </div>
+    <div id="reportModalDoc"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BAGIAN 6: APP VIEW
      ============================================================ -->
 <div id="appView" class="hidden">
   <header class="topbar">
@@ -969,43 +1082,54 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
       </div>
     </section>
 
-    <!-- TAB: LIHAT LAPORAN -->
+    <!-- TAB: LIHAT LAPORAN
+         Alur: pilih jenis dulu → filter → daftar ringkas → klik → popup + unduh -->
     <section id="tab-lihat" class="hidden">
       <div class="page-head">
         <h1>Lihat Laporan</h1>
-        <p>Semua laporan Mutasi KSPT yang sudah dikirim.</p>
+        <p>Pilih jenis laporan, lalu filter sesuai kebutuhan.</p>
       </div>
 
-      <div class="report-filter">
-        <div class="filter-field">
-          <label for="filterTanggal">Tanggal</label>
-          <input type="date" id="filterTanggal" />
-        </div>
-        <div class="filter-field">
-          <label for="filterShift">Shift</label>
-          <select id="filterShift">
-            <option value="">Semua Shift</option>
-            <option value="Shift 1">Shift 1</option>
-            <option value="Shift 2">Shift 2</option>
-            <option value="Shift 3">Shift 3</option>
-          </select>
-        </div>
-        <div class="filter-field">
-          <label for="filterGerbang">Gerbang</label>
-          <select id="filterGerbang">
-            <option value="">Semua Gerbang</option>
-          </select>
-        </div>
-        <button type="button" class="report-btn-clear" id="btnResetFilter">🔄 Reset</button>
+      <!-- STEP 1: Pilih jenis laporan -->
+      <div class="report-type-picker" id="reportTypePicker">
+        <!-- Saat nambah laporan baru, tambahkan tombol di sini:
+        <button type="button" class="report-type-btn" data-jenis="NamaLaporan">📋 Nama Laporan</button> -->
+        <button type="button" class="report-type-btn" data-jenis="Mutasi">📋 Mutasi KSPT</button>
       </div>
 
-      <div class="report-list" id="reportList">
-        <div class="report-empty">Memuat laporan...</div>
+      <!-- STEP 2 & 3: Filter + daftar (muncul setelah jenis dipilih) -->
+      <div id="reportContent" class="hidden">
+        <div class="report-filter">
+          <div class="filter-field">
+            <label for="filterTanggal">Tanggal</label>
+            <input type="date" id="filterTanggal" />
+          </div>
+          <div class="filter-field">
+            <label for="filterGerbang">Gerbang</label>
+            <select id="filterGerbang">
+              <option value="">Semua Gerbang</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filterShift">Shift</label>
+            <select id="filterShift">
+              <option value="">Semua Shift</option>
+              <option value="Shift 1">Shift 1</option>
+              <option value="Shift 2">Shift 2</option>
+              <option value="Shift 3">Shift 3</option>
+            </select>
+          </div>
+          <button type="button" class="report-btn-clear" id="btnResetFilter">🔄 Reset</button>
+        </div>
+
+        <div class="report-list" id="reportList">
+          <div class="report-empty">Memuat laporan...</div>
+        </div>
       </div>
     </section>
 
     <!-- TAB: TULIS LAPORAN
-         ==== TAMBAH LAPORAN BARU: copy <a class="report-btn"> ==== -->
+         Tambah laporan baru: copy <a class="report-btn"> -->
     <section id="tab-tulis" class="hidden">
       <div class="page-head">
         <h1>Tulis Laporan</h1>
@@ -1015,7 +1139,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
       <div class="placeholder-card" style="text-align:left;">
         <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
           <a href="mutasi.html" class="report-btn">📋 Mutasi KSPT</a>
-          <!-- CONTOH:
+          <!-- CONTOH TAMBAHAN:
           <a href="laporan2.html" class="report-btn">📋 Nama Laporan 2</a>
           -->
         </div>
@@ -1030,42 +1154,35 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    ⚠️  PANDUAN CEPAT SEBELUM MENGUBAH KODE  ⚠️
    ============================================================================
 
-   1. GANTI URL APPS SCRIPT
+   1. URL Apps Script
       Cari: const API_URL = '...'
 
-   2. MENAMBAH JENIS LAPORAN BARU
-      Di HTML, cari <section id="tab-tulis">.
-      Copy baris <a class="report-btn"> lalu ganti href + label.
+   2. TAMBAH JENIS LAPORAN DI "Lihat Laporan"
+      - Tambah <button class="report-type-btn" data-jenis="NAMA"> di #reportTypePicker
+      - Tambah handler di JS (cari: handleReportTypeClick)
+      - Kalau backend siap, kirim action=laporan&jenis=NAMA
 
-   3. UBAH WARNA / TEMA
-      Ada di <style> → cari ":root { ... }"
+   3. TAMBAH JENIS LAPORAN DI "Tulis Laporan"
+      - Copy <a class="report-btn" href="halaman.html"> di #tab-tulis
 
-   4. UBAH NAMA APLIKASI
-      Cari "Laporan Rutin KSPT"
+   4. FILTER
+      Filter yang tersedia: Tanggal, Gerbang, Shift
+      Handler: [filterTanggal, filterGerbang, filterShift].forEach(...)
 
-   5. TAMBAH TAB MENU
-      Tambah <button class="tab" data-tab="NAMA"> di <nav class="tabs">
-      Tambah <section id="tab-NAMA"> di bawah <main class="content">
-      Update array ['dashboard','lihat','tulis'] di switchTab()
+   5. POPUP + UNDUH PDF
+      - Popup: #reportModal → berisi #reportModalDoc (render dokumen)
+      - Tombol Unduh PDF: #btnDownloadModal → window.print() dengan judul file otomatis
+        Format nama file: Gerbang-Tanggal-Shift
 
-   6. LOGOUT
-      Fungsi utama: doLogout()
-
-   7. SESSION
-      sessionStorage key 'kspt_user' → { nama: '...' }
-
-   8. LIHAT LAPORAN
-      Filter: #filterTanggal, #filterShift, #filterGerbang
-      Daftar: #reportList
-      Fungsi: loadLaporanList()
-      Klik "Lihat Detail" → buka mutasi.html?view=ID
+   6. LOGOUT: doLogout() | SESSION: sessionStorage 'kspt_user'
 
    ============================================================================ */
 
 /* ============================================================
-   KONFIGURASI UTAMA
+   KONFIGURASI
    ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
+const LOGO_URL = 'https://drive.google.com/uc?export=view&id=1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc';
 
 /* ============================================================
    ELEMENTS
@@ -1093,16 +1210,29 @@ const btnRefreshNames = document.getElementById('btnRefreshNames');
 const confirmOverlay  = document.getElementById('confirmOverlay');
 const btnCancelLogout = document.getElementById('btnCancelLogout');
 const btnOkLogout     = document.getElementById('btnOkLogout');
-const filterTanggal   = document.getElementById('filterTanggal');
-const filterShift     = document.getElementById('filterShift');
-const filterGerbang   = document.getElementById('filterGerbang');
-const btnResetFilter  = document.getElementById('btnResetFilter');
-const reportList      = document.getElementById('reportList');
 
-/* State autocomplete */
+/* Lihat Laporan */
+const reportTypePicker = document.getElementById('reportTypePicker');
+const reportContent    = document.getElementById('reportContent');
+const filterTanggal    = document.getElementById('filterTanggal');
+const filterGerbang    = document.getElementById('filterGerbang');
+const filterShift      = document.getElementById('filterShift');
+const btnResetFilter   = document.getElementById('btnResetFilter');
+const reportList       = document.getElementById('reportList');
+
+/* Modal */
+const reportModal        = document.getElementById('reportModal');
+const reportModalDoc     = document.getElementById('reportModalDoc');
+const btnCloseModal      = document.getElementById('btnCloseModal');
+const btnDownloadModal   = document.getElementById('btnDownloadModal');
+
+/* State */
 let allNames = [];
 let acActiveIndex = -1;
 let acVisible = false;
+let gerbangCache = [];
+let activeJenis = null;
+let activeModalData = null;
 
 /* ============================================================
    TOGGLE PASSWORD
@@ -1139,6 +1269,16 @@ function showToast(message, type = 'success', duration = 2600) {
     toast.addEventListener('animationend', () => toast.remove(), { once: true });
   }, duration);
 }
+
+/* ============================================================
+   ESCAPE
+   ============================================================ */
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
 
 /* ============================================================
    HELPERS LOGIN
@@ -1228,12 +1368,6 @@ function highlightMatch(name, q) {
   const match  = name.slice(idx, idx + q.length);
   const after  = name.slice(idx + q.length);
   return `${escapeHtml(before)}<mark style="background: var(--yellow); padding: 0 2px; border-radius: 3px;">${escapeHtml(match)}</mark>${escapeHtml(after)}`;
-}
-
-function escapeHtml(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
 }
 
 function showAc() { acDropdown.classList.add('show'); acVisible = true; }
@@ -1345,9 +1479,12 @@ function switchTab(name) {
     const el = document.getElementById('tab-' + k);
     if (el) el.classList.toggle('hidden', k !== name);
   });
-  // Auto-load daftar laporan saat tab "lihat" dibuka
   if (name === 'lihat') {
-    loadGerbangOptions().then(loadLaporanList);
+    loadGerbangOptions();
+    // Reset pilihan jenis saat masuk tab lihat (user pilih dulu)
+    activeJenis = null;
+    reportContent.classList.add('hidden');
+    reportTypePicker.querySelectorAll('.report-type-btn').forEach(b => b.classList.remove('active'));
   }
 }
 tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
@@ -1374,10 +1511,8 @@ function doLogout() {
 }
 
 /* ============================================================
-   LIHAT LAPORAN — filter + daftar
+   LIHAT LAPORAN — pilih jenis → filter → daftar → popup
    ============================================================ */
-let gerbangCache = [];
-
 async function loadGerbangOptions() {
   if (gerbangCache.length) return;
   try {
@@ -1394,12 +1529,31 @@ async function loadGerbangOptions() {
   } catch (err) { console.error(err); }
 }
 
-async function loadLaporanList() {
+/* Handler klik tombol jenis laporan */
+reportTypePicker.addEventListener('click', (e) => {
+  const btn = e.target.closest('.report-type-btn');
+  if (!btn) return;
+  const jenis = btn.dataset.jenis;
+  activeJenis = jenis;
+
+  // Visual aktif
+  reportTypePicker.querySelectorAll('.report-type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Tampilkan filter & daftar
+  reportContent.classList.remove('hidden');
+  loadLaporanList(jenis);
+});
+
+async function loadLaporanList(jenis) {
+  if (!jenis) jenis = activeJenis;
+  if (!jenis) return;
+
   reportList.innerHTML = '<div class="report-empty">Memuat laporan...</div>';
-  const params = new URLSearchParams({ action: 'laporan', jenis: 'Mutasi' });
+  const params = new URLSearchParams({ action: 'laporan', jenis });
   if (filterTanggal.value) params.set('tanggal', filterTanggal.value);
-  if (filterShift.value)   params.set('shift',   filterShift.value);
   if (filterGerbang.value) params.set('gerbang', filterGerbang.value);
+  if (filterShift.value)   params.set('shift',   filterShift.value);
 
   try {
     const res = await fetch(API_URL + '?' + params.toString());
@@ -1412,6 +1566,8 @@ async function loadLaporanList() {
   }
 }
 
+/* Render daftar ringkas: Gerbang / Nama / Shift / Jumlah deskripsi
+   Klik item → buka popup */
 function renderLaporan(list) {
   if (!list.length) {
     reportList.innerHTML = '<div class="report-empty">Belum ada laporan yang cocok dengan filter.</div>';
@@ -1422,33 +1578,177 @@ function renderLaporan(list) {
     const div = document.createElement('div');
     div.className = 'report-item';
     div.innerHTML = `
-      <div class="report-item-head">
-        <div class="report-item-title">${escapeHtml(item.gerbang || '-')} — ${escapeHtml(item.tanggal || '-')}</div>
+      <div class="report-item-main">${escapeHtml(item.gerbang || '-')} — ${escapeHtml(item.nama || '-')}</div>
+      <div class="report-item-pills">
         <span class="report-pill">${escapeHtml(item.shift || '-')}</span>
-        <span class="report-pill blue">${escapeHtml(item.nama || '-')}</span>
       </div>
-      <div class="report-item-body">
-        <b>Jumlah detail:</b> ${item.jumlahDetail || 0} baris<br>
-        <b>Dikirim:</b> ${escapeHtml(item.timestampKirim || '-')}
+      <div class="report-item-sub">
+        ${escapeHtml(formatTanggalID(item.tanggal))} · ${item.jumlahDetail || 0} deskripsi
       </div>
-      <div class="report-item-preview">${escapeHtml(item.detailPretty || '(kosong)')}</div>
-      <button type="button" class="report-item-btn" data-id="${escapeHtml(item.id)}">📋 Lihat Detail</button>
     `;
-    div.querySelector('.report-item-btn').addEventListener('click', () => {
-      window.location.href = 'mutasi.html?view=' + encodeURIComponent(item.id);
-    });
+    div.addEventListener('click', () => openReportModal(item));
     reportList.appendChild(div);
   });
 }
 
-[filterTanggal, filterShift, filterGerbang].forEach(el => {
-  el.addEventListener('change', loadLaporanList);
+/* ============================================================
+   POPUP DETAIL + UNDUH PDF
+   ============================================================ */
+function openReportModal(item) {
+  // Ambil detail lengkap dulu dari server (tanda tangan diambil dinamis)
+  reportModalDoc.innerHTML = '<em>Memuat laporan...</em>';
+  reportModal.classList.add('show');
+
+  fetch(API_URL + '?action=laporanDetail&id=' + encodeURIComponent(item.id))
+    .then(res => res.json())
+    .then(resp => {
+      if (!resp.success || !resp.laporan) {
+        reportModalDoc.innerHTML = '<span style="color:#c33;">Gagal memuat laporan.</span>';
+        return;
+      }
+      activeModalData = resp.laporan;
+      renderReportDoc(resp.laporan);
+    })
+    .catch(err => {
+      console.error(err);
+      reportModalDoc.innerHTML = '<span style="color:#c33;">Tidak bisa terhubung ke server.</span>';
+    });
+}
+
+function renderReportDoc(d) {
+  const rowsSorted = [...(d.rows || [])].sort((a,b) => (a.jam||'').localeCompare(b.jam||''));
+  const detailHtml = rowsSorted.map(r => `
+    <tr>
+      <td class="time">${escapeHtml(r.jam)}</td>
+      <td class="desc">${escapeHtml(r.desc)}</td>
+    </tr>
+  `).join('');
+
+  const trafficText = d.traffic || 'Arus lain terpantau di bawah normal.';
+  const nowStr = formatTanggalID(d.tanggal);
+
+  reportModalDoc.innerHTML = `
+    <div class="doc-header">
+      <div class="doc-logo">
+        <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'" />
+        <div>Mengutamakan Keselamatan</div>
+        <div>PT Mahkota Motor Nusantara</div>
+        <div>PT Makassar Airport Network</div>
+      </div>
+      <div class="doc-title">
+        <div class="t1">FORM</div>
+        <div class="t2">MUTASI KSPT</div>
+      </div>
+      <div class="doc-meta">
+        <table>
+          <tr><td>No. Dok</td><td>: FO OJT 01.05</td></tr>
+          <tr><td>Tgl Terbit</td><td>: 22.04.2026</td></tr>
+          <tr><td>No. Rev</td><td>: 01</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <table class="doc-info">
+      <tr>
+        <td class="lbl">Gerbang</td>
+        <td class="val">: ${escapeHtml(d.gerbang)}</td>
+        <td class="lbl">Hari/Tanggal</td>
+        <td class="val">: ${nowStr}</td>
+        <td class="val" style="text-align:right;">${escapeHtml(d.shift)}</td>
+      </tr>
+    </table>
+
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th style="width:70px;">Waktu</th>
+          <th>URAIAN PEMANTAUAN<br><span style="font-weight:700;">DESKRIPSI</span></th>
+        </tr>
+      </thead>
+      <tbody>${detailHtml}</tbody>
+    </table>
+
+    <div class="doc-traffic-title">Uraian Kondisi Traffic</div>
+    <div class="doc-traffic-body">${escapeHtml(trafficText)}</div>
+
+    <div class="doc-sign">
+      <div class="sig-cell">
+        <div class="sig-role">Menerima,</div>
+        <div class="sig-space">
+          ${d.ttdMenerima
+            ? `<img src="${escapeAttr(d.ttdMenerima)}" alt="TTD Menerima" onerror="this.style.display='none'" />`
+            : ''}
+        </div>
+        <div>
+          <div class="sig-name">${escapeHtml(d.namaMenerima || '(.....................)')}</div>
+          <div>KSPT ${escapeHtml(d.shiftMenerima || '')}</div>
+        </div>
+      </div>
+      <div class="sig-cell">
+        <div class="sig-role">Menyerahkan,</div>
+        <div class="sig-space">
+          ${d.ttdMenyerahkan
+            ? `<img src="${escapeAttr(d.ttdMenyerahkan)}" alt="TTD Menyerahkan" onerror="this.style.display='none'" />`
+            : ''}
+        </div>
+        <div>
+          <div class="sig-name">${escapeHtml(d.nama)}</div>
+          <div>${escapeHtml(d.shift)}</div>
+        </div>
+      </div>
+      <div class="sig-cell">
+        <div class="sig-role">Mengetahui,</div>
+        <div class="sig-space"></div>
+        <div>
+          <div class="sig-name">Bambang Haryanto</div>
+          <div>Head Of Toll Gate Operation</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* Tutup modal */
+btnCloseModal.addEventListener('click', () => reportModal.classList.remove('show'));
+reportModal.addEventListener('click', (e) => {
+  if (e.target === reportModal) reportModal.classList.remove('show');
+});
+
+/* Unduh PDF — set judul dokumen agar nama file otomatis
+   Format: Gerbang-Tanggal-Shift  */
+btnDownloadModal.addEventListener('click', () => {
+  if (!activeModalData) return;
+  const d = activeModalData;
+  const safe = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+  const filename = `${safe(d.gerbang)}-${safe(d.tanggal)}-${safe(d.shift)}`;
+  // Ganti judul sementara → browser memakai <title> saat print-to-PDF
+  const oldTitle = document.title;
+  document.title = filename;
+  setTimeout(() => {
+    window.print();
+    // kembalikan judul setelah dialog print muncul
+    setTimeout(() => { document.title = oldTitle; }, 800);
+  }, 150);
+});
+
+/* Util tanggal */
+function formatTanggalID(iso) {
+  if (!iso) return '-';
+  const [y, m, d] = String(iso).split('-');
+  return `${d}/${m}/${y}`;
+}
+
+/* Filter — trigger saat berubah */
+[filterTanggal, filterGerbang, filterShift].forEach(el => {
+  el.addEventListener('change', () => {
+    if (activeJenis) loadLaporanList(activeJenis);
+  });
 });
 btnResetFilter.addEventListener('click', () => {
   filterTanggal.value = '';
-  filterShift.value   = '';
   filterGerbang.value = '';
-  loadLaporanList();
+  filterShift.value   = '';
+  if (activeJenis) loadLaporanList(activeJenis);
 });
 
 /* ============================================================
