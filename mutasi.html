@@ -8,589 +8,519 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { min-height: 100%; }
-  body {
-    font-family: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
-    color: #1f2937;
-    background-color: #fbf6e9;
-    background-image:
-      repeating-linear-gradient(transparent 0px, transparent 31px, rgba(120,150,190,0.18) 31px, rgba(120,150,190,0.18) 32px),
-      radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
-    background-size: 100% 32px, 7px 7px;
-    background-position: 0 0, 0 0;
-    min-height: 100vh;
-    -webkit-tap-highlight-color: transparent;
-  }
-  input, textarea, select { user-select: text; -webkit-user-select: text; font-family: inherit; }
+/* ============================================================
+   📘 PANDUAN EDIT CEPAT (mutasi.html)
+   ------------------------------------------------------------
+   • Warna utama    → ":root { ... }"
+   • Form field     → ".field input"
+   • Baris detail   → ".detail-row"
+   • Preview cetak  → ".doc"
+   • Tanda tangan   → cari "renderDoc" di <script>, blok ".doc-sign"
+   • Ukuran HP      → "@media (max-width: 640px)"
+   • Cetak/PDF      → "@media print"
+   ============================================================ */
 
-  :root {
-    --ink: #1f2937;
-    --ink-soft: #4b5563;
-    --ink-faint: #9ca3af;
-    --paper: #fbf6e9;
-    --paper-card: #fffdf5;
-    --yellow: #ffd93d;
-    --yellow-soft: #ffeaa0;
-    --orange: #ff8a4c;
-    --red: #e63946;
-    --green: #2a9d8f;
-    --blue: #2563eb;
-    --blue-soft: #93c5fd;
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  font-family: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
+  color: #1f2937;
+  background-color: #fbf6e9;
+  background-image:
+    repeating-linear-gradient(transparent 0px, transparent 31px, rgba(120,150,190,0.18) 31px, rgba(120,150,190,0.18) 32px),
+    radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
+  background-size: 100% 32px, 7px 7px;
+  background-position: 0 0, 0 0;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+input, textarea, select { user-select: text; -webkit-user-select: text; font-family: inherit; }
 
-  .hidden { display: none !important; }
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --ink-faint: #9ca3af;
+  --paper: #fbf6e9;
+  --paper-card: #fffdf5;
+  --yellow: #ffd93d;
+  --yellow-soft: #ffeaa0;
+  --orange: #ff8a4c;
+  --red: #e63946;
+  --green: #2a9d8f;
+  --blue: #2563eb;
+  --blue-soft: #93c5fd;
+}
 
-  /* ====== Topbar ====== */
-  .topbar {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 12px 22px;
-    background: rgba(251,246,233,0.95);
-    backdrop-filter: blur(8px);
-    border-bottom: 2.5px solid var(--ink);
-  }
-  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .back-btn {
-    width: 42px; height: 42px;
-    display: grid; place-items: center;
-    background: var(--paper-card);
-    border: 2.5px solid var(--ink);
-    border-radius: 50% 45% 55% 50%;
-    box-shadow: 2px 2px 0 var(--ink);
-    cursor: pointer; color: var(--ink);
-    transition: all 0.15s ease;
-  }
-  .back-btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); background: var(--yellow); }
-  .back-btn svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2.5; }
-  .topbar-title {
-    font-family: 'Caveat', cursive;
-    font-size: 24px; font-weight: 700; color: var(--ink);
-    line-height: 1;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .topbar-title small {
-    display: block; font-family: 'Patrick Hand', cursive;
-    font-size: 12px; font-weight: 400; color: var(--ink-soft); margin-top: 2px;
-  }
-  .user-chip {
-    display: flex; align-items: center; gap: 8px;
-    padding: 4px 12px 4px 4px;
-    background: var(--paper-card);
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    box-shadow: 2px 2px 0 var(--ink);
-  }
-  .user-avatar {
-    width: 30px; height: 30px;
-    display: grid; place-items: center;
-    background: var(--orange); border: 2px solid var(--ink); border-radius: 50%;
-    font-family: 'Caveat', cursive; font-size: 18px; font-weight: 700; color: var(--ink);
-  }
-  .user-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+.hidden { display: none !important; }
 
-  /* ====== Layout ====== */
-  .container { max-width: 920px; margin: 0 auto; padding: 24px 18px 64px; }
+/* === Topbar === */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 22px;
+  background: rgba(251,246,233,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 2.5px solid var(--ink);
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back-btn {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 50% 45% 55% 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer; color: var(--ink);
+  transition: all 0.15s ease;
+}
+.back-btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); background: var(--yellow); }
+.back-btn svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2.5; }
+.topbar-title {
+  font-family: 'Caveat', cursive;
+  font-size: 24px; font-weight: 700; color: var(--ink);
+  line-height: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.topbar-title small {
+  display: block; font-family: 'Patrick Hand', cursive;
+  font-size: 12px; font-weight: 400; color: var(--ink-soft); margin-top: 2px;
+}
+.user-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 12px 4px 4px;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 999px; box-shadow: 2px 2px 0 var(--ink);
+}
+.user-avatar {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  background: var(--orange); border: 2px solid var(--ink); border-radius: 50%;
+  font-family: 'Caveat', cursive; font-size: 18px; font-weight: 700; color: var(--ink);
+}
+.user-name { font-size: 15px; font-weight: 700; color: var(--ink); }
 
-  .page-head { margin-bottom: 22px; }
-  .page-head h1 {
-    font-family: 'Caveat', cursive;
-    font-size: 40px; font-weight: 700; color: var(--ink);
-    line-height: 1.05; margin-bottom: 4px;
-  }
-  .page-head p { font-size: 17px; color: var(--ink-soft); font-style: italic; }
+/* === Layout === */
+.container { max-width: 920px; margin: 0 auto; padding: 24px 18px 64px; }
+.page-head { margin-bottom: 22px; }
+.page-head h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 40px; font-weight: 700; color: var(--ink);
+  line-height: 1.05; margin-bottom: 4px;
+}
+.page-head p { font-size: 17px; color: var(--ink-soft); font-style: italic; }
 
-  /* ====== Card sketsa ====== */
-  .card {
-    background: var(--paper-card);
-    border: 2.5px solid var(--ink);
-    border-radius: 18px 6px 20px 6px / 6px 20px 6px 18px;
-    box-shadow: 4px 5px 0 rgba(31,41,55,0.9);
-    padding: 22px 20px;
-    margin-bottom: 22px;
-    position: relative;
-  }
-  .card-title {
-    font-family: 'Caveat', cursive;
-    font-size: 26px; font-weight: 700; color: var(--ink);
-    margin-bottom: 16px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .card-title .num {
-    width: 32px; height: 32px;
-    display: grid; place-items: center;
-    background: var(--yellow);
-    border: 2px solid var(--ink);
-    border-radius: 50% 45% 55% 50%;
-    font-size: 20px;
-    box-shadow: 2px 2px 0 var(--ink);
-    transform: rotate(-4deg);
-  }
+/* === Kartu sketsa === */
+.card {
+  background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px 6px 20px 6px / 6px 20px 6px 18px;
+  box-shadow: 4px 5px 0 rgba(31,41,55,0.9);
+  padding: 22px 20px; margin-bottom: 22px; position: relative;
+}
+.card-title {
+  font-family: 'Caveat', cursive;
+  font-size: 26px; font-weight: 700; color: var(--ink);
+  margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+}
+.card-title .num {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50% 45% 55% 50%;
+  font-size: 20px; box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-4deg);
+}
 
-  /* ====== Form fields ====== */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+/* === Form fields === */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.field { position: relative; margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-family: 'Caveat', cursive;
+  font-size: 19px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px;
+  transform: rotate(-0.8deg); transform-origin: left;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%; padding: 10px 14px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 17px; color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px 24px 12px 24px / 24px 12px 24px 12px;
+  outline: none; transition: all 0.15s ease;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--blue); background: #fff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+.field input[readonly] { background: #fff6d8; color: var(--ink-soft); font-style: italic; }
+.field textarea { min-height: 72px; resize: vertical; line-height: 1.4; }
 
-  .field { position: relative; margin-bottom: 16px; }
-  .field label {
-    display: block;
-    font-family: 'Caveat', cursive;
-    font-size: 19px; font-weight: 600; color: var(--ink);
-    margin-bottom: 4px;
-    transform: rotate(-0.8deg); transform-origin: left;
-  }
-  .field input,
-  .field select,
-  .field textarea {
-    width: 100%;
-    padding: 10px 14px;
-    font-family: 'Patrick Hand', cursive;
-    font-size: 17px;
-    color: var(--ink);
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    border-radius: 12px 24px 12px 24px / 24px 12px 24px 12px;
-    outline: none;
-    transition: all 0.15s ease;
-  }
-  .field input:focus,
-  .field select:focus,
-  .field textarea:focus {
-    border-color: var(--blue);
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
-  }
-  .field input[readonly] {
-    background: #fff6d8;
-    color: var(--ink-soft);
-    font-style: italic;
-  }
-  .field textarea { min-height: 72px; resize: vertical; line-height: 1.4; }
+/* === Detail aktivitas (jam + deskripsi) === */
+.detail-list { display: flex; flex-direction: column; gap: 14px; }
+.detail-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 44px;
+  gap: 10px; align-items: start;
+  padding: 12px;
+  background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 14px 30px 14px 30px / 30px 14px 30px 14px;
+  animation: rowIn 0.35s ease;
+}
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.detail-row .field { margin-bottom: 0; }
+.detail-row .time-field label,
+.detail-row .desc-field label { font-size: 17px; margin-bottom: 2px; }
+.detail-row input[type="time"] { text-align: center; font-size: 18px; }
+.detail-row textarea { min-height: 78px; }
 
-  /* ====== Detail aktivitas ====== */
-  .detail-list { display: flex; flex-direction: column; gap: 14px; }
+.btn-remove-row {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: #fff5f0; border: 2px solid var(--red);
+  border-radius: 50% 45% 55% 50%;
+  color: var(--red); cursor: pointer;
+  transition: all 0.15s ease; margin-top: 22px;
+}
+.btn-remove-row:hover { background: var(--red); color: #fff; transform: rotate(8deg); }
+.btn-remove-row svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.5; }
+
+.detail-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 16px; flex-wrap: wrap; gap: 10px;
+}
+.btn-add-row {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  font-family: 'Caveat', cursive;
+  font-size: 21px; font-weight: 700; color: var(--ink);
+  background: var(--yellow-soft);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 50px 12px 50px / 50px 12px 50px 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer; transition: all 0.15s ease;
+}
+.btn-add-row:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn-add-row:active:not(:disabled) { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-add-row:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-add-row svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.8; }
+
+.row-counter {
+  font-family: 'Caveat', cursive;
+  font-size: 19px; color: var(--ink-soft);
+}
+
+/* === Action buttons bawah === */
+.action-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.btn-primary, .btn-secondary {
+  flex: 1 1 200px; min-height: 54px; padding: 12px 20px;
+  font-family: 'Caveat', cursive;
+  font-size: 24px; font-weight: 700; cursor: pointer;
+  border: 2.5px solid var(--ink);
+  transition: all 0.15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-primary {
+  color: var(--ink); background: var(--yellow);
+  border-radius: 250px 18px 240px 18px / 18px 240px 18px 250px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.btn-primary:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn-primary:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+.btn-secondary {
+  color: var(--ink); background: var(--paper);
+  border-radius: 18px 240px 18px 250px / 250px 18px 240px 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.btn-secondary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); background: var(--blue-soft); }
+.btn-secondary svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; }
+
+/* Tombol reset (varian merah) */
+#btnReset {
+  flex: 0 0 auto;
+  font-size: 20px;
+  background: #fff5f0;
+  border-color: var(--red);
+  color: var(--red);
+  padding: 12px 18px;
+}
+#btnReset:hover { background: var(--red); color: #fff; }
+
+/* === Confirm dialog (notifikasi sebelum simpan) === */
+.confirm-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(31,41,55,0.55);
+  backdrop-filter: blur(6px); padding: 20px;
+}
+.confirm-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.confirm-card {
+  width: 100%; max-width: 420px;
+  background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 5px 6px 0 var(--ink);
+  padding: 30px 26px 22px;
+  text-align: center; transform: rotate(-1deg);
+  animation: confirmPop 0.45s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes confirmPop {
+  0% { opacity: 0; transform: scale(0.7) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-1deg); }
+}
+.confirm-icon {
+  width: 72px; height: 72px; margin: 0 auto 14px;
+  display: grid; place-items: center;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 50% 46% 54% 50% / 50% 52% 48% 50%;
+  box-shadow: 4px 4px 0 var(--ink); transform: rotate(-4deg);
+}
+.confirm-icon svg { width: 36px; height: 36px; stroke: var(--ink); stroke-width: 2.8; }
+.confirm-title {
+  font-family: 'Caveat', cursive;
+  font-size: 28px; font-weight: 700; color: var(--ink);
+  margin-bottom: 6px; line-height: 1.1;
+}
+.confirm-msg { font-size: 16px; color: var(--ink-soft); margin-bottom: 18px; }
+.confirm-summary {
+  text-align: left; background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 14px; padding: 12px 14px;
+  margin-bottom: 18px; font-size: 16px;
+}
+.confirm-summary div {
+  display: flex; justify-content: space-between;
+  padding: 4px 0; border-bottom: 1px dashed rgba(31,41,55,0.15);
+}
+.confirm-summary div:last-child { border-bottom: none; }
+.confirm-summary b { font-family: 'Caveat', cursive; font-size: 19px; font-weight: 700; }
+.confirm-actions { display: flex; gap: 12px; }
+.confirm-btn {
+  flex: 1; min-height: 48px; padding: 10px 16px;
+  font-family: 'Caveat', cursive;
+  font-size: 21px; font-weight: 700; cursor: pointer;
+  border: 2.5px solid var(--ink);
+  transition: all 0.15s ease;
+}
+.confirm-btn.cancel {
+  color: var(--ink); background: var(--paper);
+  border-radius: 14px 40px 14px 40px / 40px 14px 40px 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.confirm-btn.cancel:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+.confirm-btn.ok {
+  color: #fff; background: var(--green);
+  border-radius: 40px 14px 40px 14px / 14px 40px 14px 40px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.confirm-btn.ok:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+
+/* === Toast === */
+.toast-wrap {
+  position: fixed; top: 18px; right: 18px; z-index: 100;
+  display: flex; flex-direction: column; gap: 12px; pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  min-width: 230px; max-width: 320px;
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Patrick Hand', cursive; font-size: 17px;
+  color: var(--ink); background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 60px 12px 50px / 60px 12px 50px 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-1deg);
+  animation: toastIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.toast.out { animation: toastOut 0.3s ease forwards; }
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateX(120%) rotate(6deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(-1deg); }
+}
+@keyframes toastOut {
+  0% { opacity: 1; transform: translateX(0) rotate(-1deg); }
+  100% { opacity: 0; transform: translateX(120%) rotate(6deg); }
+}
+.toast-icon {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 50%; flex-shrink: 0; border: 2px solid var(--ink);
+}
+.toast-icon svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 3; }
+.toast.success .toast-icon { background: var(--yellow); }
+.toast.info .toast-icon { background: var(--blue-soft); }
+.toast.warn .toast-icon { background: var(--orange); }
+
+/* === PREVIEW CETAK (kertas dokumen resmi seperti gambar) === */
+.preview-overlay {
+  position: fixed; inset: 0; z-index: 90;
+  display: none; align-items: flex-start; justify-content: center;
+  background: rgba(31,41,55,0.7);
+  backdrop-filter: blur(4px);
+  overflow-y: auto; padding: 24px 12px;
+}
+.preview-overlay.show { display: flex; }
+.preview-wrap { width: 100%; max-width: 780px; }
+.preview-toolbar {
+  display: flex; gap: 10px; justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.preview-toolbar button {
+  padding: 10px 18px;
+  font-family: 'Caveat', cursive;
+  font-size: 20px; font-weight: 700;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 40px 14px 40px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer; background: var(--yellow); color: var(--ink);
+  transition: all 0.15s ease;
+}
+.preview-toolbar button.close { background: var(--paper-card); }
+.preview-toolbar button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+
+/* Kertas dokumen */
+.doc {
+  background: #fff; color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px; line-height: 1.35;
+  padding: 18px 20px;
+  border: 1px solid #999;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+.doc-header {
+  display: grid; grid-template-columns: 130px 1fr 170px;
+  align-items: center; gap: 8px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 8px; margin-bottom: 8px;
+}
+.doc-logo {
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 8px; text-align: center; color: #0b3b6f;
+  font-weight: 600; line-height: 1.15;
+}
+.doc-logo svg { width: 90px; height: 40px; margin-bottom: 2px; }
+.doc-title { text-align: center; }
+.doc-title .t1 { font-size: 12px; letter-spacing: 1px; font-weight: 700; }
+.doc-title .t2 { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; margin-top: 4px; }
+.doc-meta { font-size: 10px; }
+.doc-meta table { width: 100%; border-collapse: collapse; }
+.doc-meta td { padding: 1px 4px; vertical-align: top; }
+.doc-meta td:first-child { width: 62px; }
+
+.doc-info { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 11px; }
+.doc-info td { border: 1px solid #000; padding: 4px 8px; }
+.doc-info .lbl { font-weight: 700; width: 90px; }
+.doc-info .val { font-weight: 600; }
+
+.doc-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; }
+.doc-table th, .doc-table td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+.doc-table th {
+  background: #d9d9d9; text-align: center;
+  font-weight: 700; letter-spacing: 0.5px;
+}
+.doc-table td.time { width: 70px; text-align: center; white-space: nowrap; }
+.doc-table td.desc { white-space: pre-wrap; }
+
+.doc-traffic-title {
+  background: #d9d9d9; border: 1px solid #000;
+  text-align: center; font-weight: 700;
+  padding: 4px; letter-spacing: 0.5px; font-size: 11px;
+  margin-bottom: 0;
+}
+.doc-traffic-body {
+  border: 1px solid #000; border-top: none;
+  padding: 6px 8px; min-height: 26px;
+  font-size: 11px; white-space: pre-wrap;
+  margin-bottom: 10px;
+}
+
+.doc-sign {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px; margin-top: 12px; font-size: 11px;
+}
+.doc-sign .sig-cell {
+  border: 1px solid #000;
+  padding: 8px 8px 6px; text-align: center;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 130px;
+}
+.doc-sign .sig-role { font-weight: 700; }
+.doc-sign .sig-space { flex: 1; display: flex; align-items: center; justify-content: center; }
+.doc-sign .sig-space svg { max-height: 42px; opacity: 0.85; }
+.doc-sign .sig-name {
+  font-weight: 700; text-decoration: underline; margin-bottom: 2px;
+}
+
+/* === Mobile === */
+@media (max-width: 640px) {
+  .container { padding: 18px 12px 56px; }
+  .topbar { padding: 10px 14px; }
+  .topbar-title { font-size: 20px; }
+  .user-name { display: none; }
+  .user-chip { padding: 3px; }
+  .page-head h1 { font-size: 32px; }
+  .card { padding: 18px 14px; }
+  .card-title { font-size: 23px; }
+
+  .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 0; }
   .detail-row {
-    display: grid;
-    grid-template-columns: 130px 1fr 44px;
-    gap: 10px;
-    align-items: start;
-    padding: 12px;
-    background: var(--paper);
-    border: 2px dashed var(--ink-soft);
-    border-radius: 14px 30px 14px 30px / 30px 14px 30px 14px;
-    animation: rowIn 0.35s ease;
+    grid-template-columns: 1fr 44px;
+    grid-template-areas: "time remove" "desc desc";
   }
-  @keyframes rowIn {
-    from { opacity: 0; transform: translateY(-8px) scale(0.98); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .detail-row .field { margin-bottom: 0; }
-  .detail-row .time-field label,
-  .detail-row .desc-field label { font-size: 17px; margin-bottom: 2px; }
-  .detail-row input[type="time"] { text-align: center; font-size: 18px; }
-  .detail-row textarea { min-height: 78px; }
+  .detail-row .time-field { grid-area: time; }
+  .detail-row .desc-field { grid-area: desc; }
+  .detail-row .btn-remove-row { grid-area: remove; margin-top: 0; }
 
-  .btn-remove-row {
-    width: 40px; height: 40px;
-    display: grid; place-items: center;
-    background: #fff5f0;
-    border: 2px solid var(--red);
-    border-radius: 50% 45% 55% 50%;
-    color: var(--red);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    margin-top: 22px;
-  }
-  .btn-remove-row:hover { background: var(--red); color: #fff; transform: rotate(8deg); }
-  .btn-remove-row svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.5; }
+  .toast-wrap { top: 10px; right: 10px; left: 10px; }
+  .toast { min-width: 0; max-width: none; font-size: 16px; }
 
-  .detail-actions {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-top: 16px;
-    flex-wrap: wrap; gap: 10px;
-  }
-  .btn-add-row {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 18px;
-    font-family: 'Caveat', cursive;
-    font-size: 21px; font-weight: 700;
-    color: var(--ink);
-    background: var(--yellow-soft);
-    border: 2.5px solid var(--ink);
-    border-radius: 14px 50px 12px 50px / 50px 12px 50px 14px;
-    box-shadow: 3px 3px 0 var(--ink);
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .btn-add-row:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
-  .btn-add-row:active:not(:disabled) { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
-  .btn-add-row:disabled { opacity: 0.55; cursor: not-allowed; }
-  .btn-add-row svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.8; }
+  .doc { padding: 12px 10px; font-size: 10px; }
+  .doc-header { grid-template-columns: 80px 1fr 120px; gap: 4px; }
+  .doc-logo svg { width: 64px; height: 30px; }
+  .doc-logo { font-size: 6px; }
+  .doc-title .t1 { font-size: 9px; }
+  .doc-title .t2 { font-size: 13px; }
+  .doc-meta { font-size: 8px; }
+  .doc-info, .doc-table, .doc-traffic-body, .doc-sign { font-size: 9px; }
+  .doc-table td.time { width: 50px; }
+  .doc-sign .sig-cell { min-height: 100px; padding: 6px 4px; }
+}
 
-  .row-counter {
-    font-family: 'Caveat', cursive;
-    font-size: 19px; color: var(--ink-soft);
-  }
-
-  /* ====== Action buttons ====== */
-  .action-bar {
-    display: flex; gap: 12px; flex-wrap: wrap;
-    margin-top: 8px;
-  }
-  .btn-primary, .btn-secondary {
-    flex: 1 1 200px;
-    min-height: 54px;
-    padding: 12px 20px;
-    font-family: 'Caveat', cursive;
-    font-size: 24px; font-weight: 700;
-    cursor: pointer;
-    border: 2.5px solid var(--ink);
-    transition: all 0.15s ease;
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  }
-  .btn-primary {
-    color: var(--ink);
-    background: var(--yellow);
-    border-radius: 250px 18px 240px 18px / 18px 240px 18px 250px;
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  .btn-primary:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
-  .btn-primary:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
-  .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
-  .btn-secondary {
-    color: var(--ink);
-    background: var(--paper);
-    border-radius: 18px 240px 18px 250px / 250px 18px 240px 18px;
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  .btn-secondary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); background: var(--blue-soft); }
-  .btn-secondary svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; }
-
-  /* ====== Confirm dialog (notifikasi sebelum simpan) ====== */
-  .confirm-overlay {
-    position: fixed; inset: 0; z-index: 80;
-    display: none; align-items: center; justify-content: center;
-    background: rgba(31,41,55,0.55);
-    backdrop-filter: blur(6px);
-    padding: 20px;
-  }
-  .confirm-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-  .confirm-card {
-    width: 100%; max-width: 420px;
-    background: var(--paper-card);
-    border: 2.5px solid var(--ink);
-    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-    box-shadow: 5px 6px 0 var(--ink);
-    padding: 30px 26px 22px;
-    text-align: center;
-    transform: rotate(-1deg);
-    animation: confirmPop 0.45s cubic-bezier(0.34,1.56,0.64,1);
-  }
-  @keyframes confirmPop {
-    0% { opacity: 0; transform: scale(0.7) rotate(-10deg); }
-    100% { opacity: 1; transform: scale(1) rotate(-1deg); }
-  }
-  .confirm-icon {
-    width: 72px; height: 72px; margin: 0 auto 14px;
-    display: grid; place-items: center;
-    background: var(--yellow);
-    border: 3px solid var(--ink);
-    border-radius: 50% 46% 54% 50% / 50% 52% 48% 50%;
-    box-shadow: 4px 4px 0 var(--ink);
-    transform: rotate(-4deg);
-  }
-  .confirm-icon svg { width: 36px; height: 36px; stroke: var(--ink); stroke-width: 2.8; }
-  .confirm-title {
-    font-family: 'Caveat', cursive;
-    font-size: 28px; font-weight: 700; color: var(--ink);
-    margin-bottom: 6px; line-height: 1.1;
-  }
-  .confirm-msg { font-size: 16px; color: var(--ink-soft); margin-bottom: 18px; }
-  .confirm-summary {
-    text-align: left;
-    background: var(--paper);
-    border: 2px dashed var(--ink-soft);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 18px;
-    font-size: 16px;
-  }
-  .confirm-summary div {
-    display: flex; justify-content: space-between;
-    padding: 4px 0;
-    border-bottom: 1px dashed rgba(31,41,55,0.15);
-  }
-  .confirm-summary div:last-child { border-bottom: none; }
-  .confirm-summary b {
-    font-family: 'Caveat', cursive;
-    font-size: 19px; font-weight: 700;
-  }
-  .confirm-actions { display: flex; gap: 12px; }
-  .confirm-btn {
-    flex: 1; min-height: 48px; padding: 10px 16px;
-    font-family: 'Caveat', cursive;
-    font-size: 21px; font-weight: 700;
-    cursor: pointer;
-    border: 2.5px solid var(--ink);
-    transition: all 0.15s ease;
-  }
-  .confirm-btn.cancel {
-    color: var(--ink); background: var(--paper);
-    border-radius: 14px 40px 14px 40px / 40px 14px 40px 14px;
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-  .confirm-btn.cancel:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
-  .confirm-btn.ok {
-    color: #fff; background: var(--green);
-    border-radius: 40px 14px 40px 14px / 14px 40px 14px 40px;
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-  .confirm-btn.ok:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
-
-  /* ====== Toast ====== */
-  .toast-wrap {
-    position: fixed; top: 18px; right: 18px; z-index: 100;
-    display: flex; flex-direction: column; gap: 12px; pointer-events: none;
-  }
-  .toast {
-    pointer-events: auto;
-    min-width: 230px; max-width: 320px;
-    padding: 12px 16px;
-    display: flex; align-items: center; gap: 10px;
-    font-family: 'Patrick Hand', cursive; font-size: 17px;
-    color: var(--ink); background: var(--paper-card);
-    border: 2.5px solid var(--ink);
-    border-radius: 14px 60px 12px 50px / 60px 12px 50px 14px;
-    box-shadow: 3px 3px 0 var(--ink);
-    transform: rotate(-1deg);
-    animation: toastIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
-  }
-  .toast.out { animation: toastOut 0.3s ease forwards; }
-  @keyframes toastIn {
-    0% { opacity: 0; transform: translateX(120%) rotate(6deg); }
-    100% { opacity: 1; transform: translateX(0) rotate(-1deg); }
-  }
-  @keyframes toastOut {
-    0% { opacity: 1; transform: translateX(0) rotate(-1deg); }
-    100% { opacity: 0; transform: translateX(120%) rotate(6deg); }
-  }
-  .toast-icon {
-    width: 30px; height: 30px; display: grid; place-items: center;
-    border-radius: 50%; flex-shrink: 0; border: 2px solid var(--ink);
-  }
-  .toast-icon svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 3; }
-  .toast.success .toast-icon { background: var(--yellow); }
-  .toast.info .toast-icon { background: var(--blue-soft); }
-  .toast.warn .toast-icon { background: var(--orange); }
-
-  /* ====== PREVIEW CETAK (seperti gambar) ====== */
+/* === Print: hanya cetak dokumen === */
+@media print {
+  body { background: #fff !important; }
+  .topbar, .container, .preview-toolbar, .confirm-overlay, .toast-wrap { display: none !important; }
   .preview-overlay {
-    position: fixed; inset: 0; z-index: 90;
-    display: none; align-items: flex-start; justify-content: center;
-    background: rgba(31,41,55,0.7);
-    backdrop-filter: blur(4px);
-    overflow-y: auto;
-    padding: 24px 12px;
+    position: static !important; display: block !important;
+    background: #fff !important; padding: 0 !important;
+    overflow: visible !important; backdrop-filter: none !important;
   }
-  .preview-overlay.show { display: flex; }
-  .preview-wrap { width: 100%; max-width: 780px; }
-
-  .preview-toolbar {
-    display: flex; gap: 10px; justify-content: flex-end;
-    margin-bottom: 12px;
-  }
-  .preview-toolbar button {
-    padding: 10px 18px;
-    font-family: 'Caveat', cursive;
-    font-size: 20px; font-weight: 700;
-    border: 2.5px solid var(--ink);
-    border-radius: 14px 40px 14px 40px;
-    box-shadow: 3px 3px 0 var(--ink);
-    cursor: pointer;
-    background: var(--yellow);
-    color: var(--ink);
-    transition: all 0.15s ease;
-  }
-  .preview-toolbar button.close {
-    background: var(--paper-card);
-  }
-  .preview-toolbar button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
-
-  /* === Kertas dokumen resmi === */
-  .doc {
-    background: #fff;
-    color: #000;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 12px;
-    line-height: 1.35;
-    padding: 18px 20px;
-    border: 1px solid #999;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
-  }
-
-  .doc-header {
-    display: grid;
-    grid-template-columns: 130px 1fr 170px;
-    align-items: center;
-    gap: 8px;
-    border-bottom: 2px solid #000;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-  }
-  .doc-logo {
-    display: flex; flex-direction: column; align-items: center;
-    font-size: 8px; text-align: center; color: #0b3b6f;
-    font-weight: 600; line-height: 1.15;
-  }
-  .doc-logo svg { width: 90px; height: 40px; margin-bottom: 2px; }
-  .doc-title {
-    text-align: center;
-  }
-  .doc-title .t1 { font-size: 12px; letter-spacing: 1px; font-weight: 700; }
-  .doc-title .t2 { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; margin-top: 4px; }
-
-  .doc-meta { font-size: 10px; }
-  .doc-meta table { width: 100%; border-collapse: collapse; }
-  .doc-meta td { padding: 1px 4px; vertical-align: top; }
-  .doc-meta td:first-child { width: 62px; }
-
-  .doc-info {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 8px;
-    font-size: 11px;
-  }
-  .doc-info td { border: 1px solid #000; padding: 4px 8px; }
-  .doc-info .lbl { font-weight: 700; width: 90px; }
-  .doc-info .val { font-weight: 600; }
-
-  .doc-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 11px;
-    margin-bottom: 8px;
-  }
-  .doc-table th, .doc-table td {
-    border: 1px solid #000;
-    padding: 4px 6px;
-    vertical-align: top;
-  }
-  .doc-table th {
-    background: #d9d9d9;
-    text-align: center;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-  }
-  .doc-table td.time { width: 70px; text-align: center; white-space: nowrap; }
-  .doc-table td.desc { white-space: pre-wrap; }
-  .doc-table td.empty { height: 18px; }
-
-  .doc-traffic-title {
-    background: #d9d9d9;
-    border: 1px solid #000;
-    text-align: center;
-    font-weight: 700;
-    padding: 4px;
-    letter-spacing: 0.5px;
-    font-size: 11px;
-    margin-bottom: 0;
-  }
-  .doc-traffic-body {
-    border: 1px solid #000;
-    border-top: none;
-    padding: 6px 8px;
-    min-height: 26px;
-    font-size: 11px;
-    white-space: pre-wrap;
-    margin-bottom: 10px;
-  }
-
-  .doc-sign {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-    margin-top: 12px;
-    font-size: 11px;
-  }
-  .doc-sign .sig-cell {
-    border: 1px solid #000;
-    padding: 8px 8px 6px;
-    text-align: center;
-    display: flex; flex-direction: column;
-    justify-content: space-between;
-    min-height: 130px;
-  }
-  .doc-sign .sig-role { font-weight: 700; }
-  .doc-sign .sig-space { flex: 1; display: flex; align-items: center; justify-content: center; }
-  .doc-sign .sig-space svg { max-height: 42px; opacity: 0.85; }
-  .doc-sign .sig-name {
-    font-weight: 700;
-    text-decoration: underline;
-    margin-bottom: 2px;
-  }
-
-  /* ====== Mobile ====== */
-  @media (max-width: 640px) {
-    .container { padding: 18px 12px 56px; }
-    .topbar { padding: 10px 14px; }
-    .topbar-title { font-size: 20px; }
-    .user-name { display: none; }
-    .user-chip { padding: 3px; }
-    .page-head h1 { font-size: 32px; }
-    .card { padding: 18px 14px; }
-    .card-title { font-size: 23px; }
-
-    .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 0; }
-    .detail-row {
-      grid-template-columns: 1fr 44px;
-      grid-template-areas: "time remove" "desc desc";
-    }
-    .detail-row .time-field { grid-area: time; }
-    .detail-row .desc-field { grid-area: desc; }
-    .detail-row .btn-remove-row { grid-area: remove; margin-top: 0; }
-
-    .toast-wrap { top: 10px; right: 10px; left: 10px; }
-    .toast { min-width: 0; max-width: none; font-size: 16px; }
-
-    .doc { padding: 12px 10px; font-size: 10px; }
-    .doc-header { grid-template-columns: 80px 1fr 120px; gap: 4px; }
-    .doc-logo svg { width: 64px; height: 30px; }
-    .doc-logo { font-size: 6px; }
-    .doc-title .t1 { font-size: 9px; }
-    .doc-title .t2 { font-size: 13px; }
-    .doc-meta { font-size: 8px; }
-    .doc-info, .doc-table, .doc-traffic-body, .doc-sign { font-size: 9px; }
-    .doc-table td.time { width: 50px; }
-    .doc-sign .sig-cell { min-height: 100px; padding: 6px 4px; }
-  }
-
-  /* ====== Print ====== */
-  @media print {
-    body { background: #fff !important; }
-    .topbar, .container, .preview-toolbar, .confirm-overlay, .toast-wrap { display: none !important; }
-    .preview-overlay {
-      position: static !important;
-      display: block !important;
-      background: #fff !important;
-      padding: 0 !important;
-      overflow: visible !important;
-      backdrop-filter: none !important;
-    }
-    .preview-wrap { max-width: none; }
-    .doc {
-      border: none;
-      box-shadow: none;
-      padding: 0;
-      font-size: 10.5px;
-    }
-  }
+  .preview-wrap { max-width: none; }
+  .doc { border: none; box-shadow: none; padding: 0; font-size: 10.5px; }
+}
 </style>
 </head>
 <body>
 
-<!-- ====== TOPBAR ====== -->
+<!-- ============================================================
+     BAGIAN 1: TOPBAR
+     ============================================================ -->
 <header class="topbar">
   <div class="topbar-left">
     <button class="back-btn" id="btnBack" title="Kembali ke menu">
@@ -609,7 +539,9 @@
   </div>
 </header>
 
-<!-- ====== CONTAINER ====== -->
+<!-- ============================================================
+     BAGIAN 2: FORM
+     ============================================================ -->
 <div class="container">
 
   <div class="page-head">
@@ -683,6 +615,9 @@
       </svg>
       Lihat Hasil
     </button>
+    <button type="button" class="btn-secondary" id="btnReset" title="Kosongkan form & hapus draft">
+      🗑 Reset
+    </button>
     <button type="button" class="btn-primary" id="btnSubmit">
       Simpan &amp; Kirim ✎
     </button>
@@ -690,7 +625,9 @@
 
 </div>
 
-<!-- ====== CONFIRM DIALOG ====== -->
+<!-- ============================================================
+     BAGIAN 3: DIALOG KONFIRMASI SEBELUM SIMPAN
+     ============================================================ -->
 <div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-card">
     <div class="confirm-icon">
@@ -710,7 +647,9 @@
   </div>
 </div>
 
-<!-- ====== PREVIEW OVERLAY (seperti gambar) ====== -->
+<!-- ============================================================
+     BAGIAN 4: PREVIEW HASIL (kertas cetak seperti gambar)
+     ============================================================ -->
 <div class="preview-overlay" id="previewOverlay">
   <div class="preview-wrap">
     <div class="preview-toolbar">
@@ -721,43 +660,81 @@
   </div>
 </div>
 
-<!-- ====== TOAST ====== -->
+<!-- ============================================================
+     BAGIAN 5: TOAST
+     ============================================================ -->
 <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
+/* ============================================================================
+   ⚠️  PANDUAN CEPAT SEBELUM MENGUBAH KODE  ⚠️
+   ============================================================================
+
+   1. GANTI URL APPS SCRIPT
+      Cari: const API_URL = '...'
+
+   2. GANTI KEY DRAFT (localStorage)
+      Cari: const DRAFT_KEY = 'kspt_mutasi_draft_v1'
+      Kalau mau buat versi draft baru (reset semua user), ganti angkanya jadi v2.
+
+   3. TANDA TANGAN DI PREVIEW
+      Cari fungsi renderDoc(data), blok ".doc-sign".
+      - "Menerima"    → data.menerima (belum ada field di form)
+      - "Menyerahkan" → data.nama + data.shift (otomatis dari sesi + pilihan)
+      - "Mengetahui"  → Bambang Haryanto (hardcoded)
+
+   4. JAM AUTO SHIFT
+      Cari fungsi autoShift(dateObj).
+      Saat ini:
+        Shift 1 = 06:30–14:30 (390–870 menit)
+        Shift 2 = 14:30–22:30 (870–1350)
+        Shift 3 = 22:30–06:30 (sisanya)
+
+   5. MAKS BARIS DETAIL
+      Cari: const MAX_ROWS = 15
+
+   6. MENYIMPAN KE SHEET (BELUM ADA)
+      Saat ini "Ya, Kirim" hanya membuka preview.
+      Kalau nanti backend siap:
+        - Tambahkan di doPost Apps Script: action === 'saveMutasi'
+        - Ganti isi btnOkConfirm handler → fetch POST ke API_URL
+        - Setelah sukses → clearDraft()
+
+   ============================================================================ */
+
 /* ============================================================
-   KONFIGURASI
+   KONFIGURASI UTAMA
    ============================================================ */
-const API_URL = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
-const DRAFT_KEY = 'kspt_mutasi_draft_v1';
+const API_URL   = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
+const DRAFT_KEY = 'kspt_mutasi_draft_v1';   // ganti angka untuk "reset" draft semua user
+const MAX_ROWS  = 15;                        // maksimal baris detail
 
 /* ============================================================
    ELEMENTS
    ============================================================ */
-const btnBack = document.getElementById('btnBack');
-const userAvatar = document.getElementById('userAvatar');
-const userName = document.getElementById('userName');
-const tanggalInput = document.getElementById('tanggal');
-const gerbangSelect = document.getElementById('gerbang');
-const shiftSelect = document.getElementById('shift');
-const namaInput = document.getElementById('nama');
-const trafficInput = document.getElementById('traffic');
-const detailList = document.getElementById('detailList');
-const btnAddRow = document.getElementById('btnAddRow');
-const rowCounter = document.getElementById('rowCounter');
-const btnPreview = document.getElementById('btnPreview');
-const btnSubmit = document.getElementById('btnSubmit');
-const confirmOverlay = document.getElementById('confirmOverlay');
-const confirmSummary = document.getElementById('confirmSummary');
+const btnBack          = document.getElementById('btnBack');
+const userAvatar       = document.getElementById('userAvatar');
+const userName         = document.getElementById('userName');
+const tanggalInput     = document.getElementById('tanggal');
+const gerbangSelect    = document.getElementById('gerbang');
+const shiftSelect      = document.getElementById('shift');
+const namaInput        = document.getElementById('nama');
+const trafficInput     = document.getElementById('traffic');
+const detailList       = document.getElementById('detailList');
+const btnAddRow        = document.getElementById('btnAddRow');
+const rowCounter       = document.getElementById('rowCounter');
+const btnPreview       = document.getElementById('btnPreview');
+const btnReset         = document.getElementById('btnReset');
+const btnSubmit        = document.getElementById('btnSubmit');
+const confirmOverlay   = document.getElementById('confirmOverlay');
+const confirmSummary   = document.getElementById('confirmSummary');
 const btnCancelConfirm = document.getElementById('btnCancelConfirm');
-const btnOkConfirm = document.getElementById('btnOkConfirm');
-const previewOverlay = document.getElementById('previewOverlay');
-const docPreview = document.getElementById('docPreview');
-const btnClosePreview = document.getElementById('btnClosePreview');
-const btnPrint = document.getElementById('btnPrint');
-const toastWrap = document.getElementById('toastWrap');
-
-const MAX_ROWS = 15;
+const btnOkConfirm     = document.getElementById('btnOkConfirm');
+const previewOverlay   = document.getElementById('previewOverlay');
+const docPreview       = document.getElementById('docPreview');
+const btnClosePreview  = document.getElementById('btnClosePreview');
+const btnPrint         = document.getElementById('btnPrint');
+const toastWrap        = document.getElementById('toastWrap');
 
 /* ============================================================
    SESSION
@@ -770,10 +747,9 @@ function getSession() {
 }
 
 /* ============================================================
-   WAKTU GMT+8 & SHIFT
+   WAKTU GMT+8 & SHIFT OTOMATIS
    ============================================================ */
 function nowGMT8() {
-  // Ambil waktu sekarang, konversi ke GMT+8
   const now = new Date();
   const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
   return new Date(utcMs + 8 * 3600000);
@@ -787,17 +763,13 @@ function getTodayGMT8() {
 }
 function autoShift(dateObj) {
   const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
-  // Shift 1: 06:30 - 14:30 (390 - 870)
-  // Shift 2: 14:30 - 22:30 (870 - 1350)
-  // Shift 3: 22:30 - 06:30 (else)
-  if (mins >= 390 && mins < 870) return 'Shift 1';
-  if (mins >= 870 && mins < 1350) return 'Shift 2';
-  return 'Shift 3';
+  if (mins >= 390 && mins < 870)  return 'Shift 1';   // 06:30–14:30
+  if (mins >= 870 && mins < 1350) return 'Shift 2';   // 14:30–22:30
+  return 'Shift 3';                                    // 22:30–06:30
 }
 function formatTanggalID(iso) {
   if (!iso) return '-';
   const [y, m, d] = iso.split('-');
-  const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   return `${d}/${m}/${y}`;
 }
 
@@ -807,8 +779,8 @@ function formatTanggalID(iso) {
 function showToast(message, type = 'success', duration = 2600) {
   const icons = {
     success: '<polyline points="20 6 9 17 4 12"/>',
-    info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
-    warn: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+    info:    '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    warn:    '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
   };
   const toast = document.createElement('div');
   toast.className = 'toast ' + type;
@@ -827,7 +799,7 @@ function showToast(message, type = 'success', duration = 2600) {
 }
 
 /* ============================================================
-   DAFTAR GERBANG (dari Sheet Data kolom D)
+   DAFTAR GERBANG (dari Sheet "Data" kolom D)
    ============================================================ */
 async function loadGerbang() {
   try {
@@ -836,7 +808,6 @@ async function loadGerbang() {
     if (data.success && Array.isArray(data.gerbang) && data.gerbang.length) {
       populateGerbang(data.gerbang);
     } else {
-      // fallback: kalau gagal, biarkan option kosong
       gerbangSelect.innerHTML = '<option value="">— Gagal muat gerbang —</option>';
     }
   } catch (err) {
@@ -845,7 +816,7 @@ async function loadGerbang() {
   }
 }
 function populateGerbang(list) {
-  const saved = gerbangSelect.value; // kalau sudah ada pilihan (dari draft)
+  const saved = gerbangSelect.value;
   gerbangSelect.innerHTML = '<option value="">— Pilih gerbang —</option>';
   list.forEach(g => {
     const opt = document.createElement('option');
@@ -856,7 +827,7 @@ function populateGerbang(list) {
 }
 
 /* ============================================================
-   DETAIL AKTIVITAS (rows)
+   DETAIL AKTIVITAS — satu baris = jam + deskripsi
    ============================================================ */
 function makeDetailRow(jam = '', deskripsi = '') {
   const row = document.createElement('div');
@@ -879,7 +850,6 @@ function makeDetailRow(jam = '', deskripsi = '') {
       </svg>
     </button>
   `;
-  // remove
   row.querySelector('.btn-remove-row').addEventListener('click', () => {
     if (detailList.children.length <= 1) {
       showToast('Minimal 1 baris detail ya!', 'warn');
@@ -893,9 +863,8 @@ function makeDetailRow(jam = '', deskripsi = '') {
       saveDraft();
     }, 180);
   });
-  // autosave on input
   row.querySelectorAll('input,textarea').forEach(el => {
-    el.addEventListener('input', () => { saveDraft(); });
+    el.addEventListener('input', saveDraft);
   });
   return row;
 }
@@ -916,22 +885,22 @@ function addRow(jam = '', desc = '') {
 btnAddRow.addEventListener('click', () => addRow());
 
 /* ============================================================
-   DRAFT (localStorage)
+   DRAFT (localStorage) — pulihkan otomatis saat refresh
    ============================================================ */
 function saveDraft() {
   const user = getSession();
   const rows = [];
   detailList.querySelectorAll('.detail-row').forEach(r => {
     rows.push({
-      jam: r.querySelector('.row-jam').value || '',
+      jam:  r.querySelector('.row-jam').value || '',
       desc: r.querySelector('.row-desc').value || ''
     });
   });
   const draft = {
     tanggal: tanggalInput.value,
     gerbang: gerbangSelect.value,
-    shift: shiftSelect.value,
-    nama: user ? user.nama : '',
+    shift:   shiftSelect.value,
+    nama:    user ? user.nama : '',
     traffic: trafficInput.value,
     rows
   };
@@ -946,7 +915,7 @@ function loadDraft() {
 function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
 
 /* ============================================================
-   ESCAPE HELPERS
+   ESCAPE HELPERS (cegah XSS di render)
    ============================================================ */
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -966,18 +935,16 @@ function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
     return;
   }
   // Set nama di topbar & input
-  userName.textContent = user.nama;
+  userName.textContent   = user.nama;
   userAvatar.textContent = user.nama.charAt(0).toUpperCase();
-  namaInput.value = user.nama;
+  namaInput.value        = user.nama;
 
-  // 1) Coba pulihkan draft dulu
+  // Pulihkan draft kalau ada dan milik user yang sama
   const draft = loadDraft();
   if (draft && draft.nama === user.nama) {
-    // hanya pulihkan kalau draft milik user yang sama
-    tanggalInput.value = draft.tanggal || getTodayGMT8();
-    shiftSelect.value = draft.shift || autoShift(nowGMT8());
-    trafficInput.value = draft.traffic || '';
-    // rows
+    tanggalInput.value  = draft.tanggal  || getTodayGMT8();
+    shiftSelect.value   = draft.shift    || autoShift(nowGMT8());
+    trafficInput.value  = draft.traffic  || '';
     detailList.innerHTML = '';
     if (Array.isArray(draft.rows) && draft.rows.length) {
       draft.rows.slice(0, MAX_ROWS).forEach(r => {
@@ -987,29 +954,27 @@ function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
       detailList.appendChild(makeDetailRow());
     }
     updateCounter();
-    // gerbang: nanti diisi setelah loadGerbang selesai (simpan di data attribute)
     gerbangSelect.dataset.pending = draft.gerbang || '';
   } else {
-    // form baru
+    // Form baru
     tanggalInput.value = getTodayGMT8();
-    shiftSelect.value = autoShift(nowGMT8());
+    shiftSelect.value  = autoShift(nowGMT8());
     detailList.innerHTML = '';
     detailList.appendChild(makeDetailRow());
     updateCounter();
   }
 
-  // 2) Load gerbang dari sheet (async)
+  // Load gerbang dari sheet (async)
   loadGerbang().then(() => {
     const pending = gerbangSelect.dataset.pending;
     if (pending) {
-      // pastikan option-nya ada
       const exists = Array.from(gerbangSelect.options).some(o => o.value === pending);
       if (exists) gerbangSelect.value = pending;
       delete gerbangSelect.dataset.pending;
     }
   });
 
-  // 3) Pasang listener autosave
+  // Autosave: setiap perubahan pada field utama
   [tanggalInput, gerbangSelect, shiftSelect, trafficInput].forEach(el => {
     el.addEventListener('input', saveDraft);
     el.addEventListener('change', saveDraft);
@@ -1017,29 +982,46 @@ function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
 })();
 
 /* ============================================================
-   BACK BUTTON
+   BACK — kembali ke menu, info dulu
    ============================================================ */
 btnBack.addEventListener('click', () => {
-  // data sudah autosave, langsung kembali
-  window.location.href = 'index.html';
+  showToast('Data tersimpan otomatis. Kembali ke menu...', 'info', 1200);
+  setTimeout(() => { window.location.href = 'index.html'; }, 600);
 });
 
 /* ============================================================
-   VALIDASI & PREVIEW
+   RESET DRAFT — kosongkan form + hapus localStorage
+   ============================================================ */
+btnReset.addEventListener('click', () => {
+  if (!confirm('Yakin mau reset semua isian? Data draft akan dihapus.')) return;
+  clearDraft();
+  const user = getSession();
+  tanggalInput.value  = getTodayGMT8();
+  shiftSelect.value   = autoShift(nowGMT8());
+  trafficInput.value  = '';
+  namaInput.value     = user ? user.nama : '';
+  detailList.innerHTML = '';
+  detailList.appendChild(makeDetailRow());
+  updateCounter();
+  gerbangSelect.selectedIndex = 0;
+  showToast('Form sudah direset. Mulai baru!', 'info');
+});
+
+/* ============================================================
+   VALIDASI & COLLECT
    ============================================================ */
 function collectData() {
   const rows = [];
   detailList.querySelectorAll('.detail-row').forEach(r => {
-    const jam = r.querySelector('.row-jam').value || '';
+    const jam  = r.querySelector('.row-jam').value || '';
     const desc = r.querySelector('.row-desc').value.trim();
-    // masukkan baris kalau jam atau desc ada isinya
     if (jam || desc) rows.push({ jam, desc });
   });
   return {
     tanggal: tanggalInput.value,
     gerbang: gerbangSelect.value,
-    shift: shiftSelect.value,
-    nama: namaInput.value,
+    shift:   shiftSelect.value,
+    nama:    namaInput.value,
     traffic: trafficInput.value.trim(),
     rows
   };
@@ -1051,7 +1033,6 @@ function validateForm(data) {
   if (!data.shift)   { showToast('Shift belum dipilih', 'warn'); return false; }
   if (!data.nama)    { showToast('Nama belum ada, coba login ulang', 'warn'); return false; }
   if (!data.rows.length) { showToast('Isi minimal 1 detail aktivitas', 'warn'); return false; }
-  // cek baris yang lengkap (harus ada jam & desc dua-duanya)
   for (let i = 0; i < data.rows.length; i++) {
     const r = data.rows[i];
     if (!r.jam || !r.desc) {
@@ -1063,7 +1044,8 @@ function validateForm(data) {
 }
 
 /* ============================================================
-   RENDER DOKUMEN (seperti gambar)
+   RENDER DOKUMEN — hasil cetak seperti gambar
+   Untuk ubah tanda tangan: edit di blok ".doc-sign" di bawah
    ============================================================ */
 function renderDoc(data) {
   const rowsSorted = [...data.rows].sort((a,b) => (a.jam||'').localeCompare(b.jam||''));
@@ -1127,6 +1109,7 @@ function renderDoc(data) {
     <div class="doc-traffic-title">Uraian Kondisi Traffic</div>
     <div class="doc-traffic-body">${escapeHtml(trafficText)}</div>
 
+    <!-- ====== TANDA TANGAN (DINAMIS) ====== -->
     <div class="doc-sign">
       <div class="sig-cell">
         <div class="sig-role">Menerima,</div>
@@ -1134,8 +1117,8 @@ function renderDoc(data) {
           <svg viewBox="0 0 120 40"><path d="M10 30 Q30 5 50 25 T90 20 T110 28" stroke="#1e3a8a" stroke-width="1.5" fill="none"/></svg>
         </div>
         <div>
-          <div class="sig-name">Jamaluddin Daud</div>
-          <div>KSPT Shift 1</div>
+          <div class="sig-name">${escapeHtml(data.menerima || '(.....................)')}</div>
+          <div>KSPT ${escapeHtml(data.shiftMenerima || '')}</div>
         </div>
       </div>
       <div class="sig-cell">
@@ -1144,8 +1127,8 @@ function renderDoc(data) {
           <svg viewBox="0 0 120 40"><path d="M15 25 Q35 10 55 28 T95 18 T115 26" stroke="#1e3a8a" stroke-width="1.5" fill="none"/></svg>
         </div>
         <div>
-          <div class="sig-name">Rahmat Muin</div>
-          <div>KSPT Shift 3</div>
+          <div class="sig-name">${escapeHtml(data.nama)}</div>
+          <div>${escapeHtml(data.shift)}</div>
         </div>
       </div>
       <div class="sig-cell">
@@ -1161,28 +1144,23 @@ function renderDoc(data) {
 }
 
 /* ============================================================
-   PREVIEW (Lihat Hasil)
+   PREVIEW (tombol "Lihat Hasil")
    ============================================================ */
 btnPreview.addEventListener('click', () => {
   const data = collectData();
   renderDoc(data);
   previewOverlay.classList.add('show');
 });
-btnClosePreview.addEventListener('click', () => {
-  previewOverlay.classList.remove('show');
-});
-btnPrint.addEventListener('click', () => {
-  window.print();
-});
+btnClosePreview.addEventListener('click', () => previewOverlay.classList.remove('show'));
+btnPrint.addEventListener('click', () => window.print());
 
 /* ============================================================
-   SUBMIT — dialog konfirmasi (bukan popup)
+   SUBMIT — dialog konfirmasi (Tanggal, Gerbang, Shift)
    ============================================================ */
 btnSubmit.addEventListener('click', () => {
   const data = collectData();
   if (!validateForm(data)) return;
 
-  // isi summary ke dialog
   confirmSummary.innerHTML = `
     <div><span>Tanggal</span><b>${escapeHtml(formatTanggalID(data.tanggal))}</b></div>
     <div><span>Gerbang</span><b>${escapeHtml(data.gerbang)}</b></div>
@@ -1192,23 +1170,23 @@ btnSubmit.addEventListener('click', () => {
   confirmOverlay.classList.add('show');
 });
 
-btnCancelConfirm.addEventListener('click', () => {
-  confirmOverlay.classList.remove('show');
-});
+btnCancelConfirm.addEventListener('click', () => confirmOverlay.classList.remove('show'));
 confirmOverlay.addEventListener('click', (e) => {
   if (e.target === confirmOverlay) confirmOverlay.classList.remove('show');
 });
 
+/* ============================================================
+   YA, KIRIM — sementara hanya buka preview
+   ⚠️ Nanti saat backend saveMutasi siap:
+      - fetch POST ke API_URL dengan payload data
+      - kalau sukses → clearDraft() + showToast('Tersimpan')
+   ============================================================ */
 btnOkConfirm.addEventListener('click', () => {
   confirmOverlay.classList.remove('show');
-  // Sampai tahap ini: backend penyimpanan sheet "Mutasi" belum dibuat.
-  // Untuk sekarang: tampilkan preview + toast, lalu simpan nanti saat backend siap.
   const data = collectData();
   renderDoc(data);
   previewOverlay.classList.add('show');
   showToast('Data siap. Tinggal cetak / simpan PDF!', 'success', 3200);
-  // Kalau Anda mau tawarkan hapus draft manual:
-  // clearDraft(); ← jangan dipanggil sampai data benar-benar terkirim ke Sheet
 });
 </script>
 </body>
