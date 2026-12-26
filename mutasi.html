@@ -404,8 +404,9 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-header {
   display: grid; grid-template-columns: 130px 1fr 170px;
   align-items: center; gap: 8px;
-  border-bottom: 2px solid #000;
-  padding-bottom: 8px; margin-bottom: 8px;
+  border-bottom: 2.5px solid #000;
+  padding-bottom: 10px; margin-bottom: 10px;
+  box-shadow: 0 1px 0 #000;
 }
 .doc-logo {
   display: flex; flex-direction: column; align-items: center;
@@ -433,6 +434,19 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-info .lbl { font-weight: 700; width: 90px; }
 .doc-info .val { font-weight: 600; }
 
+/* Baris info gabungan: 1 kotak untuk Gerbang | Tanggal | Shift */
+.doc-info-bar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid #000;
+  padding: 5px 10px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  background: #fff;
+}
+.doc-info-bar strong { font-weight: 700; }
 .doc-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; }
 .doc-table th, .doc-table td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
 .doc-table th {
@@ -780,26 +794,40 @@ function autoShift(dateObj) {
   if (mins >= 870 && mins < 1350) return 'Shift 2';
   return 'Shift 3';
 }
+/* Format tanggal: "Senin, 26-Desember-2026" (GMT+8) */
+const HARI_ID   = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN_ID  = ['Januari','Februari','Maret','April','Mei','Juni',
+                   'Juli','Agustus','September','Oktober','November','Desember'];
+
 function formatTanggalID(iso) {
   if (!iso) return '-';
+  let y, m, d;
   let s = String(iso).trim();
+
   if (s.indexOf('T') > 0) {
     try {
       const dt = new Date(s);
       if (!isNaN(dt.getTime())) {
         const utc = dt.getTime() + dt.getTimezoneOffset() * 60000;
         const g8 = new Date(utc + 8 * 3600000);
-        const yyyy = g8.getFullYear();
-        const mm = String(g8.getMonth() + 1).padStart(2, '0');
-        const dd = String(g8.getDate()).padStart(2, '0');
-        s = `${yyyy}-${mm}-${dd}`;
+        y = g8.getFullYear();
+        m = g8.getMonth() + 1;
+        d = g8.getDate();
       } else {
-        s = s.split('T')[0];
+        [y, m, d] = s.split('T')[0].split('-').map(Number);
       }
-    } catch { s = s.split('T')[0]; }
+    } catch {
+      [y, m, d] = s.split('T')[0].split('-').map(Number);
+    }
+  } else {
+    [y, m, d] = s.split('-').map(Number);
   }
-  const [y, m, d] = s.split('-');
-  return `${d}/${m}/${y}`;
+
+  if (!y || !m || !d) return s;
+  const dObj = new Date(Date.UTC(y, m - 1, d));
+  const hari = HARI_ID[dObj.getUTCDay()];
+  const bln  = BULAN_ID[m - 1];
+  return `${hari}, ${String(d).padStart(2,'0')}-${bln}-${y}`;
 }
 
 /* Toast */
@@ -1077,22 +1105,18 @@ function renderDocTo(target, data) {
         </div>
         <div class="doc-meta">
           <table>
-            <tr><td>No. Dok</td><td>: FO OJT 01.05</td></tr>
-            <tr><td>Tgl Terbit</td><td>: 22.04.2026</td></tr>
+            <tr><td>No. Dok</td><td>: FO OJT/01/05</td></tr>
+            <tr><td>Tgl Terbit</td><td>: 22/04/2016</td></tr>
             <tr><td>No. Rev</td><td>: 01</td></tr>
           </table>
         </div>
       </div>
 
-      <table class="doc-info">
-        <tr>
-          <td class="lbl">Gerbang</td>
-          <td class="val">: ${escapeHtml(data.gerbang)}</td>
-          <td class="lbl">Hari/Tanggal</td>
-          <td class="val">: ${nowStr}</td>
-          <td class="val" style="text-align:right;">${escapeHtml(data.shift)}</td>
-        </tr>
-      </table>
+            <div class="doc-info-bar">
+        <div><strong>Gerbang:</strong> ${escapeHtml(data.gerbang)}</div>
+        <div><strong>Hari/Tanggal:</strong> ${nowStr}</div>
+        <div style="text-align:right;"><strong>${escapeHtml(data.shift)}</strong></div>
+      </div>
 
       <table class="doc-table">
         <thead>
