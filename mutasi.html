@@ -162,7 +162,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .field input[readonly] { background: #fff6d8; color: var(--ink-soft); font-style: italic; }
 .field textarea { min-height: 72px; resize: vertical; line-height: 1.4; }
 
-/* Detail aktivitas — 2 kolom berdampingan (jam + deskripsi) */
+/* Detail aktivitas */
 .detail-list { display: flex; flex-direction: column; gap: 14px; }
 .detail-row {
   display: grid;
@@ -412,7 +412,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-size: 8px; text-align: center; color: #0b3b6f;
   font-weight: 600; line-height: 1.15;
 }
-/* Logo: JANGAN pakai mix-blend-mode — PNG transparan sudah cukup */
+/* Logo: tanpa mix-blend-mode — PNG transparan dari GitHub */
 .doc-logo img {
   width: 90px;
   max-height: 50px;
@@ -500,7 +500,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     padding: 8px 10px;
   }
 
-  /* Detail row: jam + deskripsi berdampingan, tombol hapus di pojok */
+  /* Detail row: jam + deskripsi berdampingan */
   .detail-row {
     grid-template-columns: 78px 1fr;
     grid-template-areas: "time desc" "remove desc";
@@ -719,7 +719,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 const API_URL   = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
 const DRAFT_KEY = 'kspt_mutasi_draft_v1';
 const MAX_ROWS  = 15;
-const LOGO_URL  = 'https://lh3.googleusercontent.com/d/1m6n3BbD6-mtHdr3Liwy0XeGcMoAci0jc=w400';
+const LOGO_URL  = 'https://raw.githubusercontent.com/laporanPPT/Laporan-Rutin-KSPT/main/Margautama-Nusantara-MMN-MAN_085213%20(1).png';
 
 /* ELEMENTS */
 const btnBack          = document.getElementById('btnBack');
@@ -1134,7 +1134,11 @@ function renderDocTo(target, data) {
         </div>
         <div class="sig-cell">
           <div class="sig-role">Mengetahui,</div>
-          <div class="sig-space"></div>
+          <div class="sig-space">
+            ${data.ttdMengetahui
+              ? `<img src="${escapeAttr(data.ttdMengetahui)}" alt="TTD Mengetahui" onerror="this.style.display='none'" />`
+              : ''}
+          </div>
           <div>
             <div class="sig-name">Bambang Haryanto</div>
             <div>Head Of Toll Gate Operation</div>
@@ -1244,7 +1248,8 @@ function initViewMode(id) {
         namaMenerima:   d.namaMenerima,
         shiftMenerima:  d.shiftMenerima,
         ttdMenyerahkan: d.ttdMenyerahkan,
-        ttdMenerima:    d.ttdMenerima
+        ttdMenerima:    d.ttdMenerima,
+        ttdMengetahui:  d.ttdMengetahui
       };
       window.__viewData = data;
       renderDocTo(viewDocContainer, data);
