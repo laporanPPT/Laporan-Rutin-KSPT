@@ -86,7 +86,7 @@
 
   .brand {
     display: flex; flex-direction: column; align-items: center;
-    gap: 6px; margin-bottom: 22px;
+    gap: 6px; margin-bottom: 26px;
   }
   .brand-logo {
     width: 64px; height: 64px;
@@ -106,104 +106,43 @@
     line-height: 1;
     letter-spacing: -0.5px;
   }
-  .brand-subtitle {
-    font-size: 15px; color: var(--ink-soft);
-    font-style: italic;
-  }
+  .brand-subtitle { font-size: 15px; color: var(--ink-soft); font-style: italic; }
 
-  /* ====== CHIP DAFTAR NAMA ====== */
-  .name-picker {
-    margin-bottom: 18px;
-  }
-  .name-picker-head {
+  /* ====== FORM FIELD (dengan autocomplete) ====== */
+  .field { position: relative; margin-bottom: 20px; }
+
+  .field-label-row {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 8px;
+    margin-bottom: 2px;
   }
-  .name-picker-label {
+  .field label {
     font-family: 'Caveat', cursive;
     font-size: 20px; font-weight: 600;
     color: var(--ink);
     transform: rotate(-1deg);
     transform-origin: left;
+    margin-bottom: 2px;
+    display: block;
   }
+
   .btn-refresh-names {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 5px 10px;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px;
     font-family: 'Patrick Hand', cursive;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--ink-soft);
     background: transparent;
-    border: 2px solid var(--ink-soft);
-    border-radius: 8px 20px 8px 20px;
+    border: 1.5px solid var(--ink-soft);
+    border-radius: 8px 18px 8px 18px;
     cursor: pointer;
     transition: all 0.15s ease;
+    margin-bottom: 2px;
   }
   .btn-refresh-names:hover { color: var(--ink); border-color: var(--ink); background: var(--yellow-soft); }
-  .btn-refresh-names svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.5; }
+  .btn-refresh-names svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.5; }
   .btn-refresh-names.spinning svg { animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  .name-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    max-height: 160px;
-    overflow-y: auto;
-    padding: 4px 2px;
-    scrollbar-width: thin;
-  }
-  .name-chips::-webkit-scrollbar { width: 6px; }
-  .name-chips::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 3px; }
-
-  .name-chip {
-    padding: 8px 14px;
-    font-family: 'Caveat', cursive;
-    font-size: 19px; font-weight: 600;
-    color: var(--ink);
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    border-radius: 14px 40px 14px 40px / 40px 14px 40px 14px;
-    box-shadow: 2px 2px 0 rgba(31,41,55,0.8);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    white-space: nowrap;
-    min-height: 44px;
-    display: inline-flex; align-items: center;
-  }
-  .name-chip:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  .name-chip:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
-  .name-chip.active {
-    background: var(--yellow);
-    transform: rotate(-1deg);
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-  .name-chips-empty {
-    font-size: 15px;
-    color: var(--ink-soft);
-    font-style: italic;
-    padding: 6px 2px;
-  }
-  .name-chips-loading {
-    font-size: 15px;
-    color: var(--ink-soft);
-    font-style: italic;
-    padding: 6px 2px;
-  }
-
-  /* ====== FORM FIELD ====== */
-  .field { position: relative; margin-bottom: 20px; }
-  .field label {
-    display: block;
-    font-family: 'Caveat', cursive;
-    font-size: 20px; font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 2px;
-    transform: rotate(-1deg);
-    transform-origin: left;
-  }
   .field-wrap { position: relative; }
   .field input {
     width: 100%;
@@ -219,11 +158,8 @@
     outline: none;
     transition: border-color 0.2s ease;
   }
-  .field input::placeholder { color: transparent; }
-  .field input:focus {
-    border-bottom-color: var(--blue);
-    border-bottom-width: 3px;
-  }
+  .field input::placeholder { color: var(--ink-faint); font-style: italic; font-size: 16px; }
+  .field input:focus { border-bottom-color: var(--blue); border-bottom-width: 3px; }
   .field input:focus + .underline-accent { transform: scaleX(1); }
   .underline-accent {
     position: absolute;
@@ -261,6 +197,67 @@
   }
   .toggle-pw:hover { color: var(--ink); border-color: var(--ink); }
   .toggle-pw svg { width: 20px; height: 20px; }
+
+  /* ====== AUTOCOMPLETE DROPDOWN ====== */
+  .autocomplete-dropdown {
+    position: absolute;
+    left: 0; right: 0;
+    top: 100%;
+    margin-top: 4px;
+    z-index: 30;
+    background: var(--paper-card);
+    border: 2.5px solid var(--ink);
+    border-radius: 18px 4px 18px 4px / 4px 18px 4px 18px;
+    box-shadow: 4px 5px 0 rgba(31,41,55,0.9);
+    max-height: 240px;
+    overflow-y: auto;
+    display: none;
+    animation: dropdownIn 0.2s ease;
+    transform-origin: top center;
+  }
+  .autocomplete-dropdown.show { display: block; }
+  @keyframes dropdownIn {
+    from { opacity: 0; transform: scaleY(0.85) translateY(-6px); }
+    to   { opacity: 1; transform: scaleY(1) translateY(0); }
+  }
+  .autocomplete-dropdown::-webkit-scrollbar { width: 6px; }
+  .autocomplete-dropdown::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 3px; }
+
+  .ac-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    font-family: 'Caveat', cursive;
+    font-size: 20px; font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    border-bottom: 1.5px dashed rgba(31,41,55,0.2);
+    transition: background 0.1s ease;
+    min-height: 46px;
+  }
+  .ac-item:last-child { border-bottom: none; }
+  .ac-item:hover, .ac-item.active {
+    background: var(--yellow-soft);
+  }
+  .ac-item-avatar {
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    background: var(--orange);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-size: 18px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .ac-item-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ac-item-arrow { color: var(--ink-soft); font-size: 16px; }
+
+  .ac-empty {
+    padding: 14px;
+    text-align: center;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 15px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
 
   /* ====== BUTTON ====== */
   .btn-login {
@@ -368,7 +365,7 @@
   }
   .success-card p { font-size: 17px; color: var(--ink-soft); font-style: italic; }
 
-  /* ====== LOGOUT CONFIRM DIALOG (tengah layar) ====== */
+  /* ====== LOGOUT CONFIRM DIALOG ====== */
   .confirm-overlay {
     position: fixed; inset: 0; z-index: 80;
     display: none; align-items: center; justify-content: center;
@@ -377,7 +374,6 @@
     padding: 20px;
   }
   .confirm-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
-
   .confirm-card {
     width: 100%; max-width: 380px;
     padding: 32px 28px 24px;
@@ -405,18 +401,10 @@
     color: var(--ink); margin-bottom: 6px;
     line-height: 1.1;
   }
-  .confirm-msg {
-    font-size: 17px; color: var(--ink-soft);
-    margin-bottom: 22px; line-height: 1.4;
-  }
-  .confirm-actions {
-    display: flex; gap: 12px;
-    justify-content: center;
-  }
+  .confirm-msg { font-size: 17px; color: var(--ink-soft); margin-bottom: 22px; line-height: 1.4; }
+  .confirm-actions { display: flex; gap: 12px; justify-content: center; }
   .confirm-btn {
-    flex: 1;
-    min-height: 48px;
-    padding: 10px 18px;
+    flex: 1; min-height: 48px; padding: 10px 18px;
     font-family: 'Caveat', cursive;
     font-size: 22px; font-weight: 700;
     cursor: pointer;
@@ -425,25 +413,17 @@
     display: flex; align-items: center; justify-content: center; gap: 6px;
   }
   .confirm-btn.cancel {
-    color: var(--ink);
-    background: var(--paper);
+    color: var(--ink); background: var(--paper);
     border-radius: 14px 40px 14px 40px / 40px 14px 40px 14px;
     box-shadow: 3px 3px 0 var(--ink);
   }
-  .confirm-btn.cancel:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 var(--ink);
-  }
+  .confirm-btn.cancel:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
   .confirm-btn.ok {
-    color: #fff;
-    background: var(--red);
+    color: #fff; background: var(--red);
     border-radius: 40px 14px 40px 14px / 14px 40px 14px 40px;
     box-shadow: 3px 3px 0 var(--ink);
   }
-  .confirm-btn.ok:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 var(--ink);
-  }
+  .confirm-btn.ok:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
   .confirm-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
 
   /* ====== TOAST ====== */
@@ -527,7 +507,6 @@
     color: var(--ink-soft);
     margin-top: 2px;
   }
-
   .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .user-chip {
     display: flex; align-items: center; gap: 8px;
@@ -568,10 +547,8 @@
     display: flex; align-items: center; gap: 6px;
   }
   .btn-logout:hover {
-    background: var(--red);
-    color: #fff;
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 var(--ink);
+    background: var(--red); color: #fff;
+    transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink);
   }
   .btn-logout:hover svg { stroke: #fff; }
   .btn-logout:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
@@ -695,14 +672,17 @@
     .brand-logo { width: 56px; height: 56px; }
     .brand-logo svg { width: 28px; height: 28px; }
 
-    .name-picker-label { font-size: 18px; }
-    .name-chips { max-height: 130px; gap: 6px; }
-    .name-chip { font-size: 17px; padding: 7px 12px; min-height: 40px; }
-
     .field label { font-size: 19px; }
     .field input { height: 48px; font-size: 17px; padding: 0 42px 0 42px; }
     .toggle-pw { width: 42px; height: 42px; }
     .btn-login { height: 54px; font-size: 22px; }
+
+    .autocomplete-dropdown { max-height: 220px; }
+    .ac-item { font-size: 19px; min-height: 48px; padding: 10px 12px; }
+    .ac-item-avatar { width: 30px; height: 30px; font-size: 17px; }
+
+    .btn-refresh-names { font-size: 12px; padding: 2px 6px; }
+    .btn-refresh-names svg { width: 11px; height: 11px; }
 
     .success-card { padding: 28px 24px; transform: rotate(-1.5deg); }
     .success-card h2 { font-size: 26px; }
@@ -744,7 +724,6 @@
     .toast { min-width: 0; max-width: none; font-size: 16px; }
   }
 
-  /* Layar sangat sempit */
   @media (max-width: 360px) {
     .brand-title { font-size: 25px; }
     .btn-login { font-size: 20px; }
@@ -780,34 +759,28 @@
       <span id="errorText">Terjadi kesalahan.</span>
     </div>
 
-    <!-- Daftar nama dari sheet -->
-    <div class="name-picker">
-      <div class="name-picker-head">
-        <span class="name-picker-label">Pilih nama kamu:</span>
-        <button type="button" class="btn-refresh-names" id="btnRefreshNames" title="Muat ulang daftar nama">
-          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"/>
-            <polyline points="1 20 1 14 7 14"/>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-          </svg>
-          Muat ulang
-        </button>
-      </div>
-      <div class="name-chips" id="nameChips">
-        <div class="name-chips-loading">Memuat daftar nama...</div>
-      </div>
-    </div>
-
     <form id="loginForm" autocomplete="off">
       <div class="field">
-        <label for="nama">Nama</label>
+        <div class="field-label-row">
+          <label for="nama">Nama</label>
+          <button type="button" class="btn-refresh-names" id="btnRefreshNames" title="Muat ulang daftar nama">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            Muat ulang
+          </button>
+        </div>
         <div class="field-wrap">
-          <input type="text" id="nama" name="nama" placeholder=" " required autocomplete="username" />
+          <input type="text" id="nama" name="nama" placeholder="Klik untuk pilih / ketik nama..." required autocomplete="off" />
           <div class="underline-accent"></div>
           <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
           </svg>
+          <!-- DROPDOWN AUTOCOMPLETE -->
+          <div class="autocomplete-dropdown" id="acDropdown"></div>
         </div>
       </div>
 
@@ -852,7 +825,7 @@
   </div>
 </div>
 
-<!-- ====== LOGOUT CONFIRM DIALOG (tengah layar) ====== -->
+<!-- ====== LOGOUT CONFIRM DIALOG ====== -->
 <div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-card sketch-box">
     <div class="confirm-icon">
@@ -1016,11 +989,16 @@ const inlineName = document.getElementById('inlineName');
 const btnLogout = document.getElementById('btnLogout');
 const tabs = document.querySelectorAll('.tab');
 const toastWrap = document.getElementById('toastWrap');
-const nameChips = document.getElementById('nameChips');
+const acDropdown = document.getElementById('acDropdown');
 const btnRefreshNames = document.getElementById('btnRefreshNames');
 const confirmOverlay = document.getElementById('confirmOverlay');
 const btnCancelLogout = document.getElementById('btnCancelLogout');
 const btnOkLogout = document.getElementById('btnOkLogout');
+
+/* State autocomplete */
+let allNames = [];
+let acActiveIndex = -1;
+let acVisible = false;
 
 /* ============================================================
    TOGGLE PASSWORD
@@ -1087,69 +1065,160 @@ function setSession(user) { sessionStorage.setItem('kspt_user', JSON.stringify(u
 function clearSession() { sessionStorage.removeItem('kspt_user'); }
 
 /* ============================================================
-   DAFTAR NAMA DARI SHEET
+   AUTOCOMPLETE LOGIC
    ============================================================ */
 async function loadNames(showToastOnError = false) {
-  nameChips.innerHTML = '<div class="name-chips-loading">Memuat daftar nama...</div>';
   btnRefreshNames.classList.add('spinning');
   try {
     const res = await fetch(API_URL + '?action=users');
     const data = await res.json();
     if (data.success && Array.isArray(data.users)) {
-      renderNameChips(data.users);
+      allNames = data.users;
+      if (acVisible) renderAutocomplete(namaInput.value);
     } else {
-      nameChips.innerHTML = '<div class="name-chips-empty">Gagal memuat daftar nama. Ketik manual saja.</div>';
+      allNames = [];
       if (showToastOnError) showToast('Gagal memuat daftar nama', 'warn');
     }
   } catch (err) {
     console.error(err);
-    nameChips.innerHTML = '<div class="name-chips-empty">Tidak bisa terhubung. Ketik manual saja.</div>';
+    allNames = [];
     if (showToastOnError) showToast('Tidak bisa memuat daftar nama', 'warn');
   } finally {
     btnRefreshNames.classList.remove('spinning');
   }
 }
 
-function renderNameChips(names) {
-  if (!names.length) {
-    nameChips.innerHTML = '<div class="name-chips-empty">Belum ada nama di sheet Data.</div>';
+function renderAutocomplete(query) {
+  const q = (query || '').trim().toLowerCase();
+  let filtered = allNames;
+  if (q) {
+    filtered = allNames.filter(n => n.toLowerCase().includes(q));
+  }
+
+  acActiveIndex = -1;
+
+  if (!filtered.length) {
+    acDropdown.innerHTML = `<div class="ac-empty">Nama "${escapeHtml(query)}" tidak ada di daftar. Coba ketik lain atau klik Muat ulang.</div>`;
+    showAc();
     return;
   }
-  nameChips.innerHTML = '';
-  names.forEach(n => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'name-chip';
-    btn.textContent = n;
-    btn.addEventListener('click', () => {
-      // isi input nama
-      namaInput.value = n;
-      // tandai chip aktif
-      document.querySelectorAll('.name-chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      // fokus ke password untuk lanjut cepat
-      passwordInput.focus();
-      hideError();
-    });
-    nameChips.appendChild(btn);
-  });
 
-  // Kalau input sudah terisi (misal dari ketikan sebelumnya), tandai chip yang cocok
-  const currentVal = namaInput.value.trim().toLowerCase();
-  if (currentVal) {
-    document.querySelectorAll('.name-chip').forEach(c => {
-      if (c.textContent.toLowerCase() === currentVal) c.classList.add('active');
+  acDropdown.innerHTML = '';
+  filtered.forEach((name, idx) => {
+    const item = document.createElement('div');
+    item.className = 'ac-item';
+    item.dataset.index = idx;
+    item.innerHTML = `
+      <div class="ac-item-avatar">${escapeHtml(name.charAt(0).toUpperCase())}</div>
+      <div class="ac-item-name">${highlightMatch(name, q)}</div>
+      <div class="ac-item-arrow">→</div>
+    `;
+    // pakai mousedown agar tidak hilang karena blur
+    item.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      selectName(name);
     });
-  }
+    item.addEventListener('touchstart', (e) => {
+      // cukup biarkan click tetap jalan; mousedown juga akan trigger di mobile modern
+    }, { passive: true });
+    acDropdown.appendChild(item);
+  });
+  showAc();
 }
 
-btnRefreshNames.addEventListener('click', () => loadNames(true));
+function highlightMatch(name, q) {
+  if (!q) return escapeHtml(name);
+  const lower = name.toLowerCase();
+  const idx = lower.indexOf(q);
+  if (idx === -1) return escapeHtml(name);
+  const before = name.slice(0, idx);
+  const match = name.slice(idx, idx + q.length);
+  const after = name.slice(idx + q.length);
+  return `${escapeHtml(before)}<mark style="background: var(--yellow); padding: 0 2px; border-radius: 3px;">${escapeHtml(match)}</mark>${escapeHtml(after)}`;
+}
 
-// Sinkronkan chip saat user mengetik manual
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function showAc() {
+  acDropdown.classList.add('show');
+  acVisible = true;
+}
+function hideAc() {
+  acDropdown.classList.remove('show');
+  acVisible = false;
+  acActiveIndex = -1;
+}
+
+function selectName(name) {
+  namaInput.value = name;
+  hideAc();
+  hideError();
+  passwordInput.focus();
+}
+
+/* ============================================================
+   EVENT AUTOCOMPLETE
+   ============================================================ */
+namaInput.addEventListener('focus', () => {
+  renderAutocomplete(namaInput.value);
+});
 namaInput.addEventListener('input', () => {
-  const v = namaInput.value.trim().toLowerCase();
-  document.querySelectorAll('.name-chip').forEach(c => {
-    c.classList.toggle('active', c.textContent.toLowerCase() === v && v !== '');
+  renderAutocomplete(namaInput.value);
+  hideError();
+});
+
+namaInput.addEventListener('keydown', (e) => {
+  if (!acVisible) {
+    if (e.key === 'ArrowDown') { renderAutocomplete(namaInput.value); e.preventDefault(); }
+    return;
+  }
+  const items = acDropdown.querySelectorAll('.ac-item');
+  if (!items.length) {
+    if (e.key === 'Escape') hideAc();
+    return;
+  }
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    acActiveIndex = (acActiveIndex + 1) % items.length;
+    updateActive(items);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    acActiveIndex = (acActiveIndex - 1 + items.length) % items.length;
+    updateActive(items);
+  } else if (e.key === 'Enter') {
+    if (acActiveIndex >= 0 && items[acActiveIndex]) {
+      e.preventDefault();
+      const name = items[acActiveIndex].querySelector('.ac-item-name').textContent;
+      selectName(name);
+    }
+  } else if (e.key === 'Escape') {
+    hideAc();
+  }
+});
+
+function updateActive(items) {
+  items.forEach((it, i) => it.classList.toggle('active', i === acActiveIndex));
+  const active = items[acActiveIndex];
+  if (active) active.scrollIntoView({ block: 'nearest' });
+}
+
+/* Tutup dropdown kalau klik di luar */
+document.addEventListener('mousedown', (e) => {
+  if (!acVisible) return;
+  const wrap = namaInput.closest('.field-wrap');
+  if (wrap && !wrap.contains(e.target)) hideAc();
+});
+/* Tutup juga saat pindah fokus ke password */
+passwordInput.addEventListener('focus', () => hideAc());
+
+btnRefreshNames.addEventListener('click', () => {
+  loadNames(true).then(() => {
+    if (acVisible) renderAutocomplete(namaInput.value);
   });
 });
 
@@ -1159,6 +1228,7 @@ namaInput.addEventListener('input', () => {
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   hideError();
+  hideAc();
 
   const nama = namaInput.value.trim();
   const password = passwordInput.value.trim();
@@ -1212,7 +1282,7 @@ function enterApp(user) {
 
   namaInput.value = '';
   passwordInput.value = '';
-  document.querySelectorAll('.name-chip').forEach(c => c.classList.remove('active'));
+  hideAc();
   setLoading(false);
   switchTab('dashboard');
 }
@@ -1230,7 +1300,7 @@ function switchTab(name) {
 tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
 /* ============================================================
-   LOGOUT — dialog tengah layar (batal / ya)
+   LOGOUT
    ============================================================ */
 btnLogout.addEventListener('click', () => {
   confirmOverlay.classList.add('show');
@@ -1242,11 +1312,9 @@ btnOkLogout.addEventListener('click', () => {
   confirmOverlay.classList.remove('show');
   doLogout();
 });
-// klik area gelap = batal
 confirmOverlay.addEventListener('click', (e) => {
   if (e.target === confirmOverlay) confirmOverlay.classList.remove('show');
 });
-// tombol Esc = batal
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && confirmOverlay.classList.contains('show')) {
     confirmOverlay.classList.remove('show');
@@ -1264,7 +1332,7 @@ function doLogout() {
    INIT
    ============================================================ */
 (function init() {
-  loadNames(); // selalu load daftar nama saat halaman dibuka
+  loadNames(); // siapkan data di background — tidak ditampilkan
   const user = getSession();
   if (user && user.nama) enterApp(user);
 })();
