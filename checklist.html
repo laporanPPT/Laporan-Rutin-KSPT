@@ -601,9 +601,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-size: 6.5px;
   line-height: 1.15;
   white-space: pre-wrap;
+  word-wrap: break-word;
   word-break: break-word;
   overflow-wrap: anywhere;
   padding: 2px 3px;
+  height: auto;
 }
 .doc-kategori-row td {
   background: #d9d9d9; font-weight: 700;
@@ -697,7 +699,18 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .doc-table td.no { font-size: 5.5px !important; }
   .doc-table td.nama { font-size: 5.5px !important; }
   .doc-table td.status { font-size: 8px !important; }
-  .doc-table td.ket-cell { font-size: 5px !important; line-height: 1 !important; padding: 0.5px 2px !important; }
+   .doc-table td.ket-cell {
+    font-size: 5px !important;
+    line-height: 1.1 !important;
+    padding: 0.5px 2px !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    vertical-align: top !important;
+    height: auto !important;
+    text-align: left !important;
+  }
   .doc-kategori-row td { font-size: 6px !important; padding: 0.5px 2px !important; }
   .doc-sign { gap: 4px !important; margin-top: 3px !important; font-size: 6px !important; }
   .doc-sign .sig-cell { min-height: 52px !important; padding: 2px !important; }
