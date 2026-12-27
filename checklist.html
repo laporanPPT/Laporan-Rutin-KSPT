@@ -16,7 +16,7 @@
    • Key draft          → const DRAFT_KEY
    • Password admin     → const ADMIN_PASSWORD (default: 123456)
    • Kategori default   → const DEFAULT_CATEGORIES
-   • Form isi: 1 shift  |  Hasil cetak: 3 shift + baris KET per kategori
+   • Form isi: 1 shift  |  Hasil cetak: 3 shift + KET rowspan
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -569,7 +569,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-info-bar > div:nth-child(3) { text-align: right; }
 .doc-info-bar strong { font-weight: 700; }
 
-/* Tabel: 8 kolom (NO | URAIAN | 6 status) — KET di baris khusus di bawah kategori */
+/* Tabel 11 kolom: NO | URAIAN | S1(B/R/K) | S2(B/R/K) | S3(B/R/K) — KET pakai rowspan */
 .doc-table {
   width: 100%; border-collapse: collapse;
   font-size: 7px; margin-bottom: 3px;
@@ -588,6 +588,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-table td.no {
   text-align: center; vertical-align: middle;
   font-size: 6.5px;
+  width: auto;
 }
 .doc-table td.nama {
   vertical-align: middle;
@@ -598,13 +599,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   text-align: center; vertical-align: middle;
   font-weight: 700; font-size: 9px; line-height: 1;
 }
-.doc-kategori-row td {
-  background: #d9d9d9; font-weight: 700;
-  font-size: 7px; letter-spacing: 0.3px;
-  padding: 1px 3px; text-align: left;
-}
-/* Baris keterangan per kategori: 1 baris dengan 3 kotak KET di kanan */
-.doc-ket-row td {
+.doc-table td.ket-cell {
   vertical-align: top;
   text-align: left;
   font-size: 6.5px;
@@ -614,18 +609,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   word-break: break-word;
   overflow-wrap: anywhere;
   padding: 2px 3px;
+  height: 1px;
+  min-height: 0;
 }
-.doc-ket-row td.ket-label {
-  background: #fafafa;
-  text-align: right;
-  font-style: italic;
-  font-size: 6px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  vertical-align: middle;
-}
-.doc-ket-row td.ket-box {
-  background: #fff;
-  border: 1px solid #000;
+.doc-kategori-row td {
+  background: #d9d9d9; font-weight: 700;
+  font-size: 7px; letter-spacing: 0.3px;
+  padding: 1px 3px; text-align: left;
 }
 
 .doc-sign {
@@ -714,8 +704,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .doc-table td.no { font-size: 5.5px !important; }
   .doc-table td.nama { font-size: 5.5px !important; }
   .doc-table td.status { font-size: 8px !important; }
-  .doc-kategori-row td { font-size: 6px !important; padding: 0.5px 2px !important; }
-  .doc-ket-row td {
+  .doc-table td.ket-cell {
     font-size: 5px !important;
     line-height: 1.1 !important;
     padding: 0.5px 2px !important;
@@ -724,9 +713,10 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
     vertical-align: top !important;
+    height: 1px !important;
     text-align: left !important;
   }
-  .doc-ket-row td.ket-label { font-size: 5px !important; }
+  .doc-kategori-row td { font-size: 6px !important; padding: 0.5px 2px !important; }
   .doc-sign { gap: 4px !important; margin-top: 3px !important; font-size: 6px !important; }
   .doc-sign .sig-cell { min-height: 52px !important; padding: 2px !important; }
   .doc-sign .sig-space img { max-height: 18px !important; max-width: 60px !important; }
@@ -922,7 +912,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    3. KEY DRAFT       → const DRAFT_KEY
    4. PASSWORD ADMIN  → const ADMIN_PASSWORD
    5. KATEGORI DEFAULT → const DEFAULT_CATEGORIES
-   6. FORM: 1 shift | HASIL: 3 shift + KET di baris khusus per kategori
+   6. FORM: 1 shift | HASIL: 3 shift + KET rowspan per kategori per shift
    ============================================================================ */
 
 const API_URL        = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
@@ -1219,7 +1209,6 @@ function renderKategori() {
 
   updateTombolSalin();
   applyDraftToDOM();
-  // Resize semua textarea setelah render
   setTimeout(() => {
     kategoriList.querySelectorAll('textarea[data-ket]').forEach(ta => autoResizeTextarea(ta));
   }, 0);
@@ -1566,7 +1555,6 @@ function applyDraftToDOM() {
     const ta = block.querySelector(`textarea[data-kat="${katId}"]`);
     if (ta) ta.value = katData.ket || '';
   });
-  // Auto-resize semua textarea yang sudah diisi dari draft
   kategoriList.querySelectorAll('textarea[data-ket]').forEach(ta => autoResizeTextarea(ta));
 }
 
@@ -1665,19 +1653,23 @@ function validateForm(data) {
 }
 
 /* ============================================================
-   RENDER DOKUMEN CHECKLIST — FINAL v3
-   Tabel 8 kolom (NO | URAIAN | 3× (BAIK | RUSAK)) — tanpa KET per item
-   + 1 baris khusus KETERANGAN di bawah item (baris ke-9 = 3 KET per shift)
+   RENDER DOKUMEN CHECKLIST — FINAL
+   Tabel 11 kolom: NO | URAIAN | [S1: BAIK|RUSAK|KET] | [S2: ...] | [S3: ...]
+   KET pakai `rowspan` = jumlah item per kategori (1 kotak tinggi mengikuti isi)
    ============================================================ */
 function renderDocTo(target, data) {
   const nowStr = formatTanggalID(data.tanggal);
   let rowsHtml = '';
 
-  (data.items || []).forEach((kat) => {
-    // Baris judul kategori (8 kolom)
-    rowsHtml += `<tr class="doc-kategori-row"><td colspan="8">${escapeHtml(kat.katNama)}</td></tr>`;
+  (data.items || []).forEach((kat, kIdx) => {
+    rowsHtml += `<tr class="doc-kategori-row"><td colspan="11">${escapeHtml(kat.katNama)}</td></tr>`;
 
-    // Baris item (8 kolom: NO | URAIAN | 6 status)
+    const k = kat.ket || {};
+    const k1 = k['Shift 1'] || '';
+    const k2 = k['Shift 2'] || '';
+    const k3 = k['Shift 3'] || '';
+    const jumlahItem = (kat.items || []).length;
+
     (kat.items || []).forEach((it, iIdx) => {
       const s1 = (it.status && it.status['Shift 1']) || '';
       const s2 = (it.status && it.status['Shift 2']) || '';
@@ -1688,27 +1680,22 @@ function renderDocTo(target, data) {
           <td class="nama">${escapeHtml(it.nama)}</td>
           <td class="status">${s1 === 'Baik' ? '✓' : ''}</td>
           <td class="status">${s1 === 'Rusak' ? '✗' : ''}</td>
+          ${iIdx === 0
+            ? `<td class="ket-cell" rowspan="${jumlahItem}">${escapeHtml(k1)}</td>`
+            : ''}
           <td class="status">${s2 === 'Baik' ? '✓' : ''}</td>
           <td class="status">${s2 === 'Rusak' ? '✗' : ''}</td>
+          ${iIdx === 0
+            ? `<td class="ket-cell" rowspan="${jumlahItem}">${escapeHtml(k2)}</td>`
+            : ''}
           <td class="status">${s3 === 'Baik' ? '✓' : ''}</td>
           <td class="status">${s3 === 'Rusak' ? '✗' : ''}</td>
+          ${iIdx === 0
+            ? `<td class="ket-cell" rowspan="${jumlahItem}">${escapeHtml(k3)}</td>`
+            : ''}
         </tr>
       `;
     });
-
-    // Baris keterangan per kategori: 1 baris dengan 3 kotak KET per shift
-    const k = kat.ket || {};
-    const k1 = k['Shift 1'] || '';
-    const k2 = k['Shift 2'] || '';
-    const k3 = k['Shift 3'] || '';
-    rowsHtml += `
-      <tr class="doc-ket-row">
-        <td colspan="2" class="ket-label">Keterangan ${escapeHtml(kat.katNama)}</td>
-        <td class="ket-box" colspan="2">${escapeHtml(k1)}</td>
-        <td class="ket-box" colspan="2">${escapeHtml(k2)}</td>
-        <td class="ket-box" colspan="2">${escapeHtml(k3)}</td>
-      </tr>
-    `;
   });
 
   target.innerHTML = `
@@ -1740,29 +1727,32 @@ function renderDocTo(target, data) {
       <table class="doc-table">
         <colgroup>
           <col style="width:3%;">      <!-- NO -->
-          <col style="width:25%;">     <!-- URAIAN -->
-          <col style="width:3%;">      <!-- S1 BAIK -->
-          <col style="width:3%;">      <!-- S1 RUSAK -->
-          <col style="width:3%;">      <!-- S2 BAIK -->
-          <col style="width:3%;">      <!-- S2 RUSAK -->
-          <col style="width:3%;">      <!-- S3 BAIK -->
-          <col style="width:3%;">      <!-- S3 RUSAK -->
+          <col style="width:22%;">     <!-- URAIAN -->
+          <col style="width:2%;">      <!-- S1 BAIK -->
+          <col style="width:2%;">      <!-- S1 RUSAK -->
+          <col style="width:20%;">     <!-- S1 KETERANGAN -->
+          <col style="width:2%;">      <!-- S2 BAIK -->
+          <col style="width:2%;">      <!-- S2 RUSAK -->
+          <col style="width:20%;">     <!-- S2 KETERANGAN -->
+          <col style="width:2%;">      <!-- S3 BAIK -->
+          <col style="width:2%;">      <!-- S3 RUSAK -->
+          <col style="width:20%;">     <!-- S3 KETERANGAN -->
         </colgroup>
         <thead>
           <tr>
             <th rowspan="3">NO</th>
             <th rowspan="3">URAIAN</th>
-            <th colspan="6">KONDISI SAAT PEMERIKSAAN</th>
+            <th colspan="9">KONDISI SAAT PEMERIKSAAN</th>
           </tr>
           <tr>
-            <th colspan="2">SHIFT 1</th>
-            <th colspan="2">SHIFT 2</th>
-            <th colspan="2">SHIFT 3</th>
+            <th colspan="3">SHIFT 1</th>
+            <th colspan="3">SHIFT 2</th>
+            <th colspan="3">SHIFT 3</th>
           </tr>
           <tr>
-            <th>BAIK</th><th>RUSAK</th>
-            <th>BAIK</th><th>RUSAK</th>
-            <th>BAIK</th><th>RUSAK</th>
+            <th>BAIK</th><th>RUSAK</th><th>KETERANGAN</th>
+            <th>BAIK</th><th>RUSAK</th><th>KETERANGAN</th>
+            <th>BAIK</th><th>RUSAK</th><th>KETERANGAN</th>
           </tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
