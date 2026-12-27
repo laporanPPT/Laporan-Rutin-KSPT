@@ -16,7 +16,7 @@
    • Key draft          → const DRAFT_KEY
    • Password admin     → const ADMIN_PASSWORD (default: 123456)
    • Kategori default   → const DEFAULT_CATEGORIES
-   • Form isi: 1 shift  |  Hasil cetak: 3 shift + KET gabungan per kategori
+   • Form isi: 1 shift  |  Hasil cetak: 3 shift + KET gabungan
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -565,7 +565,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-info-bar > div:nth-child(3) { text-align: right; }
 .doc-info-bar strong { font-weight: 700; }
 
-/* === Tabel 11 kolom FINAL === */
+/* Tabel Checklist: 11 kolom, lebar diatur <colgroup> */
 .doc-table {
   width: 100%; border-collapse: collapse;
   font-size: 7px; margin-bottom: 3px;
@@ -584,6 +584,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-table td.no {
   text-align: center; vertical-align: middle;
   font-size: 6.5px;
+  width: auto;
 }
 .doc-table td.nama {
   vertical-align: middle;
@@ -893,7 +894,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    3. KEY DRAFT       → const DRAFT_KEY
    4. PASSWORD ADMIN  → const ADMIN_PASSWORD
    5. KATEGORI DEFAULT → const DEFAULT_CATEGORIES
-   6. FORM: 1 shift | HASIL: 3 shift gabungan + KET per kategori per shift
+   6. FORM: 1 shift | HASIL: 3 shift + KET gabungan per kategori per shift
    ============================================================================ */
 
 const API_URL        = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
@@ -1109,9 +1110,6 @@ function populateGerbang(list) {
   if (saved && list.includes(saved)) gerbangSelect.value = saved;
 }
 
-/* ============================================================
-   RENDER KATEGORI (form)
-   ============================================================ */
 function renderKategori() {
   kategoriList.innerHTML = '';
 
@@ -1623,27 +1621,26 @@ function validateForm(data) {
    RENDER DOKUMEN CHECKLIST — FINAL
    Tabel 11 kolom:
      NO | URAIAN |
-     [SHIFT 1: BAIK | RUSAK | KET (rowspan semua item)] |
-     [SHIFT 2: BAIK | RUSAK | KET (rowspan semua item)] |
-     [SHIFT 3: BAIK | RUSAK | KET (rowspan semua item)]
-   KET = per kategori per shift (satu kotak span seluruh tinggi kategori)
+     [SHIFT 1: BAIK | RUSAK | KETERANGAN] |
+     [SHIFT 2: BAIK | RUSAK | KETERANGAN] |
+     [SHIFT 3: BAIK | RUSAK | KETERANGAN]
+   KETERANGAN = per kategori per shift, rowspan = jumlah item
    ============================================================ */
 function renderDocTo(target, data) {
   const nowStr = formatTanggalID(data.tanggal);
   let rowsHtml = '';
 
   (data.items || []).forEach((kat, kIdx) => {
-    const totalRows = (kat.items || []).length + 1;  // item + baris judul kategori
-
-    // Baris judul kategori (11 kolom, di-merge ke kanan)
+    // Baris judul kategori (11 kolom)
     rowsHtml += `<tr class="doc-kategori-row"><td colspan="11">${escapeHtml(kat.katNama)}</td></tr>`;
 
     const k = kat.ket || {};
     const k1 = k['Shift 1'] || '';
     const k2 = k['Shift 2'] || '';
     const k3 = k['Shift 3'] || '';
+    const jumlahItem = (kat.items || []).length;
 
-    // Baris item: NO | URAIAN | 3× (BAIK | RUSAK) — KET di-rowspan di baris pertama tiap kategori
+    // Baris item
     (kat.items || []).forEach((it, iIdx) => {
       const s1 = (it.status && it.status['Shift 1']) || '';
       const s2 = (it.status && it.status['Shift 2']) || '';
@@ -1655,17 +1652,17 @@ function renderDocTo(target, data) {
           <td class="status">${s1 === 'Baik' ? '✓' : ''}</td>
           <td class="status">${s1 === 'Rusak' ? '✗' : ''}</td>
           ${iIdx === 0
-            ? `<td class="ket-cell" rowspan="${kat.items.length}">${escapeHtml(k1)}</td>`
+            ? `<td class="ket-cell" rowspan="${jumlahItem}">${escapeHtml(k1)}</td>`
             : ''}
           <td class="status">${s2 === 'Baik' ? '✓' : ''}</td>
           <td class="status">${s2 === 'Rusak' ? '✗' : ''}</td>
           ${iIdx === 0
-            ? `<td class="ket-cell" rowspan="${kat.items.length}">${escapeHtml(k2)}</td>`
+            ? `<td class="ket-cell" rowspan="${jumlahItem}">${escapeHtml(k2)}</td>`
             : ''}
           <td class="status">${s3 === 'Baik' ? '✓' : ''}</td>
           <td class="status">${s3 === 'Rusak' ? '✗' : ''}</td>
           ${iIdx === 0
-            ? `<td class="ket-cell" rowspan="${kat.items.length}">${escapeHtml(k3)}</td>`
+            ? `<td class="ket-cell" rowspan="${jumlahItem}">${escapeHtml(k3)}</td>`
             : ''}
         </tr>
       `;
@@ -1700,17 +1697,17 @@ function renderDocTo(target, data) {
 
       <table class="doc-table">
         <colgroup>
-          <col style="width:20px;">   <!-- NO -->
-          <col style="width:20%;">    <!-- URAIAN -->
-          <col style="width:2.5%;">   <!-- S1 BAIK -->
-          <col style="width:2.5%;">   <!-- S1 RUSAK -->
-          <col style="width:11%;">    <!-- S1 KET -->
-          <col style="width:2.5%;">   <!-- S2 BAIK -->
-          <col style="width:2.5%;">   <!-- S2 RUSAK -->
-          <col style="width:11%;">    <!-- S2 KET -->
-          <col style="width:2.5%;">   <!-- S3 BAIK -->
-          <col style="width:2.5%;">   <!-- S3 RUSAK -->
-          <col style="width:11%;">    <!-- S3 KET -->
+          <col style="width:3%;">      <!-- NO -->
+          <col style="width:22%;">     <!-- URAIAN -->
+          <col style="width:2%;">      <!-- S1 BAIK -->
+          <col style="width:2%;">      <!-- S1 RUSAK -->
+          <col style="width:20%;">     <!-- S1 KETERANGAN -->
+          <col style="width:2%;">      <!-- S2 BAIK -->
+          <col style="width:2%;">      <!-- S2 RUSAK -->
+          <col style="width:20%;">     <!-- S2 KETERANGAN -->
+          <col style="width:2%;">      <!-- S3 BAIK -->
+          <col style="width:2%;">      <!-- S3 RUSAK -->
+          <col style="width:20%;">     <!-- S3 KETERANGAN -->
         </colgroup>
         <thead>
           <tr>
