@@ -17,7 +17,6 @@
    • Password admin     → const ADMIN_PASSWORD (default: 123456)
    • Kategori default   → const DEFAULT_CATEGORIES
    • Form isi: 1 shift  |  Hasil cetak: 3 shift gabungan
-   • Kelola (admin): per kategori → tombol "Kelola"
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -212,7 +211,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .kategori-actions { display: flex; gap: 6px; align-items: center; }
 
-/* Tombol Kelola per kategori */
 .btn-kelola {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 14px;
@@ -231,7 +229,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 
 .kategori-body { padding: 10px; }
 
-/* Item row — ringkas: nomor | nama | checkbox Baik/Rusak */
 .item-row {
   display: grid;
   grid-template-columns: 28px 1fr auto;
@@ -358,7 +355,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .confirm-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
 .confirm-card {
   width: 100%; max-width: 460px;
   background: var(--paper-card);
@@ -543,7 +539,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .preview-toolbar button.close { background: var(--paper-card); }
 .preview-toolbar button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
 
-/* === Dokumen Checklist (11 kolom) === */
+/* === Dokumen Checklist === */
 .doc {
   background: #fff; color: #000;
   font-family: Arial, Helvetica, sans-serif;
@@ -581,78 +577,77 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-info-bar > div:nth-child(3) { text-align: right; }
 .doc-info-bar strong { font-weight: 700; }
 
-/* Tabel 11 kolom: NO | URAIAN | S1(B/R/K) | S2(B/R/K) | S3(B/R/K) */
+/* Tabel: NO | URAIAN | 3× (BAIK|RUSAK|KET) = 11 kolom */
 .doc-table {
-  width: 100%; border-collapse: collapse; font-size: 7.5px;
-  margin-bottom: 4px; table-layout: fixed;
+  width: 100%; border-collapse: collapse;
+  font-size: 7px; margin-bottom: 4px;
+  table-layout: fixed;
 }
 .doc-table th, .doc-table td {
   border: 1px solid #000; padding: 1px 2px;
-  vertical-align: top;
+  vertical-align: middle;
   word-wrap: break-word;
   overflow-wrap: anywhere;
 }
 .doc-table th {
   background: #d9d9d9; text-align: center; font-weight: 700;
-  font-size: 6.5px; line-height: 1.1;
+  font-size: 6px; line-height: 1.05;
 }
 .doc-table td.no {
-  width: 18px; text-align: center; vertical-align: middle;
-  font-size: 7px;
+  text-align: center;
+  font-size: 6.5px;
 }
 .doc-table td.nama {
-  width: 18%; vertical-align: middle;
-  font-size: 7px;
+  font-size: 6.5px;
+  text-align: left;
 }
 .doc-table td.status {
-  width: 20px; text-align: center; vertical-align: middle;
-  font-weight: 700; font-size: 10px; line-height: 1;
+  text-align: center; font-weight: 700; font-size: 10px; line-height: 1;
 }
-.doc-table td.ket {
+.doc-table td.ket,
+.doc-table td.ket-box {
   white-space: pre-wrap;
-  font-size: 6.5px;
-  line-height: 1.15;
+  font-size: 6px; line-height: 1.1;
   vertical-align: top;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
+.doc-table td.ket-label {
+  text-align: right;
+  font-style: italic; font-size: 6px;
+  background: #fafafa;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .doc-kategori-row td {
   background: #d9d9d9; font-weight: 700;
-  font-size: 8px; letter-spacing: 0.3px;
-  padding: 2px 4px;
+  font-size: 7px; letter-spacing: 0.3px;
+  padding: 1px 3px; text-align: left;
 }
 .doc-ket-row td { background: #fafafa; }
-
-/* Kolom lebar via nth-child (biar konsisten di desktop & print) */
-.doc-table thead tr:nth-child(2) th:nth-child(1) { width: 24px; }
-.doc-table thead tr:nth-child(2) th:nth-child(2) { width: 24px; }
-.doc-table thead tr:nth-child(2) th:nth-child(3) { width: 24px; }
-.doc-table thead tr:nth-child(2) th:nth-child(4) { width: 24px; }
-.doc-table thead tr:nth-child(2) th:nth-child(5) { width: 24px; }
-.doc-table thead tr:nth-child(2) th:nth-child(6) { width: 24px; }
+.doc-ket-row td.ket-box { background: #fff; }
 
 .doc-sign {
   display: grid; grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px; margin-top: 8px; font-size: 9px;
+  gap: 8px; margin-top: 8px; font-size: 8px;
 }
 .doc-sign .sig-cell {
   border: 1px solid #000;
-  padding: 5px 5px 3px; text-align: center;
+  padding: 4px 4px 3px; text-align: center;
   display: flex; flex-direction: column; justify-content: space-between;
-  min-height: 90px;
+  min-height: 80px;
 }
 .doc-sign .sig-role { font-weight: 700; }
 .doc-sign .sig-space { flex: 1; display: flex; align-items: center; justify-content: center; }
-.doc-sign .sig-space img { max-height: 34px; max-width: 100px; object-fit: contain; }
+.doc-sign .sig-space img { max-height: 30px; max-width: 90px; object-fit: contain; }
 .doc-sign .sig-name { font-weight: 700; text-decoration: underline; margin-bottom: 2px; }
 
 .doc-footer {
   display: flex; justify-content: space-between;
-  font-size: 8px; margin-top: 5px; padding-top: 4px;
+  font-size: 7px; margin-top: 4px; padding-top: 3px;
   border-top: 1px solid #000;
 }
 
-/* Mobile (layar kecil — bukan print) */
+/* Mobile (screen kecil) */
 @media (max-width: 640px) {
   .container { padding: 18px 12px 56px; }
   .topbar { padding: 10px 14px; }
@@ -685,7 +680,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .toast-wrap { top: 10px; right: 10px; left: 10px; }
   .toast { min-width: 0; max-width: none; font-size: 16px; }
 
-  /* Preview dokumen di HP — scroll horizontal biar tabel 11 kolom tetap terbaca */
   .preview-wrap { max-width: 100%; overflow-x: auto; }
   .doc { min-width: 900px; }
 }
@@ -693,7 +687,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 /* === PRINT: A4 portrait, pas 1 lembar === */
 @page {
   size: A4 portrait;
-  margin: 6mm 4mm;
+  margin: 5mm 4mm;
 }
 @media print {
   html, body {
@@ -702,7 +696,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     padding: 0 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    font-size: 7px !important;
   }
   .topbar, .container, .preview-toolbar, .confirm-overlay,
   .toast-wrap, .page-head { display: none !important; }
@@ -721,54 +714,34 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     box-shadow: none !important;
     padding: 0 !important;
     margin: 0 !important;
-    font-size: 7px !important;
     width: 100% !important;
     min-width: 0 !important;
   }
 
-  /* Kop rapat */
   .doc-header { margin-bottom: 3px !important; padding-bottom: 3px !important; }
-  .doc-logo img { width: 52px !important; max-height: 28px !important; }
-  .doc-title .t1 { font-size: 8px !important; }
-  .doc-title .t2 { font-size: 8.5px !important; }
-  .doc-title .t3 { font-size: 7.5px !important; }
-  .doc-meta { font-size: 6px !important; }
-  .doc-info-bar { font-size: 7px !important; padding: 2px 4px !important; margin-bottom: 3px !important; }
+  .doc-logo img { width: 48px !important; max-height: 26px !important; }
+  .doc-title .t1 { font-size: 7.5px !important; }
+  .doc-title .t2 { font-size: 8px !important; }
+  .doc-title .t3 { font-size: 7px !important; }
+  .doc-meta { font-size: 5.5px !important; }
+  .doc-info-bar { font-size: 6.5px !important; padding: 2px 4px !important; margin-bottom: 3px !important; }
 
-  /* Tabel 11 kolom rapat */
-  .doc-table { font-size: 6.5px !important; margin-bottom: 3px !important; }
-  .doc-table th { font-size: 6px !important; padding: 0.5px 1px !important; line-height: 1 !important; }
+  .doc-table { font-size: 6px !important; margin-bottom: 2px !important; }
+  .doc-table th { font-size: 5px !important; padding: 0.5px 1px !important; line-height: 1 !important; }
   .doc-table td { padding: 0.5px 1px !important; }
-  .doc-table td.no { font-size: 6px !important; }
-  .doc-table td.nama { font-size: 6.5px !important; }
-  .doc-table td.status { font-size: 9px !important; }
-  .doc-table td.ket {
-    font-size: 6px !important;
-    line-height: 1.1 !important;
-    word-break: break-word !important;
-    overflow-wrap: anywhere !important;
-    white-space: pre-wrap !important;
-    padding: 0.5px 1px !important;
-    vertical-align: top !important;
-  }
-  .doc-kategori-row td { font-size: 7px !important; padding: 1px 3px !important; }
+  .doc-table td.no { font-size: 5.5px !important; }
+  .doc-table td.nama { font-size: 5.5px !important; }
+  .doc-table td.status { font-size: 8px !important; }
+  .doc-table td.ket,
+  .doc-table td.ket-box { font-size: 5px !important; line-height: 1 !important; }
+  .doc-table td.ket-label { font-size: 5px !important; }
+  .doc-kategori-row td { font-size: 6px !important; padding: 0.5px 2px !important; }
 
-    /* Header baru 3 baris: baris ke-3 berisi BAIK/RUSAK/KET × 3 shift = 9 kolom */
-  .doc-table thead tr:nth-child(3) th:nth-child(1) { width: 3% !important; }    /* S1 Baik */
-  .doc-table thead tr:nth-child(3) th:nth-child(2) { width: 3% !important; }    /* S1 Rusak */
-  .doc-table thead tr:nth-child(3) th:nth-child(3) { width: 12% !important; }   /* S1 Ket */
-  .doc-table thead tr:nth-child(3) th:nth-child(4) { width: 3% !important; }    /* S2 Baik */
-  .doc-table thead tr:nth-child(3) th:nth-child(5) { width: 3% !important; }    /* S2 Rusak */
-  .doc-table thead tr:nth-child(3) th:nth-child(6) { width: 12% !important; }   /* S2 Ket */
-  .doc-table thead tr:nth-child(3) th:nth-child(7) { width: 3% !important; }    /* S3 Baik */
-  .doc-table thead tr:nth-child(3) th:nth-child(8) { width: 3% !important; }    /* S3 Rusak */
-  .doc-table thead tr:nth-child(3) th:nth-child(9) { width: 12% !important; }   /* S3 Ket */
-  .doc-sign { gap: 5px !important; margin-top: 4px !important; font-size: 7px !important; }
-  .doc-sign .sig-cell { min-height: 60px !important; padding: 3px !important; }
-  .doc-sign .sig-space img { max-height: 20px !important; max-width: 70px !important; }
-  .doc-footer { font-size: 6px !important; margin-top: 3px !important; padding-top: 2px !important; }
+  .doc-sign { gap: 4px !important; margin-top: 3px !important; font-size: 6px !important; }
+  .doc-sign .sig-cell { min-height: 52px !important; padding: 2px !important; }
+  .doc-sign .sig-space img { max-height: 18px !important; max-width: 60px !important; }
+  .doc-footer { font-size: 5.5px !important; margin-top: 2px !important; padding-top: 2px !important; }
 
-  /* Cegah baris terpotong */
   tr, .doc-header, .doc-info-bar, .doc-sign, .doc-footer {
     page-break-inside: avoid;
     break-inside: avoid;
@@ -779,7 +752,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 </head>
 <body>
 
-<!-- TOPBAR -->
 <header class="topbar">
   <div class="topbar-left">
     <button class="back-btn" id="btnBack" title="Kembali ke menu">
@@ -798,14 +770,12 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </header>
 
-<!-- MODE FORM -->
 <div class="container" id="formContainer">
   <div class="page-head">
     <h1>Tulis Checklist KSPT</h1>
     <p>Isi kondisi peralatan untuk shift Anda. Hasil gabungan 3 shift akan tampil saat dilihat/dicetak.</p>
   </div>
 
-  <!-- A. INFORMASI UMUM -->
   <div class="card">
     <div class="card-title"><span class="num">A</span> Informasi Umum</div>
     <div class="grid-2">
@@ -836,7 +806,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     </div>
   </div>
 
-  <!-- B. ITEM CHECKLIST -->
   <div class="card">
     <div class="card-title"><span class="num">B</span> Item Checklist</div>
 
@@ -856,7 +825,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     </div>
   </div>
 
-  <!-- ACTIONS -->
   <div class="action-bar">
     <button type="button" class="btn-secondary" id="btnPreview">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -874,7 +842,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- MODE VIEW -->
 <div class="container hidden" id="viewContainer">
   <div class="page-head">
     <h1>Detail Checklist</h1>
@@ -889,7 +856,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- KONFIRMASI -->
 <div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-card">
     <div class="confirm-icon">
@@ -909,7 +875,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- DIALOG ADMIN -->
 <div class="confirm-overlay" id="adminOverlay">
   <div class="confirm-card">
     <div class="confirm-icon" style="background:var(--blue-soft);">
@@ -930,7 +895,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- MODAL KELOLA KATEGORI -->
 <div class="confirm-overlay" id="kelolaOverlay">
   <div class="confirm-card" style="max-width:480px; text-align:left;">
     <div class="confirm-title" id="kelolaTitle" style="text-align:center;">Kelola Kategori</div>
@@ -949,7 +913,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- PREVIEW CETAK -->
 <div class="preview-overlay" id="previewOverlay">
   <div class="preview-wrap">
     <div class="preview-toolbar">
@@ -960,7 +923,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
@@ -973,8 +935,8 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    4. PASSWORD ADMIN  → const ADMIN_PASSWORD
    5. KATEGORI DEFAULT → const DEFAULT_CATEGORIES
    6. FORM: 1 shift (sesuai shift login)
-   7. HASIL: 3 shift gabungan (query checklistGrup / checklistDetail)
-   8. Tombol "Salin Ket." di Shift 2/3 → ambil dari checklistPrev (tanggal+gerbang+shift sebelumnya)
+   7. HASIL: 3 shift gabungan (checklistGrup / checklistDetail)
+   8. Tombol "Salin Ket." di Shift 2/3 → checklistPrev (tanggal+gerbang+shift sebelumnya)
    9. Kelola (admin): 1 tombol per kategori → modal daftar item + tombol tambah/edit/hapus
    ============================================================================ */
 
@@ -1030,7 +992,6 @@ const DEFAULT_CATEGORIES = [
   }
 ];
 
-/* ELEMENTS */
 const btnBack          = document.getElementById('btnBack');
 const pageTitle        = document.getElementById('pageTitle');
 const pageSubtitle     = document.getElementById('pageSubtitle');
@@ -1080,7 +1041,6 @@ let isAdmin = false;
 let pendingAdminAction = null;
 let kelolaKatId = null;
 
-/* SESSION */
 function getSession() {
   try {
     const raw = sessionStorage.getItem('kspt_user');
@@ -1088,7 +1048,6 @@ function getSession() {
   } catch { return null; }
 }
 
-/* Waktu GMT+8 */
 function nowGMT8() {
   const now = new Date();
   const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -1127,7 +1086,6 @@ function formatTanggalID(iso) {
   return `${HARI_ID[dObj.getUTCDay()]}, ${String(d).padStart(2,'0')}-${BULAN_ID[m-1]}-${y}`;
 }
 
-/* Toast */
 function showToast(message, type = 'success', duration = 2600) {
   const icons = {
     success: '<polyline points="20 6 9 17 4 12"/>',
@@ -1156,7 +1114,6 @@ function escapeHtml(s) {
 }
 function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
 
-/* KATEGORI (localStorage) */
 function loadCategories() {
   try {
     const raw = localStorage.getItem(CATS_KEY);
@@ -1172,7 +1129,6 @@ function saveCategories() {
 }
 function genId(prefix) { return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2,6); }
 
-/* GERBANG */
 async function loadGerbang() {
   try {
     const res = await fetch(API_URL + '?action=gerbang');
@@ -1198,12 +1154,6 @@ function populateGerbang(list) {
   if (saved && list.includes(saved)) gerbangSelect.value = saved;
 }
 
-/* ============================================================
-   RENDER KATEGORI
-   - Tiap kategori: judul + 1 tombol "Kelola"
-   - Item: nomor | nama | centang Baik/Rusak
-   - Keterangan: 1 kotak + tombol salin dari shift sebelumnya
-   ============================================================ */
 function renderKategori() {
   kategoriList.innerHTML = '';
 
@@ -1284,9 +1234,6 @@ function updateTombolSalin() {
   });
 }
 
-/* ============================================================
-   HANDLER KLIK DI KATEGORI LIST
-   ============================================================ */
 kategoriList.addEventListener('click', async (e) => {
   const btn = e.target.closest('button');
   if (!btn) return;
@@ -1365,9 +1312,6 @@ kategoriList.addEventListener('click', async (e) => {
   }
 });
 
-/* ============================================================
-   ADMIN LOGIN
-   ============================================================ */
 function requireAdmin(callback) {
   if (isAdmin) { callback(); return; }
   pendingAdminAction = callback;
@@ -1402,9 +1346,6 @@ adminOverlay.addEventListener('click', (e) => {
   if (e.target === adminOverlay) btnAdminCancel.click();
 });
 
-/* ============================================================
-   MODAL KELOLA KATEGORI
-   ============================================================ */
 function openKelolaModal(katId) {
   const kat = categories.find(k => k.id === katId);
   if (!kat) return;
@@ -1519,7 +1460,6 @@ kelolaOverlay.addEventListener('click', (e) => {
   }
 });
 
-/* Tambah Kategori di luar modal */
 btnTambahKategori.addEventListener('click', () => {
   requireAdmin(() => {
     const nama = prompt('Nama kategori baru:');
@@ -1532,9 +1472,6 @@ btnTambahKategori.addEventListener('click', () => {
   });
 });
 
-/* ============================================================
-   QUICK ACTIONS
-   ============================================================ */
 btnAllBaik.addEventListener('click', () => {
   setAllCheckbox('baik');
   showToast('Semua item = Baik ✓', 'success');
@@ -1555,7 +1492,6 @@ function setAllCheckbox(jenis) {
   saveDraft();
 }
 
-/* Saling eksklusif Baik ↔ Rusak */
 kategoriList.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches('input[type="checkbox"][data-jenis]')) {
@@ -1576,9 +1512,6 @@ shiftSelect.addEventListener('change', () => {
   saveDraft();
 });
 
-/* ============================================================
-   DRAFT
-   ============================================================ */
 function saveDraft() {
   const user = getSession();
   const items = [];
@@ -1634,9 +1567,6 @@ function applyDraftToDOM() {
   });
 }
 
-/* ============================================================
-   INIT FORM MODE
-   ============================================================ */
 function initFormMode() {
   const user = getSession();
   if (!user || !user.nama) { window.location.href = 'index.html'; return; }
@@ -1695,9 +1625,6 @@ function resetFormToBlank() {
   updateTombolSalin();
 }
 
-/* ============================================================
-   COLLECT & VALIDATE
-   ============================================================ */
 function collectData() {
   const items = [];
   kategoriList.querySelectorAll('.kategori-block').forEach(block => {
@@ -1735,51 +1662,58 @@ function validateForm(data) {
 }
 
 /* ============================================================
-   RENDER DOKUMEN CHECKLIST — 11 kolom persis gambar contoh
-   NO | URAIAN | S1-Baik | S1-Rusak | S2-Baik | S2-Rusak | S3-Baik | S3-Rusak | KET S1 | KET S2 | KET S3
-   Keterangan: diambil dari `kat.ket[shift]` (per kategori)
+   RENDER DOKUMEN CHECKLIST — FINAL
+   Tabel 11 kolom:
+   NO | URAIAN | S1-BAIK | S1-RUSAK | S1-KET | S2-BAIK | S2-RUSAK | S2-KET | S3-BAIK | S3-RUSAK | S3-KET
+   - Kolom status sempit (2.5%)
+   - Kolom KET lebar (10-11%)
+   - Keterangan per kategori per shift → tiap baris KET menampilkan isi shift-nya
    ============================================================ */
 function renderDocTo(target, data) {
   const nowStr = formatTanggalID(data.tanggal);
   let rowsHtml = '';
 
   (data.items || []).forEach(kat => {
-    rowsHtml += `<tr class="doc-kategori-row"><td colspan="8">${escapeHtml(kat.katNama)}</td></tr>`;
+    // Judul kategori — colspan 11
+    rowsHtml += `<tr class="doc-kategori-row"><td colspan="11">${escapeHtml(kat.katNama)}</td></tr>`;
 
+    // Baris item: NO | URAIAN | 6 status (tanpa kolom KET di sini — KET ada di baris keterangan)
     (kat.items || []).forEach((it, iIdx) => {
       const s1 = (it.status && it.status['Shift 1']) || '';
       const s2 = (it.status && it.status['Shift 2']) || '';
       const s3 = (it.status && it.status['Shift 3']) || '';
-
       rowsHtml += `
         <tr>
           <td class="no">${iIdx + 1}</td>
           <td class="nama">${escapeHtml(it.nama)}</td>
           <td class="status">${s1 === 'Baik' ? '✓' : ''}</td>
           <td class="status">${s1 === 'Rusak' ? '✗' : ''}</td>
+          <td class="ket"></td>
           <td class="status">${s2 === 'Baik' ? '✓' : ''}</td>
           <td class="status">${s2 === 'Rusak' ? '✗' : ''}</td>
+          <td class="ket"></td>
           <td class="status">${s3 === 'Baik' ? '✓' : ''}</td>
           <td class="status">${s3 === 'Rusak' ? '✗' : ''}</td>
+          <td class="ket"></td>
         </tr>
       `;
     });
 
-    // Baris keterangan kategori — menempel di blok per shift (kolom KET S1/S2/S3)
+    // Baris keterangan kategori — 3 kolom KET (di kanan) + label di kiri
     const k = kat.ket || {};
     const k1 = k['Shift 1'] || '';
     const k2 = k['Shift 2'] || '';
     const k3 = k['Shift 3'] || '';
-    if (k1 || k2 || k3) {
-      rowsHtml += `
-        <tr class="doc-ket-row">
-          <td colspan="2" style="text-align:right; font-style:italic; font-size:7px; padding:2px 4px; background:#fafafa;">Keterangan ${escapeHtml(kat.katNama)}</td>
-          <td class="ket" colspan="2">${escapeHtml(k1 || '-')}</td>
-          <td class="ket" colspan="2">${escapeHtml(k2 || '-')}</td>
-          <td class="ket" colspan="2">${escapeHtml(k3 || '-')}</td>
-        </tr>
-      `;
-    }
+    rowsHtml += `
+      <tr class="doc-ket-row">
+        <td colspan="4" class="ket-label">Keterangan ${escapeHtml(kat.katNama)}</td>
+        <td class="ket-box">${escapeHtml(k1)}</td>
+        <td colspan="2" class="ket-label" style="text-align:center;">—</td>
+        <td class="ket-box">${escapeHtml(k2)}</td>
+        <td colspan="2" class="ket-label" style="text-align:center;">—</td>
+        <td class="ket-box">${escapeHtml(k3)}</td>
+      </tr>
+    `;
   });
 
   target.innerHTML = `
@@ -1809,11 +1743,24 @@ function renderDocTo(target, data) {
       </div>
 
       <table class="doc-table">
+        <colgroup>
+          <col style="width:20px;">    <!-- NO -->
+          <col style="width:20%;">     <!-- URAIAN -->
+          <col style="width:2.5%;">    <!-- S1 Baik -->
+          <col style="width:2.5%;">    <!-- S1 Rusak -->
+          <col style="width:11%;">     <!-- S1 Ket -->
+          <col style="width:2.5%;">    <!-- S2 Baik -->
+          <col style="width:2.5%;">    <!-- S2 Rusak -->
+          <col style="width:11%;">     <!-- S2 Ket -->
+          <col style="width:2.5%;">    <!-- S3 Baik -->
+          <col style="width:2.5%;">    <!-- S3 Rusak -->
+          <col style="width:11%;">     <!-- S3 Ket -->
+        </colgroup>
         <thead>
           <tr>
-            <th rowspan="2" style="width:20px;">NO</th>
-            <th rowspan="2" style="width:20%;">URAIAN</th>
-            <th colspan="6">KONDISI SAAT PEMERIKSAAN</th>
+            <th rowspan="3">NO</th>
+            <th rowspan="3">URAIAN</th>
+            <th colspan="9">KONDISI SAAT PEMERIKSAAN</th>
           </tr>
           <tr>
             <th colspan="3">SHIFT 1</th>
@@ -1821,7 +1768,6 @@ function renderDocTo(target, data) {
             <th colspan="3">SHIFT 3</th>
           </tr>
           <tr>
-            <th></th><th></th>
             <th>BAIK</th><th>RUSAK</th><th>KET</th>
             <th>BAIK</th><th>RUSAK</th><th>KET</th>
             <th>BAIK</th><th>RUSAK</th><th>KET</th>
@@ -1863,9 +1809,6 @@ function renderDocTo(target, data) {
   `;
 }
 
-/* ============================================================
-   PREVIEW & SUBMIT
-   ============================================================ */
 btnPreview.addEventListener('click', () => {
   const data = collectData();
   renderPreview3Shift(data);
@@ -1906,7 +1849,7 @@ function buildSingleShiftDoc(data) {
       items: kat.items.map(it => {
         const st = { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' };
         st[data.shift] = it.status || '';
-        return { nama: it.nama, status: st, ket: {} };
+        return { nama: it.nama, status: st };
       }),
       ket
     };
@@ -1923,7 +1866,7 @@ function mergeGrupChecklist(grup, namaShiftSrv, localData) {
     return katMap[katNama];
   }
   function ensureItem(katObj, namaItem) {
-    if (!katObj.itemsMap[namaItem]) katObj.itemsMap[namaItem] = { nama: namaItem, status: { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' }, ket: {} };
+    if (!katObj.itemsMap[namaItem]) katObj.itemsMap[namaItem] = { nama: namaItem, status: { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' } };
     return katObj.itemsMap[namaItem];
   }
   ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
@@ -1956,7 +1899,6 @@ function mergeGrupChecklist(grup, namaShiftSrv, localData) {
   return { tanggal: localData.tanggal, gerbang: localData.gerbang, shift: curShift, nama: localData.nama, items, namaShift };
 }
 
-/* Submit */
 btnSubmit.addEventListener('click', () => {
   const data = collectData();
   if (!validateForm(data)) return;
@@ -2016,9 +1958,6 @@ btnOkConfirm.addEventListener('click', () => {
   });
 });
 
-/* ============================================================
-   MODE VIEW — checklist.html?view=ID
-   ============================================================ */
 function initViewMode(id) {
   formContainer.classList.add('hidden');
   viewContainer.classList.remove('hidden');
@@ -2073,7 +2012,6 @@ btnViewPrint.addEventListener('click', () => {
   }, 150);
 });
 
-/* INIT */
 (function init() {
   const params = new URLSearchParams(window.location.search);
   const viewId = params.get('view');
