@@ -795,180 +795,272 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
       <button type="button" class="btn-quick" id="btnKosongkan">↺ Kosongkan</button>
     </div>
 
-    <div id="kategoriContainer"></div>
+    <div id="kategoriList"></div>
 
-    <div class="action-bar">
-      <button type="button" class="btn-primary" id="btnSimpan">💾 Simpan Laporan</button>
-      <button type="button" class="btn-secondary" id="btnPreview">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-          <circle cx="12" cy="12" r="3"/>
-        </svg>
-        Preview &amp; Cetak
+    <div class="action-bar" style="margin-top:14px;">
+      <button type="button" class="btn-secondary" id="btnTambahKategori" style="font-size:20px; min-height:46px;">
+        ➕ Tambah Kategori
       </button>
-      <button type="button" class="btn-secondary" id="btnReset">🗑 Reset</button>
     </div>
+  </div>
+
+  <div class="action-bar">
+    <button type="button" class="btn-secondary" id="btnPreview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      Lihat Hasil (3 Shift)
+    </button>
+    <button type="button" class="btn-secondary" id="btnReset" title="Kosongkan form & hapus draft">
+      🗑 Reset
+    </button>
+    <button type="button" class="btn-primary" id="btnSubmit">
+      Simpan &amp; Kirim ✎
+    </button>
   </div>
 </div>
 
-<!-- ============ KONFIRMASI SIMPAN ============ -->
-<div class="confirm-overlay" id="confirmSaveOverlay">
+<div class="container hidden" id="viewContainer">
+  <div class="page-head">
+    <h1>Detail Checklist</h1>
+    <p>Mode baca-saja. Bisa dicetak / disimpan PDF.</p>
+  </div>
+  <div class="card">
+    <div id="viewDocContainer"></div>
+  </div>
+  <div class="action-bar">
+    <button type="button" class="btn-secondary" id="btnViewBack">← Kembali</button>
+    <button type="button" class="btn-primary" id="btnViewPrint">🖨 Cetak / PDF</button>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-card">
     <div class="confirm-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-        <polyline points="17 21 17 13 7 13 7 21"/>
-        <polyline points="7 3 7 8 15 8"/>
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
       </svg>
     </div>
-    <div class="confirm-title">Simpan laporan checklist?</div>
-    <div class="confirm-msg">Pastikan data sudah benar. Laporan akan dikirim ke server.</div>
-    <div class="confirm-summary" id="confirmSummarySave"></div>
+    <div class="confirm-title">Cek dulu sebelum kirim!</div>
+    <div class="confirm-msg">Pastikan data berikut sudah benar:</div>
+    <div class="confirm-summary" id="confirmSummary"></div>
     <div class="confirm-actions">
-      <button class="confirm-btn cancel" id="btnCancelSave">Batal</button>
-      <button class="confirm-btn ok" id="btnOkSave">Ya, Simpan</button>
+      <button type="button" class="confirm-btn cancel" id="btnCancelConfirm">Batal</button>
+      <button type="button" class="confirm-btn ok" id="btnOkConfirm">Ya, Kirim</button>
     </div>
   </div>
 </div>
 
-<!-- ============ PREVIEW / CETAK ============ -->
+<div class="confirm-overlay" id="adminOverlay">
+  <div class="confirm-card">
+    <div class="confirm-icon" style="background:var(--blue-soft);">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <div class="confirm-title">Mode Admin</div>
+    <div class="confirm-msg">Masukkan password untuk mengubah kategori/item.</div>
+    <div class="field">
+      <input type="password" id="adminPassword" placeholder="Password admin" />
+    </div>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-btn cancel" id="btnAdminCancel">Batal</button>
+      <button type="button" class="confirm-btn ok" id="btnAdminOk">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="kelolaOverlay">
+  <div class="confirm-card" style="max-width:480px; text-align:left;">
+    <div class="confirm-title" id="kelolaTitle" style="text-align:center;">Kelola Kategori</div>
+    <div class="confirm-msg" id="kelolaSubtitle" style="text-align:center; margin-bottom:12px;">Daftar item</div>
+
+    <div class="kelola-list" id="kelolaList"></div>
+
+    <div class="kelola-footer">
+      <button type="button" class="btn-kelola" id="btnKelolaTambahItem">➕ Tambah Item</button>
+      <button type="button" class="btn-kelola" id="btnKelolaEditKat">✎ Ganti Nama Kategori</button>
+      <button type="button" class="btn-kelola danger" id="btnKelolaHapusKat">🗑 Hapus Kategori</button>
+    </div>
+    <div class="confirm-actions" style="margin-top:16px;">
+      <button type="button" class="confirm-btn ok" id="btnKelolaClose" style="background:var(--yellow); color:var(--ink);">Selesai</button>
+    </div>
+  </div>
+</div>
+
 <div class="preview-overlay" id="previewOverlay">
   <div class="preview-wrap">
     <div class="preview-toolbar">
-      <button type="button" id="btnPrint">🖨 Cetak / Simpan PDF</button>
       <button type="button" class="close" id="btnClosePreview">Tutup</button>
+      <button type="button" id="btnPrint">🖨 Cetak / PDF</button>
     </div>
     <div class="doc" id="docPreview"></div>
   </div>
 </div>
 
-<!-- ============ KELOLA ITEM ============ -->
-<div class="confirm-overlay" id="kelolaOverlay">
-  <div class="confirm-card" style="max-width:520px; text-align:left;">
-    <div class="confirm-title" id="kelolaTitle" style="text-align:center; margin-bottom:12px;">Kelola Item</div>
-    <div class="kelola-list" id="kelolaList"></div>
-    <div class="kelola-footer">
-      <button type="button" class="btn-kelola" id="btnTambahItem">＋ Tambah Item</button>
-      <button type="button" class="btn-kelola danger" id="btnResetKategori">↺ Reset ke Default</button>
-      <button type="button" class="btn-kelola" id="btnSelesaiKelola" style="background:var(--yellow);">✔ Selesai</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ TOAST ============ -->
 <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
 /* ============================================================================
-   KONFIGURASI
+   ⚠️  PANDUAN CEPAT  ⚠️
+   1. URL APPS SCRIPT → const API_URL
+   2. URL LOGO        → const LOGO_URL
+   3. KEY DRAFT       → const DRAFT_KEY
+   4. PASSWORD ADMIN  → const ADMIN_PASSWORD
+   5. KATEGORI DEFAULT → const DEFAULT_CATEGORIES
+   6. FORM: 1 shift | HASIL: 3 shift + KET rowspan per kategori per shift
    ============================================================================ */
-const API_URL = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
-const LOGO_URL = 'https://raw.githubusercontent.com/laporanPPT/Laporan-Rutin-KSPT/main/Margautama-Nusantara-MMN-MAN_085213%20(1).png';
-const DRAFT_KEY = 'kspt_checklist_draft';
+
+const API_URL        = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
+const DRAFT_KEY      = 'kspt_checklist_draft_v2';
+const CATS_KEY       = 'kspt_checklist_categories_v1';
 const ADMIN_PASSWORD = '123456';
+const LOGO_URL       = 'https://raw.githubusercontent.com/laporanPPT/Laporan-Rutin-KSPT/main/Margautama-Nusantara-MMN-MAN_085213%20(1).png';
 
 const DEFAULT_CATEGORIES = [
   {
-    nama: 'A. PERALATAN GERBANG',
+    id: 'ktg-1', nama: 'A. PERALATAN TOL',
     items: [
-      'Mesin tiket / tiket taker berfungsi normal',
-      'Palang pintu (barrier gate) berfungsi normal',
-      'Lampu indikator berfungsi normal',
-      'Kamera CCTV berfungsi normal',
-      'Speaker / interkom berfungsi normal'
+      'Lane Computer System (LTCS)',
+      'Printer Toll Computer (TLC)',
+      'Monitor TLC',
+      'Keyboard TLC',
+      'Reader (Card Dinas & E-Payment)',
+      'Kamera DOM',
+      'Kamera Capture',
+      'Counter Loop Coil',
+      'Overhead Traffic Light (OTL/LLA)',
+      'Unit TFI (TV,LLB)',
+      'Plaza Computer System (PCS)',
+      'Real Time Monitoring Camera System (RTM)',
+      'Uninterruptible Power Suplay (UPS)',
+      'Optik Beam Sensor (OBS)/ LZR',
+      'Gate Barrier',
+      'Panic Button (Tombol Bantuan)',
+      'Printer Pelaporan',
+      'Mouse PCS/RTM',
+      'Keyboard PCS/RTM',
+      'Monitor Camera Golongan',
+      'Monitor Touchscreen Golongan'
     ]
   },
   {
-    nama: 'B. KEBERSIHAN & KENYAMANAN',
+    id: 'ktg-2', nama: 'B. PERLENGKAPAN KERJA',
     items: [
-      'Kebersihan ruang gerbang terjaga',
-      'Kebersihan area sekitar gerbang terjaga',
-      'Penerangan ruang gerbang memadai',
-      'Sirkulasi udara / AC berfungsi normal'
+      'Kartu Back Up','Mobile Reader','HT Motorolla','Mantel',
+      'Sepatu booth','HT Point To Point','Payung'
     ]
   },
   {
-    nama: 'C. PERLENGKAPAN KERJA',
+    id: 'ktg-3', nama: 'C. SARANA DAN PRASARANA',
     items: [
-      'Seragam dan atribut lengkap',
-      'Alat komunikasi (HT) berfungsi normal',
-      'Buku catatan / formulir tersedia',
-      'Alat tulis lengkap'
-    ]
-  },
-  {
-    nama: 'D. KESELAMATAN & KEAMANAN',
-    items: [
-      'APD (helm, rompi) tersedia dan layak pakai',
-      'Kotak P3K tersedia dan lengkap',
-      'APAR (Alat Pemadam Api Ringan) tersedia dan layak pakai',
-      'Jalur evakuasi bebas hambatan'
+      'Kursi Longbooth/Ruangan KSPT','Kusi Pul-Tol','Tempat Sampah Dalam Ruangan',
+      'Tempat Sampah Luar Ruangan','Lampu Emergency','GTO','Gardu Hybrid',
+      'AC Gardu','AC Longbooth & Ruangan Pul-Tol','Lampu Penerangan Ruangan',
+      'Lampu Penerangan Gerbang','Mantel Peralatan GTO','Mantel Peralatan TFI',
+      'Dispenser','Meja Gardu','Meja Longbooth/Ruangan','Webbing Sling'
     ]
   }
 ];
 
-const STATUS_OPTIONS = [
-  { key: 'B', label: 'Baik' },
-  { key: 'R', label: 'Rusak' },
-  { key: 'K', label: 'Kurang' }
-];
+const btnBack          = document.getElementById('btnBack');
+const pageTitle        = document.getElementById('pageTitle');
+const pageSubtitle     = document.getElementById('pageSubtitle');
+const userAvatar       = document.getElementById('userAvatar');
+const userName         = document.getElementById('userName');
+const formContainer    = document.getElementById('formContainer');
+const viewContainer    = document.getElementById('viewContainer');
+const viewDocContainer = document.getElementById('viewDocContainer');
+const btnViewBack      = document.getElementById('btnViewBack');
+const btnViewPrint     = document.getElementById('btnViewPrint');
+const tanggalInput     = document.getElementById('tanggal');
+const gerbangSelect    = document.getElementById('gerbang');
+const shiftSelect      = document.getElementById('shift');
+const namaInput        = document.getElementById('nama');
+const kategoriList     = document.getElementById('kategoriList');
+const btnAllBaik       = document.getElementById('btnAllBaik');
+const btnAllRusak      = document.getElementById('btnAllRusak');
+const btnKosongkan     = document.getElementById('btnKosongkan');
+const btnTambahKategori= document.getElementById('btnTambahKategori');
+const btnPreview       = document.getElementById('btnPreview');
+const btnReset         = document.getElementById('btnReset');
+const btnSubmit        = document.getElementById('btnSubmit');
+const confirmOverlay   = document.getElementById('confirmOverlay');
+const confirmSummary   = document.getElementById('confirmSummary');
+const btnCancelConfirm = document.getElementById('btnCancelConfirm');
+const btnOkConfirm     = document.getElementById('btnOkConfirm');
+const adminOverlay     = document.getElementById('adminOverlay');
+const adminPassword    = document.getElementById('adminPassword');
+const btnAdminCancel   = document.getElementById('btnAdminCancel');
+const btnAdminOk       = document.getElementById('btnAdminOk');
+const kelolaOverlay    = document.getElementById('kelolaOverlay');
+const kelolaTitle      = document.getElementById('kelolaTitle');
+const kelolaSubtitle   = document.getElementById('kelolaSubtitle');
+const kelolaList       = document.getElementById('kelolaList');
+const btnKelolaTambahItem = document.getElementById('btnKelolaTambahItem');
+const btnKelolaEditKat    = document.getElementById('btnKelolaEditKat');
+const btnKelolaHapusKat   = document.getElementById('btnKelolaHapusKat');
+const btnKelolaClose      = document.getElementById('btnKelolaClose');
+const previewOverlay   = document.getElementById('previewOverlay');
+const docPreview       = document.getElementById('docPreview');
+const btnClosePreview  = document.getElementById('btnClosePreview');
+const btnPrint         = document.getElementById('btnPrint');
+const toastWrap        = document.getElementById('toastWrap');
 
-/* ============================================================================
-   ELEMENTS
-   ============================================================================ */
-const formContainer   = document.getElementById('formContainer');
-const tanggalInput    = document.getElementById('tanggal');
-const gerbangSelect   = document.getElementById('gerbang');
-const shiftSelect     = document.getElementById('shift');
-const namaInput       = document.getElementById('nama');
-const kategoriContainer = document.getElementById('kategoriContainer');
-const btnAllBaik      = document.getElementById('btnAllBaik');
-const btnAllRusak     = document.getElementById('btnAllRusak');
-const btnKosongkan    = document.getElementById('btnKosongkan');
-const btnSimpan       = document.getElementById('btnSimpan');
-const btnPreview      = document.getElementById('btnPreview');
-const btnReset        = document.getElementById('btnReset');
-const confirmSaveOverlay = document.getElementById('confirmSaveOverlay');
-const confirmSummarySave = document.getElementById('confirmSummarySave');
-const btnCancelSave   = document.getElementById('btnCancelSave');
-const btnOkSave       = document.getElementById('btnOkSave');
-const previewOverlay  = document.getElementById('previewOverlay');
-const docPreview      = document.getElementById('docPreview');
-const btnPrint        = document.getElementById('btnPrint');
-const btnClosePreview = document.getElementById('btnClosePreview');
-const kelolaOverlay   = document.getElementById('kelolaOverlay');
-const kelolaTitle     = document.getElementById('kelolaTitle');
-const kelolaList      = document.getElementById('kelolaList');
-const btnTambahItem   = document.getElementById('btnTambahItem');
-const btnResetKategori = document.getElementById('btnResetKategori');
-const btnSelesaiKelola = document.getElementById('btnSelesaiKelola');
-const toastWrap       = document.getElementById('toastWrap');
-const userAvatar      = document.getElementById('userAvatar');
-const userName        = document.getElementById('userName');
-const pageTitle       = document.getElementById('pageTitle');
-const pageSubtitle    = document.getElementById('pageSubtitle');
-
-/* ============================================================================
-   STATE
-   ============================================================================ */
 let categories = [];
-let currentUser = null;
-let formData = {};
-let kelolaKategoriIndex = -1;
-let modeView = false;
-let viewData = null;
+let isAdmin = false;
+let pendingAdminAction = null;
+let kelolaKatId = null;
 
-/* ============================================================================
-   UTIL
-   ============================================================================ */
-function escapeHtml(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
+function getSession() {
+  try {
+    const raw = sessionStorage.getItem('kspt_user');
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
 }
-function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
+function nowGMT8() {
+  const now = new Date();
+  const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+  return new Date(utcMs + 8 * 3600000);
+}
+function getTodayGMT8() {
+  const d = nowGMT8();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function autoShift(dateObj) {
+  const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
+  if (mins >= 390 && mins < 870)  return 'Shift 1';
+  if (mins >= 870 && mins < 1350) return 'Shift 2';
+  return 'Shift 3';
+}
+const HARI_ID  = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function formatTanggalID(iso) {
+  if (!iso) return '-';
+  let y, m, d;
+  let s = String(iso).trim();
+  if (s.indexOf('T') > 0) {
+    try {
+      const dt = new Date(s);
+      if (!isNaN(dt.getTime())) {
+        const utc = dt.getTime() + dt.getTimezoneOffset() * 60000;
+        const g8 = new Date(utc + 8 * 3600000);
+        y = g8.getFullYear(); m = g8.getMonth() + 1; d = g8.getDate();
+      } else { [y,m,d] = s.split('T')[0].split('-').map(Number); }
+    } catch { [y,m,d] = s.split('T')[0].split('-').map(Number); }
+  } else {
+    [y,m,d] = s.split('-').map(Number);
+  }
+  if (!y || !m || !d) return s;
+  const dObj = new Date(Date.UTC(y, m-1, d));
+  return `${HARI_ID[dObj.getUTCDay()]}, ${String(d).padStart(2,'0')}-${BULAN_ID[m-1]}-${y}`;
+}
 
-function showToast(msg, type = 'success', duration = 2600) {
+function showToast(message, type = 'success', duration = 2600) {
   const icons = {
     success: '<polyline points="20 6 9 17 4 12"/>',
     info:    '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
@@ -980,7 +1072,7 @@ function showToast(msg, type = 'success', duration = 2600) {
     <div class="toast-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${icons[type] || icons.success}</svg>
     </div>
-    <span>${msg}</span>
+    <span>${message}</span>
   `;
   toastWrap.appendChild(toast);
   toast.style.transform = `rotate(${(Math.random() * 2 - 1).toFixed(2)}deg)`;
@@ -989,135 +1081,79 @@ function showToast(msg, type = 'success', duration = 2600) {
     toast.addEventListener('animationend', () => toast.remove(), { once: true });
   }, duration);
 }
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
 
-function formatTanggalID(iso) {
-  const HARI_ID  = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-  const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni',
-                    'Juli','Agustus','September','Oktober','November','Desember'];
-  if (!iso) return '-';
-  let y, m, d;
-  let s = String(iso).trim();
-  if (s.indexOf('T') > 0) {
-    try {
-      const dt = new Date(s);
-      if (!isNaN(dt.getTime())) {
-        const utc = dt.getTime() + dt.getTimezoneOffset() * 60000;
-        const g8 = new Date(utc + 8 * 3600000);
-        y = g8.getFullYear(); m = g8.getMonth() + 1; d = g8.getDate();
-      } else {
-        [y, m, d] = s.split('T')[0].split('-').map(Number);
-      }
-    } catch {
-      [y, m, d] = s.split('T')[0].split('-').map(Number);
-    }
-  } else {
-    [y, m, d] = s.split('-').map(Number);
-  }
-  if (!y || !m || !d) return s;
-  const dObj = new Date(Date.UTC(y, m - 1, d));
-  return `${HARI_ID[dObj.getUTCDay()]}, ${String(d).padStart(2,'0')}-${BULAN_ID[m-1]}-${y}`;
+/* Auto-resize textarea — tinggi mengikuti isi */
+function autoResizeTextarea(ta) {
+  if (!ta) return;
+  ta.style.height = 'auto';
+  ta.style.height = Math.max(56, ta.scrollHeight) + 'px';
 }
 
-function debounce(fn, ms) {
-  let t;
-  return function(...args) {
-    clearTimeout(t);
-    t = setTimeout(() => fn.apply(this, args), ms);
-  };
-}
-
-/* ============================================================================
-   LOAD DATA
-   ============================================================================ */
 function loadCategories() {
   try {
-    const raw = localStorage.getItem('kspt_checklist_categories');
+    const raw = localStorage.getItem(CATS_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length && parsed[0].items) {
-        return parsed;
-      }
+      if (Array.isArray(parsed) && parsed.length) { categories = parsed; return; }
     }
-  } catch (e) { console.warn(e); }
-  return JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+  } catch {}
+  categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
 }
-
 function saveCategories() {
-  try {
-    localStorage.setItem('kspt_checklist_categories', JSON.stringify(categories));
-  } catch (e) { console.warn(e); }
+  try { localStorage.setItem(CATS_KEY, JSON.stringify(categories)); } catch (e) { console.error(e); }
 }
+function genId(prefix) { return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2,6); }
 
-function saveDraft() {
-  try {
-    const data = {
-      tanggal: tanggalInput.value,
-      gerbang: gerbangSelect.value,
-      shift: shiftSelect.value,
-      nama: namaInput.value,
-      values: formData
-    };
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
-  } catch (e) { /* ignore */ }
-}
-
-function loadDraft() {
-  try {
-    const raw = localStorage.getItem(DRAFT_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch { return null; }
-}
-
-/* ============================================================================
-   LOAD GERBANG DARI API
-   ============================================================================ */
-async function loadGerbangOptions() {
-  gerbangSelect.innerHTML = '<option value="">— Memuat gerbang... —</option>';
+async function loadGerbang() {
   try {
     const res = await fetch(API_URL + '?action=gerbang');
     const data = await res.json();
     if (data.success && Array.isArray(data.gerbang) && data.gerbang.length) {
-      gerbangSelect.innerHTML = '<option value="">— Pilih Gerbang —</option>';
-      data.gerbang.forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g;
-        opt.textContent = g;
-        gerbangSelect.appendChild(opt);
-      });
+      populateGerbang(data.gerbang);
     } else {
-      gerbangSelect.innerHTML = '<option value="">— Gagal memuat —</option>';
+      gerbangSelect.innerHTML = '<option value="">— Gagal muat gerbang —</option>';
     }
   } catch (err) {
     console.error(err);
-    gerbangSelect.innerHTML = '<option value="">— Tidak dapat terhubung —</option>';
+    gerbangSelect.innerHTML = '<option value="">— Gagal muat gerbang —</option>';
   }
 }
+function populateGerbang(list) {
+  const saved = gerbangSelect.value;
+  gerbangSelect.innerHTML = '<option value="">— Pilih gerbang —</option>';
+  list.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g; opt.textContent = g;
+    gerbangSelect.appendChild(opt);
+  });
+  if (saved && list.includes(saved)) gerbangSelect.value = saved;
+}
 
-/* ============================================================================
-   RENDER FORM CHECKLIST
-   ============================================================================ */
-function renderForm() {
-  const draft = loadDraft();
-  formData = draft?.values || {};
-  if (!kategoriContainer) return;
+function renderKategori() {
+  kategoriList.innerHTML = '';
 
-  kategoriContainer.innerHTML = '';
-  categories.forEach((cat, catIndex) => {
+  categories.forEach((kat) => {
     const block = document.createElement('div');
     block.className = 'kategori-block';
+    block.dataset.kategori = kat.id;
 
     const head = document.createElement('div');
     head.className = 'kategori-head';
     head.innerHTML = `
-      <div class="kategori-title">${escapeHtml(cat.nama)}</div>
+      <div class="kategori-title">${escapeHtml(kat.nama)}</div>
       <div class="kategori-actions">
-        <button type="button" class="btn-kelola" data-cat="${catIndex}">
-          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="btn-kelola" data-action="kelola-kat" data-kat="${kat.id}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
-          Kelola
+          Kelola (${kat.items.length})
         </button>
       </div>
     `;
@@ -1126,630 +1162,844 @@ function renderForm() {
     const body = document.createElement('div');
     body.className = 'kategori-body';
 
-    cat.items.forEach((item, itemIndex) => {
-      const key = `${catIndex}-${itemIndex}`;
-      const saved = formData[key] || { status: '', keterangan: '' };
-
-      const row = document.createElement('div');
-      row.className = 'item-row';
-      row.innerHTML = `
-        <div class="item-num">${itemIndex + 1}.</div>
-        <div class="item-name">${escapeHtml(item)}</div>
+    kat.items.forEach((itemName, iIdx) => {
+      const itemRow = document.createElement('div');
+      itemRow.className = 'item-row';
+      itemRow.dataset.itemIdx = iIdx;
+      itemRow.innerHTML = `
+        <div class="item-num">${iIdx + 1}</div>
+        <div class="item-name">${escapeHtml(itemName)}</div>
         <div class="item-status">
           <label class="status-opt">
-            <input type="checkbox" data-key="${key}" data-status="B" ${saved.status === 'B' ? 'checked' : ''} />
-            B
+            <input type="checkbox" data-jenis="baik" data-kat="${kat.id}" data-item="${iIdx}">
+            Baik
           </label>
           <label class="status-opt rusak">
-            <input type="checkbox" data-key="${key}" data-status="R" ${saved.status === 'R' ? 'checked' : ''} />
-            R
-          </label>
-          <label class="status-opt">
-            <input type="checkbox" data-key="${key}" data-status="K" ${saved.status === 'K' ? 'checked' : ''} />
-            K
+            <input type="checkbox" data-jenis="rusak" data-kat="${kat.id}" data-item="${iIdx}">
+            Rusak
           </label>
         </div>
       `;
-      body.appendChild(row);
-
-      const ketBox = document.createElement('div');
-      ketBox.className = 'keterangan-box';
-      ketBox.innerHTML = `
-        <label>Keterangan (opsional)</label>
-        <textarea data-key="${key}" placeholder="Tulis catatan bila perlu...">${escapeHtml(saved.keterangan || '')}</textarea>
-        <button type="button" class="btn-salin-ket" data-salin="${key}" title="Salin keterangan ini ke item lain">
-          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-          Salin ke semua
-        </button>
-      `;
-      body.appendChild(ketBox);
+      body.appendChild(itemRow);
     });
+
+    const ketBox = document.createElement('div');
+    ketBox.className = 'keterangan-box';
+    ketBox.innerHTML = `
+      <label>Keterangan ${escapeHtml(kat.nama)}</label>
+      <textarea data-ket="1" data-kat="${kat.id}" placeholder="Keterangan tambahan untuk kategori ini..."></textarea>
+      <button type="button" class="btn-salin-ket" data-action="salin-ket" data-kat="${kat.id}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        Salin dari Shift Sebelumnya
+      </button>
+    `;
+    body.appendChild(ketBox);
+
+    // Auto-resize textarea keterangan
+    const ta = ketBox.querySelector('textarea');
+    ta.addEventListener('input', () => { autoResizeTextarea(ta); saveDraft(); });
+    setTimeout(() => autoResizeTextarea(ta), 0);
 
     block.appendChild(body);
-    kategoriContainer.appendChild(block);
+    kategoriList.appendChild(block);
   });
 
-  // Event listener untuk checkbox & textarea
-  kategoriContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-    cb.addEventListener('change', (e) => {
-      const key = e.target.dataset.key;
-      const status = e.target.dataset.status;
-      if (!formData[key]) formData[key] = { status: '', keterangan: '' };
-      if (e.target.checked) {
-        formData[key].status = status;
-        // uncheck sibling checkbox dengan key sama
-        kategoriContainer.querySelectorAll(`input[data-key="${key}"]`).forEach(other => {
-          if (other !== e.target) other.checked = false;
-        });
-      } else {
-        if (formData[key].status === status) formData[key].status = '';
-      }
-      saveDraft();
-    });
-  });
+  updateTombolSalin();
+  applyDraftToDOM();
+  setTimeout(() => {
+    kategoriList.querySelectorAll('textarea[data-ket]').forEach(ta => autoResizeTextarea(ta));
+  }, 0);
+}
 
-  kategoriContainer.querySelectorAll('textarea').forEach(ta => {
-    ta.addEventListener('input', (e) => {
-      const key = e.target.dataset.key;
-      if (!formData[key]) formData[key] = { status: '', keterangan: '' };
-      formData[key].keterangan = e.target.value;
-      saveDraft();
-    });
-  });
-
-  kategoriContainer.querySelectorAll('.btn-kelola').forEach(btn => {
-    btn.addEventListener('click', () => {
-      kelolaKategoriIndex = parseInt(btn.dataset.cat, 10);
-      openKelola();
-    });
-  });
-
-  kategoriContainer.querySelectorAll('.btn-salin-ket').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.salin;
-      const val = (formData[key]?.keterangan || '').trim();
-      if (!val) {
-        showToast('Keterangan kosong, tidak ada yang disalin', 'warn');
-        return;
-      }
-      Object.keys(formData).forEach(k => {
-        if (k !== key) {
-          if (!formData[k]) formData[k] = { status: '', keterangan: '' };
-          formData[k].keterangan = val;
-        }
-      });
-      // Update semua textarea
-      kategoriContainer.querySelectorAll('textarea').forEach(ta => {
-        if (ta.dataset.key !== key) ta.value = val;
-      });
-      saveDraft();
-      showToast('Keterangan disalin ke semua item', 'success');
-    });
+function updateTombolSalin() {
+  const curShift = shiftSelect.value;
+  const disabled = (curShift === 'Shift 1');
+  kategoriList.querySelectorAll('.btn-salin-ket').forEach(btn => {
+    btn.disabled = disabled;
+    btn.title = disabled ? 'Shift 1 tidak punya shift sebelumnya.' : '';
   });
 }
 
-/* ============================================================================
-   QUICK ACTIONS
-   ============================================================================ */
-btnAllBaik.addEventListener('click', () => {
-  Object.keys(formData).forEach(k => {
-    formData[k].status = 'B';
-  });
-  // fallback: jika formData kosong, buat baru
-  if (Object.keys(formData).length === 0) {
-    categories.forEach((cat, ci) => {
-      cat.items.forEach((_, ii) => {
-        const key = `${ci}-${ii}`;
-        formData[key] = { status: 'B', keterangan: formData[key]?.keterangan || '' };
-      });
-    });
-  }
-  kategoriContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-    if (cb.dataset.status === 'B') cb.checked = true;
-    else cb.checked = false;
-  });
-  saveDraft();
-  showToast('Semua item diset Baik', 'success');
-});
+kategoriList.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
 
-btnAllRusak.addEventListener('click', () => {
-  if (Object.keys(formData).length === 0) {
-    categories.forEach((cat, ci) => {
-      cat.items.forEach((_, ii) => {
-        const key = `${ci}-${ii}`;
-        formData[key] = { status: 'R', keterangan: formData[key]?.keterangan || '' };
-      });
-    });
-  } else {
-    Object.keys(formData).forEach(k => { formData[k].status = 'R'; });
-  }
-  kategoriContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-    if (cb.dataset.status === 'R') cb.checked = true;
-    else cb.checked = false;
-  });
-  saveDraft();
-  showToast('Semua item diset Rusak', 'warn');
-});
-
-btnKosongkan.addEventListener('click', () => {
-  Object.keys(formData).forEach(k => {
-    formData[k].status = '';
-  });
-  kategoriContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-  saveDraft();
-  showToast('Semua status dikosongkan', 'info');
-});
-
-/* ============================================================================
-   VALIDASI & SIMPAN
-   ============================================================================ */
-btnSimpan.addEventListener('click', () => {
-  if (!tanggalInput.value) { showToast('Tanggal belum diisi', 'warn'); return; }
-  if (!gerbangSelect.value) { showToast('Gerbang belum dipilih', 'warn'); return; }
-  if (!shiftSelect.value) { showToast('Shift belum dipilih', 'warn'); return; }
-  if (!namaInput.value) { showToast('Nama KSPT belum terisi', 'warn'); return; }
-
-  let totalItems = 0, filledItems = 0;
-  categories.forEach((cat, ci) => {
-    cat.items.forEach((_, ii) => {
-      totalItems++;
-      const key = `${ci}-${ii}`;
-      if (formData[key]?.status) filledItems++;
-    });
-  });
-
-  if (filledItems === 0) {
-    showToast('Belum ada item yang diperiksa', 'warn');
+  if (btn.dataset.action === 'kelola-kat') {
+    const katId = btn.dataset.kat;
+    requireAdmin(() => openKelolaModal(katId));
     return;
   }
 
-  confirmSummarySave.innerHTML = `
-    <div><span>Tanggal</span><b>${formatTanggalID(tanggalInput.value)}</b></div>
-    <div><span>Gerbang</span><b>${escapeHtml(gerbangSelect.value)}</b></div>
-    <div><span>Shift</span><b>${escapeHtml(shiftSelect.value)}</b></div>
-    <div><span>Nama KSPT</span><b>${escapeHtml(namaInput.value)}</b></div>
-    <div><span>Item terisi</span><b>${filledItems} / ${totalItems}</b></div>
-  `;
-  confirmSaveOverlay.classList.add('show');
-});
+  if (btn.dataset.action === 'salin-ket') {
+    const katId = btn.dataset.kat;
+    const curShift = shiftSelect.value;
+    const prevShift = curShift === 'Shift 2' ? 'Shift 1'
+                    : curShift === 'Shift 3' ? 'Shift 2'
+                    : null;
+    if (!prevShift) return;
 
-btnCancelSave.addEventListener('click', () => confirmSaveOverlay.classList.remove('show'));
+    btn.disabled = true;
+    const origText = btn.innerHTML;
+    btn.innerHTML = 'Memuat...';
 
-btnOkSave.addEventListener('click', async () => {
-  btnOkSave.disabled = true;
-  btnOkSave.textContent = 'Mengirim...';
-
-  try {
-    const payload = {
-      action: 'submitChecklist',
-      tanggal: tanggalInput.value,
-      gerbang: gerbangSelect.value,
-      shift: shiftSelect.value,
-      nama: namaInput.value,
-      items: categories.map((cat, ci) => ({
-        kategori: cat.nama,
-        items: cat.items.map((item, ii) => {
-          const key = `${ci}-${ii}`;
-          return {
-            nama: item,
-            status: formData[key]?.status || '',
-            keterangan: formData[key]?.keterangan || ''
-          };
-        })
-      }))
-    };
-
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-
-    if (data.success) {
-      confirmSaveOverlay.classList.remove('show');
-      showToast('Laporan checklist berhasil disimpan!', 'success');
-      localStorage.removeItem(DRAFT_KEY);
-      formData = {};
-      resetForm(false);
-    } else {
-      showToast(data.message || 'Gagal menyimpan laporan', 'warn');
-    }
-  } catch (err) {
-    console.error(err);
-    showToast('Tidak bisa terhubung ke server', 'warn');
-  } finally {
-    btnOkSave.disabled = false;
-    btnOkSave.textContent = 'Ya, Simpan';
-  }
-});
-
-function resetForm(clearDate = true) {
-  if (clearDate) {
-    tanggalInput.value = '';
-    gerbangSelect.value = '';
-    shiftSelect.value = 'Shift 1';
-  }
-  formData = {};
-  kategoriContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-  kategoriContainer.querySelectorAll('textarea').forEach(ta => ta.value = '');
-  saveDraft();
-}
-
-btnReset.addEventListener('click', () => {
-  if (confirm('Reset semua isian formulir?')) {
-    resetForm(true);
-    showToast('Formulir direset', 'info');
-  }
-});
-
-/* ============================================================================
-   PREVIEW & CETAK — RENDER 3 SHIFT + KET ROWSPAN
-   ============================================================================ */
-btnPreview.addEventListener('click', () => {
-  if (!tanggalInput.value) { showToast('Tanggal belum diisi', 'warn'); return; }
-  if (!gerbangSelect.value) { showToast('Gerbang belum dipilih', 'warn'); return; }
-
-  buildPreviewFromForm();
-  previewOverlay.classList.add('show');
-});
-
-function buildPreviewFromForm() {
-  // Susun data menjadi struktur 3 shift
-  const shiftData = {
-    'Shift 1': { items: {}, nama: '', ttd: '' },
-    'Shift 2': { items: {}, nama: '', ttd: '' },
-    'Shift 3': { items: {}, nama: '', ttd: '' }
-  };
-  const currentShift = shiftSelect.value;
-  if (shiftData[currentShift]) {
-    shiftData[currentShift].nama = namaInput.value;
-    shiftData[currentShift].ttd = ''; // belum ada tanda tangan
-  }
-
-  categories.forEach((cat, ci) => {
-    cat.items.forEach((item, ii) => {
-      const key = `${ci}-${ii}`;
-      const entry = formData[key] || { status: '', keterangan: '' };
-      Object.keys(shiftData).forEach(sh => {
-        shiftData[sh].items[key] = shiftData[sh].items[key] || {
-          status: '',
-          keterangan: ''
-        };
-      });
-      // Isi untuk shift yang sedang aktif
-      if (shiftData[currentShift]) {
-        shiftData[currentShift].items[key] = {
-          status: entry.status || '',
-          keterangan: entry.keterangan || ''
-        };
+    try {
+      const tanggal = tanggalInput.value;
+      const gerbang = gerbangSelect.value;
+      if (!tanggal || !gerbang) {
+        showToast('Lengkapi tanggal & gerbang dulu.', 'warn');
+        btn.disabled = false; btn.innerHTML = origText; return;
       }
-    });
-  });
 
-  renderDocPreview(shiftData, {
-    tanggal: tanggalInput.value,
-    gerbang: gerbangSelect.value,
-    namaKSPT: namaInput.value
-  });
+      const params = new URLSearchParams({ action: 'checklistPrev', tanggal, gerbang, shift: prevShift });
+      const res = await fetch(API_URL + '?' + params.toString());
+      const data = await res.json();
+
+      if (!data.success || !data.laporan) {
+        showToast('Belum ada data ' + prevShift + ' untuk ' + gerbang + ' tanggal ini.', 'warn', 3200);
+        btn.disabled = false; btn.innerHTML = origText; return;
+      }
+
+      const prevItems = data.laporan.items || [];
+      const curKat = categories.find(c => c.id === katId);
+      const curKatNama = curKat ? curKat.nama : '';
+      const katPrev = prevItems.find(k => String(k.katNama || '').trim() === curKatNama)
+                   || prevItems.find(k => k.katId === katId);
+
+      let ketPrev = '';
+      if (katPrev) {
+        if (typeof katPrev.ket === 'string') {
+          ketPrev = katPrev.ket;
+        } else if (katPrev.ket && typeof katPrev.ket === 'object') {
+          ketPrev = String(katPrev.ket[prevShift] || '');
+        }
+      }
+      ketPrev = ketPrev.trim();
+
+      if (!ketPrev) {
+        showToast('Keterangan ' + prevShift + ' kosong untuk kategori ini.', 'info', 3000);
+        btn.disabled = false; btn.innerHTML = origText; return;
+      }
+
+      const ta = kategoriList.querySelector(`textarea[data-kat="${katId}"]`);
+      if (ta) {
+        ta.value = ketPrev;
+        autoResizeTextarea(ta);
+        saveDraft();
+        showToast(`Keterangan disalin dari ${prevShift} (${gerbang}).`, 'success', 3000);
+      }
+    } catch (err) {
+      console.error(err);
+      showToast('Gagal memuat data shift sebelumnya.', 'warn');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = origText;
+      updateTombolSalin();
+    }
+    return;
+  }
+});
+
+function requireAdmin(callback) {
+  if (isAdmin) { callback(); return; }
+  pendingAdminAction = callback;
+  adminPassword.value = '';
+  adminOverlay.classList.add('show');
+  setTimeout(() => adminPassword.focus(), 200);
 }
-
-function renderDocPreview(shiftData, meta) {
-  const allShifts = ['Shift 1', 'Shift 2', 'Shift 3'];
-  const tanggalStr = formatTanggalID(meta.tanggal);
-
-  let rowsHtml = '';
-  let rowCounter = 0;
-
-  categories.forEach((cat, ci) => {
-    // Baris kategori
-    rowsHtml += `
-      <tr class="doc-kategori-row">
-        <td colspan="12">${escapeHtml(cat.nama)}</td>
-      </tr>
-    `;
-
-    cat.items.forEach((item, ii) => {
-      rowCounter++;
-      const key = `${ci}-${ii}`;
-      const s1 = shiftData['Shift 1']?.items[key] || { status: '', keterangan: '' };
-      const s2 = shiftData['Shift 2']?.items[key] || { status: '', keterangan: '' };
-      const s3 = shiftData['Shift 3']?.items[key] || { status: '', keterangan: '' };
-
-      const ketText = [s1.keterangan, s2.keterangan, s3.keterangan]
-        .filter(Boolean)
-        .join('\n');
-
-      const ketCell = ketText
-        ? `<td class="ket-cell" rowspan="1">${escapeHtml(ketText)}</td>`
-        : `<td class="ket-cell" rowspan="1"></td>`;
-
-      const row = `
-        <tr>
-          <td class="no">${rowCounter}</td>
-          <td class="nama">${escapeHtml(item)}</td>
-          <td class="status">${escapeHtml(s1.status || '')}</td>
-          <td class="status">${escapeHtml(s2.status || '')}</td>
-          <td class="status">${escapeHtml(s3.status || '')}</td>
-          ${ketCell}
-        </tr>
-      `;
-      rowsHtml += row;
-    });
-  });
-
-  docPreview.innerHTML = `
-    <div class="doc-header">
-      <div class="doc-logo">
-        <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'" />
-      </div>
-      <div class="doc-title">
-        <div class="t1">FORM CHECKLIST PENGENDALIAN</div>
-        <div class="t2">KSPT — LAPORAN RUTIN</div>
-        <div class="t3">Pengendalian Peralatan &amp; Fasilitas Gerbang Tol</div>
-      </div>
-      <div class="doc-meta">
-        <table>
-          <tr><td>No. Dok</td><td>: FO/OJT/02/05</td></tr>
-          <tr><td>Tgl Terbit</td><td>: 22/04/2016</td></tr>
-          <tr><td>No. Rev</td><td>: 01</td></tr>
-        </table>
-      </div>
-    </div>
-
-    <div class="doc-info-bar">
-      <div><strong>Gerbang:</strong> ${escapeHtml(meta.gerbang)}</div>
-      <div><strong>Hari/Tanggal:</strong> ${tanggalStr}</div>
-      <div><strong>Nama KSPT:</strong> ${escapeHtml(meta.namaKSPT || '-')}</div>
-    </div>
-
-    <table class="doc-table">
-      <thead>
-        <tr>
-          <th style="width:22px;">NO</th>
-          <th>URAIAN</th>
-          <th style="width:26px;">S1<br>B/R/K</th>
-          <th style="width:26px;">S2<br>B/R/K</th>
-          <th style="width:26px;">S3<br>B/R/K</th>
-          <th style="width:120px;">KETERANGAN</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${rowsHtml}
-      </tbody>
-    </table>
-
-        <div class="doc-sign">
-      <div class="sig-cell">
-        <div class="sig-role">Mengetahui,</div>
-        <div class="sig-space">
-          ${meta.ttdMengetahui
-            ? `<img src="${escapeAttr(meta.ttdMengetahui)}" alt="TTD Mengetahui" onerror="this.style.display='none'" />`
-            : ''}
-        </div>
-        <div>
-          <div class="sig-name">Bambang Haryanto</div>
-          <div>Head Of Toll Gate Operation</div>
-        </div>
-      </div>
-      <div class="sig-cell">
-        <div class="sig-role">KSPT Shift 1</div>
-        <div class="sig-space">
-          ${shiftData['Shift 1']?.ttd
-            ? `<img src="${escapeAttr(shiftData['Shift 1'].ttd)}" alt="TTD Shift 1" onerror="this.style.display='none'" />`
-            : ''}
-        </div>
-        <div>
-          <div class="sig-name">${escapeHtml(shiftData['Shift 1']?.nama || '(.................)')}</div>
-          <div>KSPT</div>
-        </div>
-      </div>
-      <div class="sig-cell">
-        <div class="sig-role">KSPT Shift 2</div>
-        <div class="sig-space">
-          ${shiftData['Shift 2']?.ttd
-            ? `<img src="${escapeAttr(shiftData['Shift 2'].ttd)}" alt="TTD Shift 2" onerror="this.style.display='none'" />`
-            : ''}
-        </div>
-        <div>
-          <div class="sig-name">${escapeHtml(shiftData['Shift 2']?.nama || '(.................)')}</div>
-          <div>KSPT</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="doc-sign" style="margin-top:4px;">
-      <div class="sig-cell">
-        <div class="sig-role">KSPT Shift 3</div>
-        <div class="sig-space">
-          ${shiftData['Shift 3']?.ttd
-            ? `<img src="${escapeAttr(shiftData['Shift 3'].ttd)}" alt="TTD Shift 3" onerror="this.style.display='none'" />`
-            : ''}
-        </div>
-        <div>
-          <div class="sig-name">${escapeHtml(shiftData['Shift 3']?.nama || '(.................)')}</div>
-          <div>KSPT</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="doc-footer">
-      <span>Dicetak: ${new Date().toLocaleString('id-ID')}</span>
-      <span>Laporan Rutin KSPT — Checklist Pengendalian</span>
-    </div>
-  `;
-}
-
-btnPrint.addEventListener('click', () => {
-  window.print();
+btnAdminCancel.addEventListener('click', () => {
+  adminOverlay.classList.remove('show');
+  pendingAdminAction = null;
+});
+btnAdminOk.addEventListener('click', () => {
+  if (adminPassword.value === ADMIN_PASSWORD) {
+    isAdmin = true;
+    adminOverlay.classList.remove('show');
+    showToast('Mode admin aktif (10 menit).', 'success');
+    setTimeout(() => { isAdmin = false; }, 10 * 60 * 1000);
+    const cb = pendingAdminAction;
+    pendingAdminAction = null;
+    if (cb) cb();
+  } else {
+    showToast('Password salah.', 'warn');
+    adminPassword.value = '';
+    adminPassword.focus();
+  }
+});
+adminPassword.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') btnAdminOk.click();
+  if (e.key === 'Escape') btnAdminCancel.click();
+});
+adminOverlay.addEventListener('click', (e) => {
+  if (e.target === adminOverlay) btnAdminCancel.click();
 });
 
-btnClosePreview.addEventListener('click', () => {
-  previewOverlay.classList.remove('show');
-});
-
-previewOverlay.addEventListener('click', (e) => {
-  if (e.target === previewOverlay) previewOverlay.classList.remove('show');
-});
-
-/* ============================================================================
-   KELOLA ITEM (ADMIN)
-   ============================================================================ */
-function openKelola() {
-  const cat = categories[kelolaKategoriIndex];
-  if (!cat) return;
-  kelolaTitle.textContent = `Kelola: ${cat.nama}`;
+function openKelolaModal(katId) {
+  const kat = categories.find(k => k.id === katId);
+  if (!kat) return;
+  kelolaKatId = katId;
   renderKelolaList();
   kelolaOverlay.classList.add('show');
 }
-
 function renderKelolaList() {
-  const cat = categories[kelolaKategoriIndex];
-  if (!cat) return;
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
+  kelolaTitle.textContent = 'Kelola: ' + kat.nama;
+  kelolaSubtitle.textContent = 'Daftar item (' + kat.items.length + ')';
   kelolaList.innerHTML = '';
-  cat.items.forEach((item, idx) => {
+  if (!kat.items.length) {
+    kelolaList.innerHTML = '<div style="text-align:center; font-family:Caveat,cursive; font-size:18px; color:var(--ink-soft); padding:16px;">Belum ada item. Klik "Tambah Item".</div>';
+    return;
+  }
+  kat.items.forEach((itemName, iIdx) => {
     const div = document.createElement('div');
     div.className = 'kelola-item';
     div.innerHTML = `
-      <div class="kelola-item-num">${idx + 1}.</div>
-      <div class="kelola-item-name" contenteditable="true" data-idx="${idx}">${escapeHtml(item)}</div>
+      <div class="kelola-item-num">${iIdx + 1}</div>
+      <div class="kelola-item-name">${escapeHtml(itemName)}</div>
       <div class="kelola-item-actions">
-        <button type="button" class="icon-btn danger" data-hapus="${idx}" title="Hapus">
-          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 6 5 6 21 6"/>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        <button type="button" class="icon-btn" data-kelola="edit-item" data-idx="${iIdx}" title="Edit item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn danger" data-kelola="hapus-item" data-idx="${iIdx}" title="Hapus item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6M14 11v6"/>
           </svg>
         </button>
       </div>
     `;
     kelolaList.appendChild(div);
   });
-
-  kelolaList.querySelectorAll('.icon-btn.danger').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.dataset.hapus, 10);
-      const cat = categories[kelolaKategoriIndex];
-      cat.items.splice(idx, 1);
-      saveCategories();
-      renderKelolaList();
-      renderForm();
-      showToast('Item dihapus', 'info');
-    });
-  });
-
-  kelolaList.querySelectorAll('.kelola-item-name').forEach(el => {
-    el.addEventListener('blur', () => {
-      const idx = parseInt(el.dataset.idx, 10);
-      const cat = categories[kelolaKategoriIndex];
-      cat.items[idx] = el.textContent.trim() || cat.items[idx];
-      saveCategories();
-    });
-  });
 }
 
-btnTambahItem.addEventListener('click', () => {
-  const cat = categories[kelolaKategoriIndex];
-  if (!cat) return;
-  cat.items.push('Item baru');
-  saveCategories();
-  renderKelolaList();
-  renderForm();
-  showToast('Item ditambahkan', 'success');
-});
+kelolaList.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const action = btn.dataset.kelola;
+  const idx = Number(btn.dataset.idx);
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
 
-btnResetKategori.addEventListener('click', () => {
-  if (!confirm('Kembalikan kategori ini ke daftar default?')) return;
-  const cat = categories[kelolaKategoriIndex];
-  const defaultCat = DEFAULT_CATEGORIES[kelolaKategoriIndex];
-  if (defaultCat) {
-    cat.items = JSON.parse(JSON.stringify(defaultCat.items));
+  if (action === 'edit-item') {
+    const baru = prompt('Nama item:', kat.items[idx]);
+    if (!baru || !baru.trim()) return;
+    kat.items[idx] = baru.trim();
     saveCategories();
     renderKelolaList();
-    renderForm();
-    showToast('Kategori dikembalikan ke default', 'success');
+    renderKategori();
+    showToast('Item diubah.', 'success');
+  }
+  if (action === 'hapus-item') {
+    if (!confirm('Hapus item "' + kat.items[idx] + '"?')) return;
+    kat.items.splice(idx, 1);
+    saveCategories();
+    renderKelolaList();
+    renderKategori();
+    showToast('Item dihapus.', 'info');
   }
 });
 
-btnSelesaiKelola.addEventListener('click', () => {
+btnKelolaTambahItem.addEventListener('click', () => {
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
+  const nama = prompt('Nama item baru:');
+  if (!nama || !nama.trim()) return;
+  kat.items.push(nama.trim());
+  saveCategories();
+  renderKelolaList();
+  renderKategori();
+  showToast('Item ditambahkan.', 'success');
+});
+
+btnKelolaEditKat.addEventListener('click', () => {
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
+  const baru = prompt('Nama kategori baru:', kat.nama);
+  if (!baru || !baru.trim()) return;
+  kat.nama = baru.trim();
+  saveCategories();
+  renderKelolaList();
+  renderKategori();
+  showToast('Nama kategori diubah.', 'success');
+});
+
+btnKelolaHapusKat.addEventListener('click', () => {
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
+  if (!confirm('Hapus kategori "' + kat.nama + '" beserta semua itemnya?')) return;
+  categories = categories.filter(k => k.id !== kelolaKatId);
+  saveCategories();
   kelolaOverlay.classList.remove('show');
+  renderKategori();
+  showToast('Kategori dihapus.', 'info');
 });
 
+btnKelolaClose.addEventListener('click', () => {
+  kelolaOverlay.classList.remove('show');
+  kelolaKatId = null;
+});
 kelolaOverlay.addEventListener('click', (e) => {
-  if (e.target === kelolaOverlay) kelolaOverlay.classList.remove('show');
+  if (e.target === kelolaOverlay) {
+    kelolaOverlay.classList.remove('show');
+    kelolaKatId = null;
+  }
 });
 
-/* ============================================================================
-   CEK SESSION & INISIALISASI
-   ============================================================================ */
-function getSession() {
+btnTambahKategori.addEventListener('click', () => {
+  requireAdmin(() => {
+    const nama = prompt('Nama kategori baru:');
+    if (!nama || !nama.trim()) return;
+    const newId = genId('ktg');
+    categories.push({ id: newId, nama: nama.trim(), items: [] });
+    saveCategories();
+    renderKategori();
+    showToast('Kategori ditambahkan. Klik "Kelola" untuk menambah item.', 'success');
+  });
+});
+
+btnAllBaik.addEventListener('click', () => {
+  setAllCheckbox('baik');
+  showToast('Semua item = Baik ✓', 'success');
+});
+btnAllRusak.addEventListener('click', () => {
+  setAllCheckbox('rusak');
+  showToast('Semua item = Rusak ✗', 'warn');
+});
+btnKosongkan.addEventListener('click', () => {
+  kategoriList.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  saveDraft();
+  showToast('Checkbox dikosongkan.', 'info');
+});
+function setAllCheckbox(jenis) {
+  kategoriList.querySelectorAll('input[data-jenis]').forEach(cb => {
+    cb.checked = (cb.dataset.jenis === jenis);
+  });
+  saveDraft();
+}
+
+kategoriList.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('input[type="checkbox"][data-jenis]')) {
+    if (t.checked) {
+      const sibling = t.dataset.jenis === 'baik' ? 'rusak' : 'baik';
+      const sel = `input[data-jenis="${sibling}"][data-kat="${t.dataset.kat}"][data-item="${t.dataset.item}"]`;
+      const paired = kategoriList.querySelector(sel);
+      if (paired) paired.checked = false;
+    }
+    saveDraft();
+  }
+});
+kategoriList.addEventListener('input', (e) => {
+  if (e.target.matches('textarea[data-ket]')) saveDraft();
+});
+shiftSelect.addEventListener('change', () => {
+  updateTombolSalin();
+  saveDraft();
+});
+
+function saveDraft() {
+  const user = getSession();
+  const items = [];
+  kategoriList.querySelectorAll('.kategori-block').forEach(block => {
+    const katId = block.dataset.kategori;
+    const kat = categories.find(k => k.id === katId);
+    if (!kat) return;
+    const itemData = kat.items.map((nama, iIdx) => {
+      const cbBaik  = block.querySelector(`input[data-jenis="baik"][data-item="${iIdx}"]`);
+      const cbRusak = block.querySelector(`input[data-jenis="rusak"][data-item="${iIdx}"]`);
+      const status = cbBaik && cbBaik.checked ? 'Baik'
+                   : cbRusak && cbRusak.checked ? 'Rusak'
+                   : '';
+      return { nama, status };
+    });
+    const ta = block.querySelector(`textarea[data-kat="${katId}"]`);
+    items.push({ katId, katNama: kat.nama, items: itemData, ket: ta ? ta.value : '' });
+  });
+  const draft = {
+    tanggal: tanggalInput.value,
+    gerbang: gerbangSelect.value,
+    shift:   shiftSelect.value,
+    nama:    user ? user.nama : '',
+    items
+  };
+  localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+}
+function loadDraft() {
   try {
-    const raw = sessionStorage.getItem('kspt_user');
+    const raw = localStorage.getItem(DRAFT_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch { return null; }
 }
+function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
 
-function init() {
-  currentUser = getSession();
-  if (currentUser && currentUser.nama) {
-    userName.textContent = currentUser.nama;
-    userAvatar.textContent = currentUser.nama.charAt(0).toUpperCase();
-  } else {
-    // Jika tidak ada session, arahkan ke halaman login
-    window.location.href = 'index.html';
-    return;
-  }
-
-  // Set tanggal ke hari ini (default)
-  const today = new Date();
-  const yyyy = today.getFullYear();
-  const mm = String(today.getMonth() + 1).padStart(2, '0');
-  const dd = String(today.getDate()).padStart(2, '0');
-  const todayStr = `${yyyy}-${mm}-${dd}`;
-
-  // Load categories
-  categories = loadCategories();
-
-  // Load draft
+function applyDraftToDOM() {
   const draft = loadDraft();
-  if (draft) {
-    if (draft.tanggal) tanggalInput.value = draft.tanggal;
-    else tanggalInput.value = todayStr;
-    if (draft.shift) shiftSelect.value = draft.shift;
+  if (!draft) return;
+  if (draft.shift && draft.shift !== shiftSelect.value) return;
+  kategoriList.querySelectorAll('.kategori-block').forEach(block => {
+    const katId = block.dataset.kategori;
+    const katNama = (categories.find(k => k.id === katId) || {}).nama;
+    const katData = (draft.items || []).find(x => x.katId === katId || x.katNama === katNama);
+    if (!katData) return;
+    (katData.items || []).forEach((it, iIdx) => {
+      const cbBaik  = block.querySelector(`input[data-jenis="baik"][data-item="${iIdx}"]`);
+      const cbRusak = block.querySelector(`input[data-jenis="rusak"][data-item="${iIdx}"]`);
+      if (cbBaik)  cbBaik.checked  = (it.status === 'Baik');
+      if (cbRusak) cbRusak.checked = (it.status === 'Rusak');
+    });
+    const ta = block.querySelector(`textarea[data-kat="${katId}"]`);
+    if (ta) ta.value = katData.ket || '';
+  });
+  kategoriList.querySelectorAll('textarea[data-ket]').forEach(ta => autoResizeTextarea(ta));
+}
+
+function initFormMode() {
+  const user = getSession();
+  if (!user || !user.nama) { window.location.href = 'index.html'; return; }
+
+  userName.textContent   = user.nama;
+  userAvatar.textContent = user.nama.charAt(0).toUpperCase();
+  namaInput.value        = user.nama;
+
+  loadCategories();
+  const draft = loadDraft();
+
+  if (draft && draft.nama === user.nama) {
+    tanggalInput.value = draft.tanggal || getTodayGMT8();
+    shiftSelect.value  = draft.shift   || autoShift(nowGMT8());
+    gerbangSelect.dataset.pending = draft.gerbang || '';
   } else {
-    tanggalInput.value = todayStr;
+    tanggalInput.value = getTodayGMT8();
+    shiftSelect.value  = autoShift(nowGMT8());
   }
 
-  // Nama KSPT dari session
-  namaInput.value = currentUser.nama;
-
-  // Load gerbang
-  loadGerbangOptions().then(() => {
-    // Setelah gerbang dimuat, pilih nilai draft jika ada
-    if (draft && draft.gerbang) {
-      gerbangSelect.value = draft.gerbang;
+  renderKategori();
+  loadGerbang().then(() => {
+    const pending = gerbangSelect.dataset.pending;
+    if (pending) {
+      const exists = Array.from(gerbangSelect.options).some(o => o.value === pending);
+      if (exists) gerbangSelect.value = pending;
+      delete gerbangSelect.dataset.pending;
     }
   });
 
-  // Render form
-  renderForm();
+  [tanggalInput, gerbangSelect].forEach(el => {
+    el.addEventListener('input', saveDraft);
+    el.addEventListener('change', saveDraft);
+  });
 }
 
-document.addEventListener('DOMContentLoaded', init);
-
-/* ============================================================================
-   EVENT INPUT LAIN
-   ============================================================================ */
-tanggalInput.addEventListener('change', saveDraft);
-gerbangSelect.addEventListener('change', saveDraft);
-shiftSelect.addEventListener('change', saveDraft);
-
-// Back button
-document.getElementById('btnBack').addEventListener('click', () => {
-  window.location.href = 'index.html';
+btnBack.addEventListener('click', () => {
+  showToast('Data tersimpan otomatis. Kembali ke menu...', 'info', 1200);
+  setTimeout(() => { window.location.href = 'index.html'; }, 600);
 });
+
+btnReset.addEventListener('click', () => {
+  if (!confirm('Yakin mau reset semua isian? Data draft akan dihapus.')) return;
+  clearDraft();
+  resetFormToBlank();
+  showToast('Form sudah direset. Mulai baru!', 'info');
+});
+function resetFormToBlank() {
+  const user = getSession();
+  tanggalInput.value = getTodayGMT8();
+  shiftSelect.value  = autoShift(nowGMT8());
+  namaInput.value    = user ? user.nama : '';
+  gerbangSelect.selectedIndex = 0;
+  kategoriList.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  kategoriList.querySelectorAll('textarea[data-ket]').forEach(ta => { ta.value = ''; autoResizeTextarea(ta); });
+  updateTombolSalin();
+}
+
+function collectData() {
+  const items = [];
+  kategoriList.querySelectorAll('.kategori-block').forEach(block => {
+    const katId = block.dataset.kategori;
+    const kat = categories.find(k => k.id === katId);
+    if (!kat) return;
+    const itemData = kat.items.map((nama, iIdx) => {
+      const cbBaik  = block.querySelector(`input[data-jenis="baik"][data-item="${iIdx}"]`);
+      const cbRusak = block.querySelector(`input[data-jenis="rusak"][data-item="${iIdx}"]`);
+      const status = cbBaik && cbBaik.checked ? 'Baik'
+                   : cbRusak && cbRusak.checked ? 'Rusak'
+                   : '';
+      return { nama, status };
+    });
+    const ta = block.querySelector(`textarea[data-kat="${katId}"]`);
+    items.push({ katId, katNama: kat.nama, items: itemData, ket: ta ? ta.value.trim() : '' });
+  });
+  return {
+    tanggal: tanggalInput.value,
+    gerbang: gerbangSelect.value,
+    shift:   shiftSelect.value,
+    nama:    namaInput.value,
+    items
+  };
+}
+function validateForm(data) {
+  if (!data.tanggal) { showToast('Tanggal belum diisi', 'warn'); return false; }
+  if (!data.gerbang) { showToast('Gerbang belum dipilih', 'warn'); return false; }
+  if (!data.shift)   { showToast('Shift belum dipilih', 'warn'); return false; }
+  if (!data.nama)    { showToast('Nama belum ada, coba login ulang', 'warn'); return false; }
+  let any = false;
+  data.items.forEach(k => k.items.forEach(it => { if (it.status) any = true; }));
+  if (!any) { showToast('Centang minimal 1 status (Baik/Rusak).', 'warn'); return false; }
+  return true;
+}
+
+/* ============================================================
+   RENDER DOKUMEN CHECKLIST — FINAL
+   Tabel 11 kolom: NO | URAIAN | [S1: BAIK|RUSAK|KET] | [S2: ...] | [S3: ...]
+   KET pakai `rowspan` = jumlah item per kategori (1 kotak tinggi mengikuti isi)
+   ============================================================ */
+function renderDocTo(target, data) {
+  const nowStr = formatTanggalID(data.tanggal);
+  let rowsHtml = '';
+
+  (data.items || []).forEach((kat, kIdx) => {
+    rowsHtml += `<tr class="doc-kategori-row"><td colspan="11">${escapeHtml(kat.katNama)}</td></tr>`;
+
+    const k = kat.ket || {};
+    const k1 = k['Shift 1'] || '';
+    const k2 = k['Shift 2'] || '';
+    const k3 = k['Shift 3'] || '';
+    const jumlahItem = (kat.items || []).length;
+
+    (kat.items || []).forEach((it, iIdx) => {
+      const s1 = (it.status && it.status['Shift 1']) || '';
+      const s2 = (it.status && it.status['Shift 2']) || '';
+      const s3 = (it.status && it.status['Shift 3']) || '';
+      rowsHtml += `
+        <tr>
+          <td class="no">${iIdx + 1}</td>
+          <td class="nama">${escapeHtml(it.nama)}</td>
+          <td class="status">${s1 === 'Baik' ? '✓' : ''}</td>
+          <td class="status">${s1 === 'Rusak' ? '✗' : ''}</td>
+          ${iIdx === 0
+            ? `<td class="ket-cell" rowspan="${jumlahItem}">${escapeHtml(k1)}</td>`
+            : ''}
+          <td class="status">${s2 === 'Baik' ? '✓' : ''}</td>
+          <td class="status">${s2 === 'Rusak' ? '✗' : ''}</td>
+          ${iIdx === 0
+            ? `<td class="ket-cell" rowspan="${jumlahItem}">${escapeHtml(k2)}</td>`
+            : ''}
+          <td class="status">${s3 === 'Baik' ? '✓' : ''}</td>
+          <td class="status">${s3 === 'Rusak' ? '✗' : ''}</td>
+          ${iIdx === 0
+            ? `<td class="ket-cell" rowspan="${jumlahItem}">${escapeHtml(k3)}</td>`
+            : ''}
+        </tr>
+      `;
+    });
+  });
+
+  target.innerHTML = `
+    <div class="doc">
+      <div class="doc-header">
+        <div class="doc-logo">
+          <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'" />
+        </div>
+        <div class="doc-title">
+          <div class="t1">CHECK LIST PENGENDALIAN PERALATAN, KELENGKAPAN KERJA</div>
+          <div class="t2">DAN KELENGKAPAN GARDU</div>
+          <div class="t3">KEPALA SHIFT PENGUMPUL TOL</div>
+        </div>
+        <div class="doc-meta">
+          <table>
+            <tr><td>No. Dok</td><td>: FO-OJT-01-18</td></tr>
+            <tr><td>Tgl Terbit</td><td>: 11 Juli 2014</td></tr>
+            <tr><td>No. Rev</td><td>: 00</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-info-bar">
+        <div><strong>Gerbang:</strong> ${escapeHtml(data.gerbang)}</div>
+        <div><strong>Tanggal:</strong> ${nowStr}</div>
+        <div><strong>3 Shift</strong></div>
+      </div>
+
+      <table class="doc-table">
+        <colgroup>
+          <col style="width:3%;">      <!-- NO -->
+          <col style="width:22%;">     <!-- URAIAN -->
+          <col style="width:2%;">      <!-- S1 BAIK -->
+          <col style="width:2%;">      <!-- S1 RUSAK -->
+          <col style="width:20%;">     <!-- S1 KETERANGAN -->
+          <col style="width:2%;">      <!-- S2 BAIK -->
+          <col style="width:2%;">      <!-- S2 RUSAK -->
+          <col style="width:20%;">     <!-- S2 KETERANGAN -->
+          <col style="width:2%;">      <!-- S3 BAIK -->
+          <col style="width:2%;">      <!-- S3 RUSAK -->
+          <col style="width:20%;">     <!-- S3 KETERANGAN -->
+        </colgroup>
+        <thead>
+          <tr>
+            <th rowspan="3">NO</th>
+            <th rowspan="3">URAIAN</th>
+            <th colspan="9">KONDISI SAAT PEMERIKSAAN</th>
+          </tr>
+          <tr>
+            <th colspan="3">SHIFT 1</th>
+            <th colspan="3">SHIFT 2</th>
+            <th colspan="3">SHIFT 3</th>
+          </tr>
+          <tr>
+            <th>BAIK</th><th>RUSAK</th><th>KETERANGAN</th>
+            <th>BAIK</th><th>RUSAK</th><th>KETERANGAN</th>
+            <th>BAIK</th><th>RUSAK</th><th>KETERANGAN</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+
+      <div class="doc-sign">
+        <div class="sig-cell">
+          <div class="sig-role">KSPT SHIFT 1</div>
+          <div class="sig-space"></div>
+          <div>
+            <div class="sig-name">${escapeHtml((data.namaShift && data.namaShift['Shift 1']) || '(.....................)')}</div>
+          </div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-role">KSPT SHIFT 2</div>
+          <div class="sig-space"></div>
+          <div>
+            <div class="sig-name">${escapeHtml((data.namaShift && data.namaShift['Shift 2']) || '(.....................)')}</div>
+          </div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-role">KSPT SHIFT 3</div>
+          <div class="sig-space"></div>
+          <div>
+            <div class="sig-name">${escapeHtml((data.namaShift && data.namaShift['Shift 3']) || '(.....................)')}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-footer">
+        <div>No. Rev. : 00</div>
+        <div>Tgl. Terbit : 11 Juli 2014</div>
+        <div>Dok : FO-OJT-01-18</div>
+      </div>
+    </div>
+  `;
+}
+
+btnPreview.addEventListener('click', () => {
+  const data = collectData();
+  renderPreview3Shift(data);
+});
+btnClosePreview.addEventListener('click', () => previewOverlay.classList.remove('show'));
+btnPrint.addEventListener('click', () => window.print());
+
+async function renderPreview3Shift(data) {
+  docPreview.innerHTML = '<em>Memuat data 3 shift...</em>';
+  previewOverlay.classList.add('show');
+  try {
+    const params = new URLSearchParams({ action: 'checklistGrup', tanggal: data.tanggal, gerbang: data.gerbang });
+    const res = await fetch(API_URL + '?' + params.toString());
+    const resp = await res.json();
+    if (resp.success && resp.grup) {
+      const merged = mergeGrupChecklist(resp.grup, resp.namaShift || {}, data);
+      renderDocTo(docPreview, merged);
+      window.__previewData = merged;
+    } else {
+      const fb = buildSingleShiftDoc(data);
+      renderDocTo(docPreview, fb);
+      window.__previewData = fb;
+    }
+  } catch (err) {
+    console.error(err);
+    const fb = buildSingleShiftDoc(data);
+    renderDocTo(docPreview, fb);
+    window.__previewData = fb;
+  }
+}
+
+function buildSingleShiftDoc(data) {
+  const items = data.items.map(kat => {
+    const ket = { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' };
+    ket[data.shift] = kat.ket || '';
+    return {
+      katId: kat.katId, katNama: kat.katNama,
+      items: kat.items.map(it => {
+        const st = { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' };
+        st[data.shift] = it.status || '';
+        return { nama: it.nama, status: st };
+      }),
+      ket
+    };
+  });
+  const namaShift = { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' };
+  namaShift[data.shift] = data.nama;
+  return { tanggal: data.tanggal, gerbang: data.gerbang, shift: data.shift, nama: data.nama, items, namaShift };
+}
+
+function mergeGrupChecklist(grup, namaShiftSrv, localData) {
+  const katMap = {};
+  function ensureKat(katId, katNama) {
+    if (!katMap[katNama]) katMap[katNama] = { katId, katNama, itemsMap: {}, ket: { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' } };
+    return katMap[katNama];
+  }
+  function ensureItem(katObj, namaItem) {
+    if (!katObj.itemsMap[namaItem]) katObj.itemsMap[namaItem] = { nama: namaItem, status: { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' } };
+    return katObj.itemsMap[namaItem];
+  }
+  ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
+    const arr = (grup && grup[sh]) || [];
+    arr.forEach(kat => {
+      const kObj = ensureKat(kat.katId || '', kat.katNama || '');
+      (kat.items || []).forEach(it => {
+        const iObj = ensureItem(kObj, it.nama);
+        iObj.status[sh] = it.status || '';
+      });
+      kObj.ket[sh] = kat.ket || '';
+    });
+  });
+  const curShift = localData.shift;
+  localData.items.forEach(kat => {
+    const kObj = ensureKat(kat.katId, kat.katNama);
+    kat.items.forEach(it => {
+      const iObj = ensureItem(kObj, it.nama);
+      iObj.status[curShift] = it.status || '';
+    });
+    kObj.ket[curShift] = kat.ket || '';
+  });
+  const items = Object.values(katMap).map(k => ({
+    katId: k.katId, katNama: k.katNama,
+    items: Object.values(k.itemsMap), ket: k.ket
+  }));
+  const namaShift = { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' };
+  if (namaShiftSrv) Object.assign(namaShift, namaShiftSrv);
+  namaShift[curShift] = localData.nama;
+  return { tanggal: localData.tanggal, gerbang: localData.gerbang, shift: curShift, nama: localData.nama, items, namaShift };
+}
+
+btnSubmit.addEventListener('click', () => {
+  const data = collectData();
+  if (!validateForm(data)) return;
+
+  let total = 0, baik = 0, rusak = 0, kosong = 0;
+  data.items.forEach(kat => kat.items.forEach(it => {
+    total++;
+    if (it.status === 'Baik') baik++;
+    else if (it.status === 'Rusak') rusak++;
+    else kosong++;
+  }));
+
+  confirmSummary.innerHTML = `
+    <div><span>Tanggal</span><b>${escapeHtml(formatTanggalID(data.tanggal))}</b></div>
+    <div><span>Gerbang</span><b>${escapeHtml(data.gerbang)}</b></div>
+    <div><span>Shift</span><b>${escapeHtml(data.shift)}</b></div>
+    <div><span>Total item</span><b>${total} item</b></div>
+    <div><span>Baik / Rusak / Kosong</span><b>${baik} / ${rusak} / ${kosong}</b></div>
+  `;
+  confirmOverlay.classList.add('show');
+});
+btnCancelConfirm.addEventListener('click', () => confirmOverlay.classList.remove('show'));
+confirmOverlay.addEventListener('click', (e) => {
+  if (e.target === confirmOverlay) confirmOverlay.classList.remove('show');
+});
+
+btnOkConfirm.addEventListener('click', () => {
+  confirmOverlay.classList.remove('show');
+  const data = collectData();
+
+  btnOkConfirm.disabled = true;
+  const originalText = btnOkConfirm.textContent;
+  btnOkConfirm.textContent = 'Mengirim...';
+
+  fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'saveChecklist', data })
+  })
+  .then(res => res.json())
+  .then(resp => {
+    btnOkConfirm.disabled = false;
+    btnOkConfirm.textContent = originalText;
+    if (!resp.success) {
+      showToast(resp.message || 'Gagal menyimpan checklist.', 'warn', 3400);
+      return;
+    }
+    clearDraft();
+    resetFormToBlank();
+    showToast('Checklist terkirim! Cek di menu "Lihat Laporan".', 'success', 3400);
+  })
+  .catch(err => {
+    console.error(err);
+    btnOkConfirm.disabled = false;
+    btnOkConfirm.textContent = originalText;
+    showToast('Tidak bisa terhubung ke server.', 'warn', 3200);
+  });
+});
+
+function initViewMode(id) {
+  formContainer.classList.add('hidden');
+  viewContainer.classList.remove('hidden');
+  pageTitle.textContent = 'Detail Checklist';
+  pageSubtitle.textContent = 'Mode baca-saja';
+  btnBack.style.display = 'none';
+
+  const user = getSession();
+  if (user && user.nama) {
+    userName.textContent   = user.nama;
+    userAvatar.textContent = user.nama.charAt(0).toUpperCase();
+  } else {
+    userName.textContent = 'Tamu';
+    userAvatar.textContent = '?';
+  }
+
+  viewDocContainer.innerHTML = '<em>Memuat checklist...</em>';
+
+  fetch(API_URL + '?action=checklistDetail&id=' + encodeURIComponent(id))
+    .then(res => res.json())
+    .then(resp => {
+      if (!resp.success || !resp.laporan) {
+        viewDocContainer.innerHTML = '<span style="color:var(--red);">Gagal memuat checklist: ' +
+          escapeHtml(resp.message || 'tidak ditemukan') + '</span>';
+        return;
+      }
+      const d = resp.laporan;
+      const data = {
+        tanggal: d.tanggal, gerbang: d.gerbang, shift: d.shift, nama: d.nama,
+        items: d.items || [],
+        namaShift: d.namaShift || { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' }
+      };
+      window.__viewData = data;
+      renderDocTo(viewDocContainer, data);
+    })
+    .catch(err => {
+      console.error(err);
+      viewDocContainer.innerHTML = '<span style="color:var(--red);">Tidak bisa terhubung ke server.</span>';
+    });
+}
+btnViewBack.addEventListener('click', () => { window.location.href = 'index.html'; });
+btnViewPrint.addEventListener('click', () => {
+  if (!window.__viewData) { showToast('Checklist belum siap dicetak.', 'warn'); return; }
+  const d = window.__viewData;
+  const safe = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+  const filename = `Checklist-${safe(d.gerbang)}-${safe(d.tanggal)}-3Shift`;
+  const oldTitle = document.title;
+  document.title = filename;
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { document.title = oldTitle; }, 800);
+  }, 150);
+});
+
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+  const viewId = params.get('view');
+  if (viewId) initViewMode(viewId);
+  else initFormMode();
+})();
 </script>
 </body>
 </html>
