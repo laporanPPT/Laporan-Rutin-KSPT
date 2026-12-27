@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>Checklist Pengendalian — Laporan Rutin KSPT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   📘 PANDUAN EDIT CEPAT (checklist.html)
+   ------------------------------------------------------------
+   • URL Apps Script    → const API_URL
+   • URL Logo           → const LOGO_URL
+   • Key draft          → const DRAFT_KEY
+   • Password admin     → const ADMIN_PASSWORD (default: 123456)
+   • Kategori default   → const DEFAULT_CATEGORIES
+   • Maks foto/kategori → tidak dibatasi
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  font-family: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
+  color: #1f2937;
+  background-color: #fbf6e9;
+  background-image:
+    repeating-linear-gradient(transparent 0px, transparent 31px, rgba(120,150,190,0.18) 31px, rgba(120,150,190,0.18) 32px),
+    radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
+  background-size: 100% 32px, 7px 7px;
+  background-position: 0 0, 0 0;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+input, textarea, select { user-select: text; -webkit-user-select: text; font-family: inherit; }
+
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --ink-faint: #9ca3af;
+  --paper: #fbf6e9;
+  --paper-card: #fffdf5;
+  --yellow: #ffd93d;
+  --yellow-soft: #ffeaa0;
+  --orange: #ff8a4c;
+  --red: #e63946;
+  --green: #2a9d8f;
+  --blue: #2563eb;
+  --blue-soft: #93c5fd;
+}
+
+.hidden { display: none !important; }
+
+/* === Topbar === */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 22px;
+  background: rgba(251,246,233,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 2.5px solid var(--ink);
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back-btn {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 50% 45% 55% 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer; color: var(--ink);
+  transition: all 0.15s ease;
+}
+.back-btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); background: var(--yellow); }
+.back-btn svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2.5; }
+.topbar-title {
+  font-family: 'Caveat', cursive;
+  font-size: 24px; font-weight: 700; color: var(--ink);
+  line-height: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.topbar-title small {
+  display: block; font-family: 'Patrick Hand', cursive;
+  font-size: 12px; font-weight: 400; color: var(--ink-soft); margin-top: 2px;
+}
+.user-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 12px 4px 4px;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 999px; box-shadow: 2px 2px 0 var(--ink);
+}
+.user-avatar {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  background: var(--orange); border: 2px solid var(--ink); border-radius: 50%;
+  font-family: 'Caveat', cursive; font-size: 18px; font-weight: 700; color: var(--ink);
+}
+.user-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+
+/* === Layout === */
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 18px 64px; }
+.page-head { margin-bottom: 22px; }
+.page-head h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 40px; font-weight: 700; color: var(--ink);
+  line-height: 1.05; margin-bottom: 4px;
+}
+.page-head p { font-size: 17px; color: var(--ink-soft); font-style: italic; }
+
+/* === Card === */
+.card {
+  background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px 6px 20px 6px / 6px 20px 6px 18px;
+  box-shadow: 4px 5px 0 rgba(31,41,55,0.9);
+  padding: 22px 20px; margin-bottom: 22px; position: relative;
+}
+.card-title {
+  font-family: 'Caveat', cursive;
+  font-size: 26px; font-weight: 700; color: var(--ink);
+  margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+}
+.card-title .num {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50% 45% 55% 50%;
+  font-size: 20px; box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-4deg);
+}
+
+/* === Form fields === */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { position: relative; margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-family: 'Caveat', cursive;
+  font-size: 19px; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px;
+  transform: rotate(-0.8deg); transform-origin: left;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%; padding: 10px 14px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 17px; color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px 24px 12px 24px / 24px 12px 24px 12px;
+  outline: none; transition: all 0.15s ease;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--blue); background: #fff;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+.field input[readonly] { background: #fff6d8; color: var(--ink-soft); font-style: italic; }
+.field textarea { min-height: 60px; resize: vertical; line-height: 1.4; }
+
+/* === Tombol aksi cepat Baik / Rusak === */
+.quick-actions {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 14px;
+}
+.quick-actions-label {
+  font-family: 'Caveat', cursive;
+  font-size: 19px; font-weight: 700; color: var(--ink);
+  margin-right: 6px;
+}
+.btn-quick {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  font-family: 'Caveat', cursive;
+  font-size: 19px; font-weight: 700;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 40px 14px 40px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer; transition: all 0.15s ease;
+  background: var(--paper-card); color: var(--ink);
+}
+.btn-quick:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
+.btn-quick.baik { background: var(--yellow-soft); }
+.btn-quick.rusak { background: #fff5f0; border-color: var(--red); color: var(--red); }
+.btn-quick.baik.active { background: var(--green); color: #fff; border-color: var(--ink); }
+.btn-quick.rusak.active { background: var(--red); color: #fff; }
+
+/* === Kategori & Item === */
+.kategori-block {
+  margin-bottom: 20px;
+  background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.kategori-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--yellow-soft);
+  border-bottom: 2px dashed var(--ink-soft);
+}
+.kategori-title {
+  font-family: 'Caveat', cursive;
+  font-size: 22px; font-weight: 700; color: var(--ink);
+}
+.kategori-actions { display: flex; gap: 6px; }
+.icon-btn {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 50% 45% 55% 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+.icon-btn:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); background: var(--yellow); }
+.icon-btn.danger { border-color: var(--red); color: var(--red); }
+.icon-btn.danger:hover { background: var(--red); color: #fff; }
+.icon-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.5; }
+
+.kategori-body {
+  padding: 10px;
+}
+.item-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px 20px 10px 20px;
+  margin-bottom: 8px;
+  transition: all 0.15s ease;
+}
+.item-row:last-child { margin-bottom: 0; }
+.item-row:hover { transform: translate(-1px,-1px); box-shadow: 2px 2px 0 rgba(31,41,55,0.4); }
+.item-num {
+  font-family: 'Caveat', cursive;
+  font-size: 18px; font-weight: 700; color: var(--ink-soft);
+  text-align: center;
+}
+.item-name {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 16px; color: var(--ink);
+  line-height: 1.3;
+}
+.item-row .icon-btn { width: 30px; height: 30px; }
+.item-row .icon-btn svg { width: 14px; height: 14px; }
+
+/* Item checklist status per shift */
+.checklist-status {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+.shift-box {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px;
+}
+.shift-box-title {
+  font-family: 'Caveat', cursive;
+  font-size: 17px; font-weight: 700; color: var(--ink);
+  text-align: center;
+  margin-bottom: 6px;
+  border-bottom: 1.5px dashed var(--ink-soft);
+  padding-bottom: 4px;
+}
+.shift-opt {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 15px; color: var(--ink);
+  cursor: pointer;
+  padding: 4px 2px;
+  border-radius: 6px;
+  transition: background 0.1s ease;
+}
+.shift-opt:hover { background: var(--yellow-soft); }
+.shift-opt input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.shift-opt.rusak input[type="checkbox"] { accent-color: var(--red); }
+
+/* Keterangan per kategori per shift */
+.keterangan-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.keterangan-cell {
+  display: flex; flex-direction: column; gap: 3px;
+}
+.keterangan-cell label {
+  font-family: 'Caveat', cursive;
+  font-size: 15px; font-weight: 600; color: var(--ink-soft);
+}
+.keterangan-cell textarea {
+  width: 100%;
+  padding: 6px 8px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 14px; color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 8px 16px 8px 16px;
+  outline: none; resize: vertical;
+  min-height: 44px;
+}
+.keterangan-cell textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* === Action bar === */
+.action-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.btn-primary, .btn-secondary {
+  flex: 1 1 200px; min-height: 54px; padding: 12px 20px;
+  font-family: 'Caveat', cursive;
+  font-size: 24px; font-weight: 700; cursor: pointer;
+  border: 2.5px solid var(--ink); transition: all 0.15s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-primary {
+  color: var(--ink); background: var(--yellow);
+  border-radius: 250px 18px 240px 18px / 18px 240px 18px 250px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.btn-primary:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn-primary:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+.btn-secondary {
+  color: var(--ink); background: var(--paper);
+  border-radius: 18px 240px 18px 250px / 250px 18px 240px 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.btn-secondary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); background: var(--blue-soft); }
+.btn-secondary svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; }
+
+#btnReset {
+  flex: 0 0 auto; font-size: 20px;
+  background: #fff5f0; border-color: var(--red); color: var(--red);
+  padding: 12px 18px;
+}
+#btnReset:hover { background: var(--red); color: #fff; }
+
+/* === Confirm dialog === */
+.confirm-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(31,41,55,0.55); backdrop-filter: blur(6px); padding: 20px;
+}
+.confirm-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.confirm-card {
+  width: 100%; max-width: 420px;
+  background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 5px 6px 0 var(--ink);
+  padding: 30px 26px 22px;
+  text-align: center; transform: rotate(-1deg);
+  animation: confirmPop 0.45s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes confirmPop {
+  0% { opacity: 0; transform: scale(0.7) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-1deg); }
+}
+.confirm-icon {
+  width: 72px; height: 72px; margin: 0 auto 14px;
+  display: grid; place-items: center;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 50% 46% 54% 50% / 50% 52% 48% 50%;
+  box-shadow: 4px 4px 0 var(--ink); transform: rotate(-4deg);
+}
+.confirm-icon svg { width: 36px; height: 36px; stroke: var(--ink); stroke-width: 2.8; }
+.confirm-title {
+  font-family: 'Caveat', cursive;
+  font-size: 28px; font-weight: 700; color: var(--ink);
+  margin-bottom: 6px; line-height: 1.1;
+}
+.confirm-msg { font-size: 16px; color: var(--ink-soft); margin-bottom: 18px; }
+.confirm-summary {
+  text-align: left; background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 14px; padding: 12px 14px;
+  margin-bottom: 18px; font-size: 16px;
+}
+.confirm-summary div {
+  display: flex; justify-content: space-between;
+  padding: 4px 0; border-bottom: 1px dashed rgba(31,41,55,0.15);
+}
+.confirm-summary div:last-child { border-bottom: none; }
+.confirm-summary b { font-family: 'Caveat', cursive; font-size: 19px; font-weight: 700; }
+.confirm-actions { display: flex; gap: 12px; }
+.confirm-btn {
+  flex: 1; min-height: 48px; padding: 10px 16px;
+  font-family: 'Caveat', cursive;
+  font-size: 21px; font-weight: 700; cursor: pointer;
+  border: 2.5px solid var(--ink); transition: all 0.15s ease;
+}
+.confirm-btn.cancel {
+  color: var(--ink); background: var(--paper);
+  border-radius: 14px 40px 14px 40px / 40px 14px 40px 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.confirm-btn.cancel:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+.confirm-btn.ok {
+  color: #fff; background: var(--green);
+  border-radius: 40px 14px 40px 14px / 14px 40px 14px 40px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.confirm-btn.ok:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+.confirm-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* === Toast === */
+.toast-wrap {
+  position: fixed; top: 18px; right: 18px; z-index: 100;
+  display: flex; flex-direction: column; gap: 12px; pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  min-width: 230px; max-width: 320px;
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Patrick Hand', cursive; font-size: 17px;
+  color: var(--ink); background: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 60px 12px 50px / 60px 12px 50px 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-1deg);
+  animation: toastIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.toast.out { animation: toastOut 0.3s ease forwards; }
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateX(120%) rotate(6deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(-1deg); }
+}
+@keyframes toastOut {
+  0% { opacity: 1; transform: translateX(0) rotate(-1deg); }
+  100% { opacity: 0; transform: translateX(120%) rotate(6deg); }
+}
+.toast-icon {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 50%; flex-shrink: 0; border: 2px solid var(--ink);
+}
+.toast-icon svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 3; }
+.toast.success .toast-icon { background: var(--yellow); }
+.toast.info .toast-icon { background: var(--blue-soft); }
+.toast.warn .toast-icon { background: var(--orange); }
+
+/* === Preview overlay === */
+.preview-overlay {
+  position: fixed; inset: 0; z-index: 90;
+  display: none; align-items: flex-start; justify-content: center;
+  background: rgba(31,41,55,0.7);
+  backdrop-filter: blur(4px);
+  overflow-y: auto; padding: 24px 12px;
+}
+.preview-overlay.show { display: flex; }
+.preview-wrap { width: 100%; max-width: 1100px; }
+.preview-toolbar {
+  display: flex; gap: 10px; justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.preview-toolbar button {
+  padding: 10px 18px;
+  font-family: 'Caveat', cursive;
+  font-size: 20px; font-weight: 700;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 40px 14px 40px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer; background: var(--yellow); color: var(--ink);
+  transition: all 0.15s ease;
+}
+.preview-toolbar button.close { background: var(--paper-card); }
+.preview-toolbar button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+
+/* === Dokumen Checklist === */
+.doc {
+  background: #fff; color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px; line-height: 1.3;
+  padding: 14px 16px;
+  border: 1px solid #999;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+.doc-header {
+  display: grid; grid-template-columns: 120px 1fr 150px;
+  align-items: center; gap: 8px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 8px; margin-bottom: 8px;
+}
+.doc-logo {
+  display: flex; flex-direction: column; align-items: center;
+}
+.doc-logo img { width: 80px; max-height: 44px; object-fit: contain; background: transparent; }
+.doc-title { text-align: center; }
+.doc-title .t1 { font-size: 12px; letter-spacing: 0.5px; font-weight: 800; }
+.doc-title .t2 { font-size: 12px; font-weight: 800; margin-top: 2px; }
+.doc-title .t3 { font-size: 11px; font-weight: 700; margin-top: 2px; }
+.doc-meta { font-size: 9px; }
+.doc-meta table { width: 100%; border-collapse: collapse; }
+.doc-meta td { padding: 1px 2px; vertical-align: top; }
+
+.doc-info-bar {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px; align-items: center;
+  border: 1px solid #000;
+  padding: 4px 8px; margin-bottom: 6px;
+  font-size: 10px;
+  background: #fff;
+}
+.doc-info-bar > div { min-width: 0; overflow-wrap: anywhere; }
+.doc-info-bar > div:nth-child(1) { text-align: left; }
+.doc-info-bar > div:nth-child(2) { text-align: center; }
+.doc-info-bar > div:nth-child(3) { text-align: right; }
+.doc-info-bar strong { font-weight: 700; }
+
+/* Tabel Checklist (3 shift) */
+.doc-table {
+  width: 100%; border-collapse: collapse; font-size: 9px;
+  margin-bottom: 8px;
+}
+.doc-table th, .doc-table td {
+  border: 1px solid #000; padding: 3px 4px;
+  vertical-align: middle;
+}
+.doc-table th {
+  background: #d9d9d9; text-align: center; font-weight: 700;
+}
+.doc-table td.no { width: 28px; text-align: center; }
+.doc-table td.nama { width: 30%; }
+.doc-table td.status { width: 22%; text-align: center; }
+.doc-table td.ket { width: 22%; font-size: 8px; }
+.doc-kategori-row td {
+  background: #efefef; font-weight: 700;
+  font-size: 10px; letter-spacing: 0.5px;
+}
+.doc-check { font-weight: 700; }
+.doc-check.ok { color: #1f2937; }
+.doc-check.bad { color: #c0392b; }
+
+.doc-sign {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px; margin-top: 10px; font-size: 10px;
+}
+.doc-sign .sig-cell {
+  border: 1px solid #000;
+  padding: 6px 6px 4px; text-align: center;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 100px;
+}
+.doc-sign .sig-role { font-weight: 700; }
+.doc-sign .sig-space { flex: 1; display: flex; align-items: center; justify-content: center; }
+.doc-sign .sig-space img { max-height: 38px; max-width: 110px; object-fit: contain; }
+.doc-sign .sig-name { font-weight: 700; text-decoration: underline; margin-bottom: 2px; }
+
+.doc-footer {
+  display: flex; justify-content: space-between;
+  font-size: 9px; margin-top: 6px; padding-top: 4px;
+  border-top: 1px solid #000;
+}
+
+/* === Mobile === */
+@media (max-width: 640px) {
+  .container { padding: 18px 12px 56px; }
+  .topbar { padding: 10px 14px; }
+  .topbar-title { font-size: 20px; }
+  .user-name { display: none; }
+  .user-chip { padding: 3px; }
+  .page-head h1 { font-size: 32px; }
+  .card { padding: 18px 14px; }
+  .card-title { font-size: 23px; }
+
+  /* Info Umum 2 kolom berdampingan di HP */
+  .grid-2 { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-2 .field { margin-bottom: 10px; }
+  .grid-2 .field label { font-size: 16px; margin-bottom: 2px; }
+  .grid-2 .field input,
+  .grid-2 .field select { font-size: 14px; padding: 8px 10px; }
+
+  .checklist-status { grid-template-columns: 1fr; gap: 6px; }
+  .keterangan-row { grid-template-columns: 1fr; }
+  .item-row { grid-template-columns: 24px 1fr auto; gap: 6px; padding: 6px 8px; }
+  .item-row .icon-btn { width: 28px; height: 28px; }
+
+  .quick-actions { padding: 8px; gap: 6px; }
+  .btn-quick { font-size: 16px; padding: 6px 12px; }
+  .quick-actions-label { font-size: 16px; }
+
+  .toast-wrap { top: 10px; right: 10px; left: 10px; }
+  .toast { min-width: 0; max-width: none; font-size: 16px; }
+
+  .doc { padding: 10px 8px; font-size: 8.5px; }
+  .doc-header { grid-template-columns: 70px 1fr 100px; gap: 4px; }
+  .doc-logo img { width: 56px; max-height: 30px; }
+  .doc-title .t1 { font-size: 9px; }
+  .doc-title .t2 { font-size: 9px; }
+  .doc-title .t3 { font-size: 8px; }
+  .doc-meta { font-size: 7px; }
+  .doc-info-bar { font-size: 7.5px; gap: 4px; padding: 3px 4px; }
+  .doc-table { font-size: 7.5px; }
+  .doc-table td.ket { font-size: 7px; }
+  .doc-sign { font-size: 8px; }
+  .doc-sign .sig-cell { min-height: 76px; padding: 4px; }
+  .doc-sign .sig-space img { max-height: 28px; max-width: 80px; }
+}
+
+/* Print */
+@media print {
+  body { background: #fff !important; }
+  .topbar, .container, .preview-toolbar, .confirm-overlay, .toast-wrap { display: none !important; }
+  .preview-overlay {
+    position: static !important; display: block !important;
+    background: #fff !important; padding: 0 !important;
+    overflow: visible !important; backdrop-filter: none !important;
+  }
+  .preview-wrap { max-width: none; }
+  .doc { border: none; box-shadow: none; padding: 0; font-size: 9.5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" id="btnBack" title="Kembali ke menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <div class="topbar-title">
+      <span id="pageTitle">Checklist KSPT</span>
+      <small id="pageSubtitle">Form Laporan Rutin</small>
+    </div>
+  </div>
+  <div class="user-chip">
+    <div class="user-avatar" id="userAvatar">?</div>
+    <div class="user-name" id="userName">—</div>
+  </div>
+</header>
+
+<!-- MODE FORM -->
+<div class="container" id="formContainer">
+  <div class="page-head">
+    <h1>Tulis Checklist KSPT</h1>
+    <p>Isi kondisi peralatan, perlengkapan kerja, dan sarana.</p>
+  </div>
+
+  <!-- A. INFORMASI UMUM -->
+  <div class="card">
+    <div class="card-title"><span class="num">A</span> Informasi Umum</div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="tanggal">Tanggal</label>
+        <input type="date" id="tanggal" />
+      </div>
+      <div class="field">
+        <label for="gerbang">Gerbang</label>
+        <select id="gerbang">
+          <option value="">— Memuat gerbang... —</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="shift">Shift</label>
+        <select id="shift">
+          <option value="Shift 1">Shift 1</option>
+          <option value="Shift 2">Shift 2</option>
+          <option value="Shift 3">Shift 3</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="nama">Nama</label>
+        <input type="text" id="nama" readonly />
+      </div>
+    </div>
+  </div>
+
+  <!-- B. ITEM CHECKLIST -->
+  <div class="card">
+    <div class="card-title"><span class="num">B</span> Item Checklist</div>
+
+    <div class="quick-actions">
+      <span class="quick-actions-label">Set semua shift:</span>
+      <button type="button" class="btn-quick baik" id="btnAllBaik">✓ Semua Baik</button>
+      <button type="button" class="btn-quick rusak" id="btnAllRusak">✗ Semua Rusak</button>
+      <button type="button" class="btn-quick" id="btnKosongkan">↺ Kosongkan</button>
+    </div>
+
+    <div id="kategoriList"></div>
+
+    <div class="action-bar" style="margin-top:14px;">
+      <button type="button" class="btn-secondary" id="btnTambahKategori" style="font-size:20px; min-height:46px;">
+        ➕ Tambah Kategori
+      </button>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="action-bar">
+    <button type="button" class="btn-secondary" id="btnPreview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      Lihat Hasil
+    </button>
+    <button type="button" class="btn-secondary" id="btnReset" title="Kosongkan form & hapus draft">
+      🗑 Reset
+    </button>
+    <button type="button" class="btn-primary" id="btnSubmit">
+      Simpan &amp; Kirim ✎
+    </button>
+  </div>
+</div>
+
+<!-- MODE VIEW -->
+<div class="container hidden" id="viewContainer">
+  <div class="page-head">
+    <h1>Detail Checklist</h1>
+    <p>Mode baca-saja. Bisa dicetak / disimpan PDF.</p>
+  </div>
+  <div class="card">
+    <div id="viewDocContainer"></div>
+  </div>
+  <div class="action-bar">
+    <button type="button" class="btn-secondary" id="btnViewBack">← Kembali</button>
+    <button type="button" class="btn-primary" id="btnViewPrint">🖨 Cetak / PDF</button>
+  </div>
+</div>
+
+<!-- KONFIRMASI -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-card">
+    <div class="confirm-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </div>
+    <div class="confirm-title">Cek dulu sebelum kirim!</div>
+    <div class="confirm-msg">Pastikan data berikut sudah benar:</div>
+    <div class="confirm-summary" id="confirmSummary"></div>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-btn cancel" id="btnCancelConfirm">Batal</button>
+      <button type="button" class="confirm-btn ok" id="btnOkConfirm">Ya, Kirim</button>
+    </div>
+  </div>
+</div>
+
+<!-- DIALOG ADMIN (password untuk tambah/edit/hapus kategori & item) -->
+<div class="confirm-overlay" id="adminOverlay">
+  <div class="confirm-card">
+    <div class="confirm-icon" style="background:var(--blue-soft);">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <div class="confirm-title">Mode Admin</div>
+    <div class="confirm-msg">Masukkan password untuk mengubah kategori/item.</div>
+    <div class="field">
+      <input type="password" id="adminPassword" placeholder="Password admin" />
+    </div>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-btn cancel" id="btnAdminCancel">Batal</button>
+      <button type="button" class="confirm-btn ok" id="btnAdminOk">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- PREVIEW CETAK -->
+<div class="preview-overlay" id="previewOverlay">
+  <div class="preview-wrap">
+    <div class="preview-toolbar">
+      <button type="button" class="close" id="btnClosePreview">Tutup</button>
+      <button type="button" id="btnPrint">🖨 Cetak / PDF</button>
+    </div>
+    <div class="doc" id="docPreview"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ============================================================================
+   ⚠️  PANDUAN CEPAT SEBELUM MENGUBAH KODE  ⚠️
+   ============================================================================
+
+   1. URL APPS SCRIPT → const API_URL
+   2. URL LOGO        → const LOGO_URL
+   3. KEY DRAFT       → const DRAFT_KEY
+   4. PASSWORD ADMIN  → const ADMIN_PASSWORD
+   5. KATEGORI DEFAULT → const DEFAULT_CATEGORIES
+   6. KIRIM LAPORAN   → btnOkConfirm → POST action=saveChecklist
+   7. MODE VIEW       → checklist.html?view=ID → initViewMode(id)
+
+   ============================================================================ */
+
+/* KONFIGURASI */
+const API_URL        = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
+const DRAFT_KEY      = 'kspt_checklist_draft_v1';
+const CATS_KEY       = 'kspt_checklist_categories_v1';
+const ADMIN_PASSWORD = '123456';
+const LOGO_URL       = 'https://raw.githubusercontent.com/laporanPPT/Laporan-Rutin-KSPT/main/Margautama-Nusantara-MMN-MAN_085213%20(1).png';
+
+/* KATEGORI DEFAULT — bisa diubah lewat mode admin */
+const DEFAULT_CATEGORIES = [
+  {
+    id: 'ktg-1',
+    nama: 'PERALATAN TOL',
+    items: [
+      'Lane Computer System (LTCS)',
+      'Printer Toll Computer (TLC)',
+      'Monitor TLC',
+      'Keyboard TLC',
+      'Reader (Card Dinas & E-Payment)',
+      'Kamera DOM',
+      'Kamera Capture',
+      'Counter Loop Coil',
+      'Overhead Traffic Light (OTL/LLA)',
+      'Unit TFI (TV,LLB)',
+      'Plaza Computer System (PCS)',
+      'Real Time Monitoring Camera System (RTM)',
+      'Uninterruptible Power Suplay (UPS)',
+      'Optik Beam Sensor (OBS)/ LZR',
+      'Gate Barrier',
+      'Panic Button (Tombol Bantuan)',
+      'Printer Pelaporan',
+      'Mouse PCS/RTM',
+      'Keyboard PCS/RTM',
+      'Monitor Camera Golongan',
+      'Monitor Touchscreen Golongan'
+    ]
+  },
+  {
+    id: 'ktg-2',
+    nama: 'PERLENGKAPAN KERJA',
+    items: [
+      'Kartu Back Up',
+      'Mobile Reader',
+      'HT Motorolla',
+      'Mantel',
+      'Sepatu booth',
+      'HT Point To Point',
+      'Payung'
+    ]
+  },
+  {
+    id: 'ktg-3',
+    nama: 'SARANA DAN PRASARANA',
+    items: [
+      'Kursi Longbooth/Ruangan KSPT',
+      'Kusi Pul-Tol',
+      'Tempat Sampah Dalam Ruangan',
+      'Tempat Sampah Luar Ruangan',
+      'Lampu Emergency',
+      'GTO',
+      'Gardu Hybrid',
+      'AC Gardu',
+      'AC Longbooth & Ruangan Pul-Tol',
+      'Lampu Penerangan Ruangan',
+      'Lampu Penerangan Gerbang',
+      'Mantel Peralatan GTO',
+      'Mantel Peralatan TFI',
+      'Dispenser',
+      'Meja Gardu',
+      'Meja Longbooth/Ruangan',
+      'Webbing Sling'
+    ]
+  }
+];
+
+/* ELEMENTS */
+const btnBack          = document.getElementById('btnBack');
+const pageTitle        = document.getElementById('pageTitle');
+const pageSubtitle     = document.getElementById('pageSubtitle');
+const userAvatar       = document.getElementById('userAvatar');
+const userName         = document.getElementById('userName');
+const formContainer    = document.getElementById('formContainer');
+const viewContainer    = document.getElementById('viewContainer');
+const viewDocContainer = document.getElementById('viewDocContainer');
+const btnViewBack      = document.getElementById('btnViewBack');
+const btnViewPrint     = document.getElementById('btnViewPrint');
+const tanggalInput     = document.getElementById('tanggal');
+const gerbangSelect    = document.getElementById('gerbang');
+const shiftSelect      = document.getElementById('shift');
+const namaInput        = document.getElementById('nama');
+const kategoriList     = document.getElementById('kategoriList');
+const btnAllBaik       = document.getElementById('btnAllBaik');
+const btnAllRusak      = document.getElementById('btnAllRusak');
+const btnKosongkan     = document.getElementById('btnKosongkan');
+const btnTambahKategori= document.getElementById('btnTambahKategori');
+const btnPreview       = document.getElementById('btnPreview');
+const btnReset         = document.getElementById('btnReset');
+const btnSubmit        = document.getElementById('btnSubmit');
+const confirmOverlay   = document.getElementById('confirmOverlay');
+const confirmSummary   = document.getElementById('confirmSummary');
+const btnCancelConfirm = document.getElementById('btnCancelConfirm');
+const btnOkConfirm     = document.getElementById('btnOkConfirm');
+const adminOverlay     = document.getElementById('adminOverlay');
+const adminPassword    = document.getElementById('adminPassword');
+const btnAdminCancel   = document.getElementById('btnAdminCancel');
+const btnAdminOk       = document.getElementById('btnAdminOk');
+const previewOverlay   = document.getElementById('previewOverlay');
+const docPreview       = document.getElementById('docPreview');
+const btnClosePreview  = document.getElementById('btnClosePreview');
+const btnPrint         = document.getElementById('btnPrint');
+const toastWrap        = document.getElementById('toastWrap');
+
+/* State */
+let categories = [];
+let isAdmin = false;
+let pendingAdminAction = null;  /* callback yang dijalankan setelah login admin */
+
+/* ============================================================
+   SESSION
+   ============================================================ */
+function getSession() {
+  try {
+    const raw = sessionStorage.getItem('kspt_user');
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+/* ============================================================
+   WAKTU GMT+8 & SHIFT
+   ============================================================ */
+function nowGMT8() {
+  const now = new Date();
+  const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+  return new Date(utcMs + 8 * 3600000);
+}
+function getTodayGMT8() {
+  const d = nowGMT8();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+function autoShift(dateObj) {
+  const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
+  if (mins >= 390 && mins < 870)  return 'Shift 1';
+  if (mins >= 870 && mins < 1350) return 'Shift 2';
+  return 'Shift 3';
+}
+const HARI_ID  = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni',
+                  'Juli','Agustus','September','Oktober','November','Desember'];
+function formatTanggalID(iso) {
+  if (!iso) return '-';
+  let y, m, d;
+  let s = String(iso).trim();
+  if (s.indexOf('T') > 0) {
+    try {
+      const dt = new Date(s);
+      if (!isNaN(dt.getTime())) {
+        const utc = dt.getTime() + dt.getTimezoneOffset() * 60000;
+        const g8 = new Date(utc + 8 * 3600000);
+        y = g8.getFullYear(); m = g8.getMonth() + 1; d = g8.getDate();
+      } else {
+        [y, m, d] = s.split('T')[0].split('-').map(Number);
+      }
+    } catch {
+      [y, m, d] = s.split('T')[0].split('-').map(Number);
+    }
+  } else {
+    [y, m, d] = s.split('-').map(Number);
+  }
+  if (!y || !m || !d) return s;
+  const dObj = new Date(Date.UTC(y, m - 1, d));
+  return `${HARI_ID[dObj.getUTCDay()]}, ${String(d).padStart(2,'0')}-${BULAN_ID[m-1]}-${y}`;
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(message, type = 'success', duration = 2600) {
+  const icons = {
+    success: '<polyline points="20 6 9 17 4 12"/>',
+    info:    '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    warn:    '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+  };
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.innerHTML = `
+    <div class="toast-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${icons[type] || icons.success}</svg>
+    </div>
+    <span>${message}</span>
+  `;
+  toastWrap.appendChild(toast);
+  toast.style.transform = `rotate(${(Math.random() * 2 - 1).toFixed(2)}deg)`;
+  setTimeout(() => {
+    toast.classList.add('out');
+    toast.addEventListener('animationend', () => toast.remove(), { once: true });
+  }, duration);
+}
+
+/* Escape */
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
+
+/* ============================================================
+   KATEGORI & ITEM — load/save ke localStorage
+   ============================================================ */
+function loadCategories() {
+  try {
+    const raw = localStorage.getItem(CATS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) {
+        categories = parsed;
+        return;
+      }
+    }
+  } catch { /* ignore */ }
+  categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+}
+function saveCategories() {
+  try {
+    localStorage.setItem(CATS_KEY, JSON.stringify(categories));
+  } catch (err) { console.error(err); }
+}
+function genId(prefix) {
+  return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2,6);
+}
+
+/* ============================================================
+   GERBANG
+   ============================================================ */
+async function loadGerbang() {
+  try {
+    const res = await fetch(API_URL + '?action=gerbang');
+    const data = await res.json();
+    if (data.success && Array.isArray(data.gerbang) && data.gerbang.length) {
+      populateGerbang(data.gerbang);
+    } else {
+      gerbangSelect.innerHTML = '<option value="">— Gagal muat gerbang —</option>';
+    }
+  } catch (err) {
+    console.error(err);
+    gerbangSelect.innerHTML = '<option value="">— Gagal muat gerbang —</option>';
+  }
+}
+function populateGerbang(list) {
+  const saved = gerbangSelect.value;
+  gerbangSelect.innerHTML = '<option value="">— Pilih gerbang —</option>';
+  list.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g; opt.textContent = g;
+    gerbangSelect.appendChild(opt);
+  });
+  if (saved && list.includes(saved)) gerbangSelect.value = saved;
+}
+
+/* ============================================================
+   RENDER KATEGORI & ITEM (dengan checkbox 3 shift)
+   Data struktur yang disimpan di DOM:
+   - Setiap item: id item, nama
+   - Checkbox: data-jenis="baik" | "rusak", data-shift="Shift 1" dst, data-kategori, data-item
+   - Keterangan: textarea data-kategori, data-shift
+   ============================================================ */
+function renderKategori() {
+  kategoriList.innerHTML = '';
+
+  categories.forEach((kat, kIdx) => {
+    const block = document.createElement('div');
+    block.className = 'kategori-block';
+    block.dataset.kategori = kat.id;
+
+    // Header
+    const head = document.createElement('div');
+    head.className = 'kategori-head';
+    head.innerHTML = `
+      <div class="kategori-title">${escapeHtml(kat.nama)}</div>
+      <div class="kategori-actions">
+        <button type="button" class="icon-btn" data-action="edit-kat" title="Edit kategori">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn danger" data-action="hapus-kat" title="Hapus kategori">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6M14 11v6"/>
+          </svg>
+        </button>
+      </div>
+    `;
+    block.appendChild(head);
+
+    // Body
+    const body = document.createElement('div');
+    body.className = 'kategori-body';
+
+    // Item list
+    kat.items.forEach((itemName, iIdx) => {
+      const itemRow = document.createElement('div');
+      itemRow.className = 'item-row';
+      itemRow.dataset.itemIdx = iIdx;
+      itemRow.innerHTML = `
+        <div class="item-num">${iIdx + 1}</div>
+        <div class="item-name">${escapeHtml(itemName)}</div>
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="icon-btn" data-action="edit-item" title="Edit item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn danger" data-action="hapus-item" title="Hapus item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6M14 11v6"/>
+            </svg>
+          </button>
+        </div>
+      `;
+      // Checkbox status per shift (3 shift)
+      const status = document.createElement('div');
+      status.className = 'checklist-status';
+      ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
+        const box = document.createElement('div');
+        box.className = 'shift-box';
+        box.innerHTML = `
+          <div class="shift-box-title">${sh}</div>
+          <label class="shift-opt">
+            <input type="checkbox" data-jenis="baik" data-shift="${sh}" data-kat="${kat.id}" data-item="${iIdx}">
+            Baik
+          </label>
+          <label class="shift-opt rusak">
+            <input type="checkbox" data-jenis="rusak" data-shift="${sh}" data-kat="${kat.id}" data-item="${iIdx}">
+            Rusak
+          </label>
+        `;
+        status.appendChild(box);
+      });
+      itemRow.appendChild(status);
+      body.appendChild(itemRow);
+    });
+
+    // Tombol tambah item
+    const tambahItemBtn = document.createElement('button');
+    tambahItemBtn.type = 'button';
+    tambahItemBtn.className = 'btn-quick';
+    tambahItemBtn.style.marginTop = '6px';
+    tambahItemBtn.dataset.action = 'tambah-item';
+    tambahItemBtn.innerHTML = '➕ Tambah Item';
+    body.appendChild(tambahItemBtn);
+
+    // Keterangan per shift
+    const ket = document.createElement('div');
+    ket.className = 'keterangan-row';
+    ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
+      const cell = document.createElement('div');
+      cell.className = 'keterangan-cell';
+      cell.innerHTML = `
+        <label>Ket. ${sh}</label>
+        <textarea data-ket="1" data-kat="${kat.id}" data-shift="${sh}" placeholder="Keterangan ${sh}..."></textarea>
+      `;
+      ket.appendChild(cell);
+    });
+    body.appendChild(ket);
+
+    block.appendChild(body);
+    kategoriList.appendChild(block);
+  });
+
+  // Reapply draft kalau ada
+  applyDraftToDOM();
+}
+
+/* ============================================================
+   HANDLER KLIK DI KATEGORI LIST
+   - edit kategori / hapus kategori
+   - edit item / hapus item / tambah item
+   ============================================================ */
+kategoriList.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+
+  const action = btn.dataset.action;
+  if (!action) return;
+
+  const block = btn.closest('.kategori-block');
+  if (!block) return;
+  const katId = block.dataset.kategori;
+  const kat = categories.find(k => k.id === katId);
+  if (!kat) return;
+
+  if (action === 'tambah-item') {
+    requireAdmin(() => {
+      const nama = prompt('Nama item baru:');
+      if (!nama || !nama.trim()) return;
+      kat.items.push(nama.trim());
+      saveCategories();
+      renderKategori();
+      showToast('Item ditambahkan.', 'success');
+    });
+    return;
+  }
+  if (action === 'edit-kat') {
+    requireAdmin(() => {
+      const baru = prompt('Nama kategori baru:', kat.nama);
+      if (!baru || !baru.trim()) return;
+      kat.nama = baru.trim();
+      saveCategories();
+      renderKategori();
+      showToast('Kategori diubah.', 'success');
+    });
+    return;
+  }
+  if (action === 'hapus-kat') {
+    requireAdmin(() => {
+      if (!confirm('Hapus kategori "' + kat.nama + '" beserta semua itemnya?')) return;
+      categories = categories.filter(k => k.id !== katId);
+      saveCategories();
+      renderKategori();
+      showToast('Kategori dihapus.', 'info');
+    });
+    return;
+  }
+  if (action === 'edit-item') {
+    requireAdmin(() => {
+      const row = btn.closest('.item-row');
+      const iIdx = Number(row.dataset.itemIdx);
+      const baru = prompt('Nama item:', kat.items[iIdx]);
+      if (!baru || !baru.trim()) return;
+      kat.items[iIdx] = baru.trim();
+      saveCategories();
+      renderKategori();
+      showToast('Item diubah.', 'success');
+    });
+    return;
+  }
+  if (action === 'hapus-item') {
+    requireAdmin(() => {
+      const row = btn.closest('.item-row');
+      const iIdx = Number(row.dataset.itemIdx);
+      if (!confirm('Hapus item "' + kat.items[iIdx] + '"?')) return;
+      kat.items.splice(iIdx, 1);
+      saveCategories();
+      renderKategori();
+      showToast('Item dihapus.', 'info');
+    });
+    return;
+  }
+});
+
+/* Tombol Tambah Kategori */
+btnTambahKategori.addEventListener('click', () => {
+  requireAdmin(() => {
+    const nama = prompt('Nama kategori baru:');
+    if (!nama || !nama.trim()) return;
+    categories.push({ id: genId('ktg'), nama: nama.trim(), items: [] });
+    saveCategories();
+    renderKategori();
+    showToast('Kategori ditambahkan.', 'success');
+  });
+});
+
+/* ============================================================
+   ADMIN LOGIN (password 123456)
+   ============================================================ */
+function requireAdmin(callback) {
+  if (isAdmin) { callback(); return; }
+  pendingAdminAction = callback;
+  adminPassword.value = '';
+  adminOverlay.classList.add('show');
+  setTimeout(() => adminPassword.focus(), 200);
+}
+
+btnAdminCancel.addEventListener('click', () => {
+  adminOverlay.classList.remove('show');
+  pendingAdminAction = null;
+});
+btnAdminOk.addEventListener('click', () => {
+  if (adminPassword.value === ADMIN_PASSWORD) {
+    isAdmin = true;
+    adminOverlay.classList.remove('show');
+    showToast('Mode admin aktif (10 menit).', 'success');
+    // Auto keluar admin setelah 10 menit
+    setTimeout(() => { isAdmin = false; }, 10 * 60 * 1000);
+    const cb = pendingAdminAction;
+    pendingAdminAction = null;
+    if (cb) cb();
+  } else {
+    showToast('Password salah.', 'warn');
+    adminPassword.value = '';
+    adminPassword.focus();
+  }
+});
+adminPassword.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') btnAdminOk.click();
+  if (e.key === 'Escape') btnAdminCancel.click();
+});
+adminOverlay.addEventListener('click', (e) => {
+  if (e.target === adminOverlay) btnAdminCancel.click();
+});
+
+/* ============================================================
+   QUICK ACTIONS (Baik / Rusak semua shift)
+   ============================================================ */
+btnAllBaik.addEventListener('click', () => {
+  setAllCheckbox('baik');
+  showToast('Semua shift = Baik ✓', 'success');
+});
+btnAllRusak.addEventListener('click', () => {
+  setAllCheckbox('rusak');
+  showToast('Semua shift = Rusak ✗', 'warn');
+});
+btnKosongkan.addEventListener('click', () => {
+  kategoriList.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  saveDraft();
+  showToast('Checkbox dikosongkan.', 'info');
+});
+function setAllCheckbox(jenis) {
+  // Hapus centang lain di baris yang sama (Baik ↔ Rusak saling eksklusif)
+  kategoriList.querySelectorAll('input[data-jenis]').forEach(cb => {
+    cb.checked = (cb.dataset.jenis === jenis);
+  });
+  saveDraft();
+}
+
+/* Saling eksklusif Baik ↔ Rusak per (kategori, item, shift) */
+kategoriList.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('input[type="checkbox"][data-jenis]')) {
+    if (t.checked) {
+      // Matikan checkbox pasangan
+      const siblingJenis = t.dataset.jenis === 'baik' ? 'rusak' : 'baik';
+      const sel = `input[data-jenis="${siblingJenis}"][data-shift="${t.dataset.shift}"][data-kat="${t.dataset.kat}"][data-item="${t.dataset.item}"]`;
+      const paired = kategoriList.querySelector(sel);
+      if (paired) paired.checked = false;
+    }
+    saveDraft();
+  }
+  if (t.matches('textarea[data-ket]')) {
+    saveDraft();
+  }
+});
+kategoriList.addEventListener('input', (e) => {
+  if (e.target.matches('textarea[data-ket]')) saveDraft();
+});
+
+/* ============================================================
+   DRAFT (localStorage)
+   ============================================================ */
+function saveDraft() {
+  const user = getSession();
+  const items = [];
+  kategoriList.querySelectorAll('.kategori-block').forEach(block => {
+    const katId = block.dataset.kategori;
+    const kat = categories.find(k => k.id === katId);
+    if (!kat) return;
+    const itemData = kat.items.map((nama, iIdx) => {
+      const status = {};
+      ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
+        const cbBaik  = block.querySelector(`input[data-jenis="baik"][data-shift="${sh}"][data-item="${iIdx}"]`);
+        const cbRusak = block.querySelector(`input[data-jenis="rusak"][data-shift="${sh}"][data-item="${iIdx}"]`);
+        status[sh] = cbBaik && cbBaik.checked ? 'Baik'
+                   : cbRusak && cbRusak.checked ? 'Rusak'
+                   : '';
+      });
+      return { nama, status };
+    });
+    const ket = {};
+    ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
+      const ta = block.querySelector(`textarea[data-kat="${katId}"][data-shift="${sh}"]`);
+      ket[sh] = ta ? ta.value : '';
+    });
+    items.push({ katId, katNama: kat.nama, items: itemData, ket });
+  });
+
+  const draft = {
+    tanggal: tanggalInput.value,
+    gerbang: gerbangSelect.value,
+    shift:   shiftSelect.value,
+    nama:    user ? user.nama : '',
+    items
+  };
+  localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+}
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
+
+function applyDraftToDOM() {
+  const draft = loadDraft();
+  if (!draft) return;
+  // Terapkan ke checkbox & textarea berdasarkan struktur kategori saat ini
+  kategoriList.querySelectorAll('.kategori-block').forEach(block => {
+    const katId = block.dataset.kategori;
+    const katData = (draft.items || []).find(x => x.katId === katId || x.katNama === (categories.find(k=>k.id===katId)||{}).nama);
+    if (!katData) return;
+    (katData.items || []).forEach((it, iIdx) => {
+      ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
+        const val = it.status && it.status[sh];
+        const cbBaik  = block.querySelector(`input[data-jenis="baik"][data-shift="${sh}"][data-item="${iIdx}"]`);
+        const cbRusak = block.querySelector(`input[data-jenis="rusak"][data-shift="${sh}"][data-item="${iIdx}"]`);
+        if (cbBaik)  cbBaik.checked  = (val === 'Baik');
+        if (cbRusak) cbRusak.checked = (val === 'Rusak');
+      });
+    });
+    ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
+      const ta = block.querySelector(`textarea[data-kat="${katId}"][data-shift="${sh}"]`);
+      if (ta && katData.ket) ta.value = katData.ket[sh] || '';
+    });
+  });
+}
+
+/* ============================================================
+   INIT FORM MODE
+   ============================================================ */
+function initFormMode() {
+  const user = getSession();
+  if (!user || !user.nama) { window.location.href = 'index.html'; return; }
+
+  userName.textContent   = user.nama;
+  userAvatar.textContent = user.nama.charAt(0).toUpperCase();
+  namaInput.value        = user.nama;
+
+  loadCategories();
+  const draft = loadDraft();
+
+  if (draft && draft.nama === user.nama) {
+    tanggalInput.value = draft.tanggal || getTodayGMT8();
+    shiftSelect.value  = draft.shift   || autoShift(nowGMT8());
+    gerbangSelect.dataset.pending = draft.gerbang || '';
+  } else {
+    tanggalInput.value = getTodayGMT8();
+    shiftSelect.value  = autoShift(nowGMT8());
+  }
+
+  renderKategori();
+  loadGerbang().then(() => {
+    const pending = gerbangSelect.dataset.pending;
+    if (pending) {
+      const exists = Array.from(gerbangSelect.options).some(o => o.value === pending);
+      if (exists) gerbangSelect.value = pending;
+      delete gerbangSelect.dataset.pending;
+    }
+  });
+
+  [tanggalInput, gerbangSelect, shiftSelect].forEach(el => {
+    el.addEventListener('input', saveDraft);
+    el.addEventListener('change', saveDraft);
+  });
+}
+
+/* Back */
+btnBack.addEventListener('click', () => {
+  showToast('Data tersimpan otomatis. Kembali ke menu...', 'info', 1200);
+  setTimeout(() => { window.location.href = 'index.html'; }, 600);
+});
+
+/* Reset */
+btnReset.addEventListener('click', () => {
+  if (!confirm('Yakin mau reset semua isian? Data draft akan dihapus.')) return;
+  clearDraft();
+  resetFormToBlank();
+  showToast('Form sudah direset. Mulai baru!', 'info');
+});
+function resetFormToBlank() {
+  const user = getSession();
+  tanggalInput.value = getTodayGMT8();
+  shiftSelect.value  = autoShift(nowGMT8());
+  namaInput.value    = user ? user.nama : '';
+  gerbangSelect.selectedIndex = 0;
+  kategoriList.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  kategoriList.querySelectorAll('textarea[data-ket]').forEach(ta => ta.value = '');
+}
+
+/* ============================================================
+   COLLECT & VALIDATE
+   ============================================================ */
+function collectData() {
+  const items = [];
+  kategoriList.querySelectorAll('.kategori-block').forEach(block => {
+    const katId = block.dataset.kategori;
+    const kat = categories.find(k => k.id === katId);
+    if (!kat) return;
+    const itemData = kat.items.map((nama, iIdx) => {
+      const status = {};
+      ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
+        const cbBaik  = block.querySelector(`input[data-jenis="baik"][data-shift="${sh}"][data-item="${iIdx}"]`);
+        const cbRusak = block.querySelector(`input[data-jenis="rusak"][data-shift="${sh}"][data-item="${iIdx}"]`);
+        status[sh] = cbBaik && cbBaik.checked ? 'Baik'
+                   : cbRusak && cbRusak.checked ? 'Rusak'
+                   : '';
+      });
+      return { nama, status };
+    });
+    const ket = {};
+    ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
+      const ta = block.querySelector(`textarea[data-kat="${katId}"][data-shift="${sh}"]`);
+      ket[sh] = ta ? ta.value.trim() : '';
+    });
+    items.push({ katId, katNama: kat.nama, items: itemData, ket });
+  });
+
+  return {
+    tanggal: tanggalInput.value,
+    gerbang: gerbangSelect.value,
+    shift:   shiftSelect.value,
+    nama:    namaInput.value,
+    items
+  };
+}
+function validateForm(data) {
+  if (!data.tanggal) { showToast('Tanggal belum diisi', 'warn'); return false; }
+  if (!data.gerbang) { showToast('Gerbang belum dipilih', 'warn'); return false; }
+  if (!data.shift)   { showToast('Shift belum dipilih', 'warn'); return false; }
+  if (!data.nama)    { showToast('Nama belum ada, coba login ulang', 'warn'); return false; }
+  if (!data.items.length) { showToast('Belum ada kategori/item', 'warn'); return false; }
+  // Minimal 1 checkbox dicentang
+  let any = false;
+  data.items.forEach(k => {
+    k.items.forEach(it => {
+      ['Shift 1','Shift 2','Shift 3'].forEach(sh => { if (it.status[sh]) any = true; });
+    });
+  });
+  if (!any) { showToast('Centang minimal 1 status (Baik/Rusak).', 'warn'); return false; }
+  return true;
+}
+
+/* ============================================================
+   RENDER DOKUMEN CHECKLIST (preview cetak)
+   ============================================================ */
+function renderDocTo(target, data) {
+  const nowStr = formatTanggalID(data.tanggal);
+
+  // Susun baris tabel: header kategori → baris item dengan 3 kolom shift
+  let rowsHtml = '';
+  data.items.forEach(kat => {
+    rowsHtml += `<tr class="doc-kategori-row"><td colspan="8">${escapeHtml(kat.katNama)}</td></tr>`;
+    kat.items.forEach((it, iIdx) => {
+      const s1 = it.status['Shift 1'] || '';
+      const s2 = it.status['Shift 2'] || '';
+      const s3 = it.status['Shift 3'] || '';
+      const mark = (s) => s === 'Baik' ? '<span class="doc-check ok">✓</span>'
+                     : s === 'Rusak' ? '<span class="doc-check bad">✗</span>'
+                     : '';
+      rowsHtml += `
+        <tr>
+          <td class="no">${iIdx + 1}</td>
+          <td class="nama">${escapeHtml(it.nama)}</td>
+          <td class="status">${mark(s1)}</td>
+          <td class="status">${mark(s2)}</td>
+          <td class="status">${mark(s3)}</td>
+        </tr>
+      `;
+    });
+    // Baris keterangan per shift
+    rowsHtml += `
+      <tr>
+        <td colspan="2" style="font-style:italic;font-size:8px;">Keterangan ${escapeHtml(kat.katNama)}</td>
+        <td class="ket">${escapeHtml(kat.ket['Shift 1'] || '-')}</td>
+        <td class="ket">${escapeHtml(kat.ket['Shift 2'] || '-')}</td>
+        <td class="ket">${escapeHtml(kat.ket['Shift 3'] || '-')}</td>
+      </tr>
+    `;
+  });
+
+  target.innerHTML = `
+    <div class="doc">
+      <div class="doc-header">
+        <div class="doc-logo">
+          <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'" />
+        </div>
+        <div class="doc-title">
+          <div class="t1">CHECK LIST PENGENDALIAN PERALATAN, KELENGKAPAN KERJA</div>
+          <div class="t2">DAN KELENGKAPAN GARDU</div>
+          <div class="t3">KEPALA SHIFT PENGUMPUL TOL</div>
+        </div>
+        <div class="doc-meta">
+          <table>
+            <tr><td>No. Dok</td><td>: FO-OJT-01-18</td></tr>
+            <tr><td>Tgl Terbit</td><td>: 11 Juli 2014</td></tr>
+            <tr><td>No. Rev</td><td>: 00</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-info-bar">
+        <div><strong>Gerbang:</strong> ${escapeHtml(data.gerbang)}</div>
+        <div><strong>Tanggal:</strong> ${nowStr}</div>
+        <div><strong>${escapeHtml(data.shift)}</strong></div>
+      </div>
+
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th rowspan="2" style="width:28px;">NO</th>
+            <th rowspan="2" style="width:30%;">URAIAN</th>
+            <th colspan="3">KONDISI SAAT PEMERIKSAAN</th>
+          </tr>
+          <tr>
+            <th>SHIFT 1</th>
+            <th>SHIFT 2</th>
+            <th>SHIFT 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+
+      <div class="doc-sign">
+        <div class="sig-cell">
+          <div class="sig-role">KSPT SHIFT 1</div>
+          <div class="sig-space"></div>
+          <div>
+            <div class="sig-name">${escapeHtml(data.nama || '(.....................)')}</div>
+          </div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-role">KSPT SHIFT 2</div>
+          <div class="sig-space"></div>
+          <div>
+            <div class="sig-name">(.....................)</div>
+          </div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-role">KSPT SHIFT 3</div>
+          <div class="sig-space"></div>
+          <div>
+            <div class="sig-name">(.....................)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-footer">
+        <div>No. Rev. : 00</div>
+        <div>Tgl. Terbit : 11 Juli 2014</div>
+        <div>Dok : FO-OJT-01-18</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   PREVIEW & SUBMIT
+   ============================================================ */
+btnPreview.addEventListener('click', () => {
+  const data = collectData();
+  renderDocTo(docPreview, data);
+  previewOverlay.classList.add('show');
+});
+btnClosePreview.addEventListener('click', () => previewOverlay.classList.remove('show'));
+btnPrint.addEventListener('click', () => window.print());
+
+btnSubmit.addEventListener('click', () => {
+  const data = collectData();
+  if (!validateForm(data)) return;
+
+  // Ringkasan: hitung jumlah Baik/Rusak dari shift terpilih
+  const shiftAktif = data.shift;
+  let total = 0, baik = 0, rusak = 0, kosong = 0;
+  data.items.forEach(kat => {
+    kat.items.forEach(it => {
+      total++;
+      const s = it.status[shiftAktif] || '';
+      if (s === 'Baik') baik++;
+      else if (s === 'Rusak') rusak++;
+      else kosong++;
+    });
+  });
+
+  confirmSummary.innerHTML = `
+    <div><span>Tanggal</span><b>${escapeHtml(formatTanggalID(data.tanggal))}</b></div>
+    <div><span>Gerbang</span><b>${escapeHtml(data.gerbang)}</b></div>
+    <div><span>Shift (aktif)</span><b>${escapeHtml(shiftAktif)}</b></div>
+    <div><span>Total item</span><b>${total} item</b></div>
+    <div><span>Baik / Rusak / Kosong</span><b>${baik} / ${rusak} / ${kosong}</b></div>
+  `;
+  confirmOverlay.classList.add('show');
+});
+btnCancelConfirm.addEventListener('click', () => confirmOverlay.classList.remove('show'));
+confirmOverlay.addEventListener('click', (e) => {
+  if (e.target === confirmOverlay) confirmOverlay.classList.remove('show');
+});
+
+btnOkConfirm.addEventListener('click', () => {
+  confirmOverlay.classList.remove('show');
+  const data = collectData();
+
+  btnOkConfirm.disabled = true;
+  const originalText = btnOkConfirm.textContent;
+  btnOkConfirm.textContent = 'Mengirim...';
+
+  fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'saveChecklist', data })
+  })
+  .then(res => res.json())
+  .then(resp => {
+    btnOkConfirm.disabled = false;
+    btnOkConfirm.textContent = originalText;
+
+    if (!resp.success) {
+      showToast(resp.message || 'Gagal menyimpan checklist.', 'warn', 3400);
+      return;
+    }
+    clearDraft();
+    resetFormToBlank();
+    showToast('Checklist terkirim! Cek di menu "Lihat Laporan".', 'success', 3400);
+  })
+  .catch(err => {
+    console.error(err);
+    btnOkConfirm.disabled = false;
+    btnOkConfirm.textContent = originalText;
+    showToast('Tidak bisa terhubung ke server.', 'warn', 3200);
+  });
+});
+
+/* ============================================================
+   MODE VIEW — checklist.html?view=ID
+   ============================================================ */
+function initViewMode(id) {
+  formContainer.classList.add('hidden');
+  viewContainer.classList.remove('hidden');
+  pageTitle.textContent = 'Detail Checklist';
+  pageSubtitle.textContent = 'Mode baca-saja';
+  btnBack.style.display = 'none';
+
+  const user = getSession();
+  if (user && user.nama) {
+    userName.textContent   = user.nama;
+    userAvatar.textContent = user.nama.charAt(0).toUpperCase();
+  } else {
+    userName.textContent = 'Tamu';
+    userAvatar.textContent = '?';
+  }
+
+  viewDocContainer.innerHTML = '<em>Memuat laporan...</em>';
+
+  fetch(API_URL + '?action=checklistDetail&id=' + encodeURIComponent(id))
+    .then(res => res.json())
+    .then(resp => {
+      if (!resp.success || !resp.laporan) {
+        viewDocContainer.innerHTML = '<span style="color:var(--red);">Gagal memuat checklist: ' +
+          escapeHtml(resp.message || 'tidak ditemukan') + '</span>';
+        return;
+      }
+      const d = resp.laporan;
+      const data = {
+        tanggal: d.tanggal,
+        gerbang: d.gerbang,
+        shift:   d.shift,
+        nama:    d.nama,
+        items:   d.items || []
+      };
+      window.__viewData = data;
+      renderDocTo(viewDocContainer, data);
+    })
+    .catch(err => {
+      console.error(err);
+      viewDocContainer.innerHTML = '<span style="color:var(--red);">Tidak bisa terhubung ke server.</span>';
+    });
+}
+
+btnViewBack.addEventListener('click', () => { window.location.href = 'index.html'; });
+btnViewPrint.addEventListener('click', () => {
+  if (!window.__viewData) { showToast('Checklist belum siap dicetak.', 'warn'); return; }
+  const d = window.__viewData;
+  const safe = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+  const filename = `Checklist-${safe(d.gerbang)}-${safe(d.tanggal)}-${safe(d.shift)}`;
+  const oldTitle = document.title;
+  document.title = filename;
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { document.title = oldTitle; }, 800);
+  }, 150);
+});
+
+/* ============================================================
+   INIT — deteksi mode
+   ============================================================ */
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+  const viewId = params.get('view');
+  if (viewId) {
+    initViewMode(viewId);
+  } else {
+    initFormMode();
+  }
+})();
+</script>
+</body>
+</html>
