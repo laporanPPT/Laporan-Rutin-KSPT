@@ -790,18 +790,66 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-sign .sig-name { font-weight: 700; text-decoration: underline; margin-bottom: 2px; }
 
 /* Print */
+/* Print */
+@page {
+  size: A4 portrait;
+  margin: 10mm 8mm;
+}
 @media print {
-  body { background: #fff !important; }
+  html, body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .topbar, .tabs, .content, .login-card, .success-overlay,
-  .confirm-overlay, .toast-wrap, .modal-toolbar { display: none !important; }
+  .confirm-overlay, .toast-wrap, .modal-toolbar,
+  .report-filter, .report-type-picker, .page-head { display: none !important; }
+
+  /* Paksa semua overlay tersembunyi — kecuali reportModal */
   .modal-overlay {
-    position: static !important; display: block !important;
-    background: #fff !important; padding: 0 !important;
-    overflow: visible !important; backdrop-filter: none !important;
+    position: static !important;
+    display: none !important;
+    background: #fff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    backdrop-filter: none !important;
+  }
+  .modal-overlay#reportModal {
+    display: block !important;
   }
   .modal-card {
-    border: none; box-shadow: none; padding: 0;
-    font-size: 10.5px; max-width: none;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 9px !important;
+    max-width: none !important;
+    width: 100% !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  #reportModalDoc { display: block !important; }
+
+  /* Dokumen: rapat agar muat 1 halaman A4 */
+  .doc-header { margin-bottom: 4px !important; padding-bottom: 4px !important; }
+  .doc-logo img { width: 70px !important; max-height: 38px !important; }
+  .doc-title .t1 { font-size: 9px !important; }
+  .doc-title .t2 { font-size: 13px !important; }
+  .doc-info-bar { font-size: 8.5px !important; padding: 3px 6px !important; margin-bottom: 4px !important; }
+  .doc-table { font-size: 8px !important; }
+  .doc-table th, .doc-table td { padding: 2px 3px !important; }
+  .doc-traffic-title { font-size: 8.5px !important; padding: 2px !important; }
+  .doc-traffic-body { font-size: 8.5px !important; padding: 4px 6px !important; min-height: 18px !important; }
+  .doc-sign { gap: 6px !important; margin-top: 6px !important; font-size: 8px !important; }
+  .doc-sign .sig-cell { min-height: 90px !important; padding: 4px !important; }
+  .doc-sign .sig-space img { max-height: 28px !important; max-width: 90px !important; }
+
+  /* Mencegah baris terpotong di tengah halaman */
+  tr, .doc-header, .doc-info-bar, .doc-traffic-title, .doc-traffic-body {
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
 }
 
@@ -1696,12 +1744,25 @@ btnDownloadModal.addEventListener('click', () => {
   const d = activeModalData;
   const safe = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
   const filename = `${safe(d.gerbang)}-${safe(d.tanggal)}-${safe(d.shift)}`;
+
+  // Pastikan modal content sudah ter-render (kalau belum, render dulu)
+  if (!reportModalDoc.innerHTML.trim() || reportModalDoc.innerHTML.includes('Memuat')) {
+    renderReportDoc(d);
+  }
+
+  // Pastikan modal tetap terbuka (tidak di-close) → CSS print akan menampilkan modal
+  reportModal.classList.add('show');
+
   const oldTitle = document.title;
   document.title = filename;
-  setTimeout(() => {
-    window.print();
-    setTimeout(() => { document.title = oldTitle; }, 800);
-  }, 150);
+
+  // Tunggu 1 frame supaya layout reflow, lalu print
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => { document.title = oldTitle; }, 800);
+    }, 100);
+  });
 });
 
 /* Format tanggal: "Senin, 26-12-2026" (GMT+8)
