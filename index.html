@@ -710,14 +710,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   align-items: center; gap: 8px;
   border-bottom: 2.5px solid #000;
   padding-bottom: 10px; margin-bottom: 10px;
-  box-shadow: 0 1px 0 #000;  /* garis kedua tipis → kesan kop resmi */
+  box-shadow: 0 1px 0 #000;
 }
 .doc-logo {
   display: flex; flex-direction: column; align-items: center;
   font-size: 8px; text-align: center; color: #0b3b6f;
   font-weight: 600; line-height: 1.15;
 }
-/* Logo: tanpa mix-blend-mode — PNG transparan dari GitHub */
 .doc-logo img {
   width: 90px;
   max-height: 50px;
@@ -738,10 +737,9 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-info .lbl { font-weight: 700; width: 90px; }
 .doc-info .val { font-weight: 600; }
 
-/* Baris info gabungan: 1 kotak untuk Gerbang | Tanggal | Shift */
 .doc-info-bar {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;   /* 3 kolom sama lebar → tengah benar-benar di tengah */
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
   align-items: center;
   border: 1px solid #000;
@@ -789,8 +787,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-sign .sig-space img { max-height: 42px; max-width: 120px; object-fit: contain; background: transparent; }
 .doc-sign .sig-name { font-weight: 700; text-decoration: underline; margin-bottom: 2px; }
 
-/* Print */
-/* Print */
+/* Print — untuk index.html (modal Mutasi) */
 @page {
   size: A4 portrait;
   margin: 10mm 8mm;
@@ -807,7 +804,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .confirm-overlay, .toast-wrap, .modal-toolbar,
   .report-filter, .report-type-picker, .page-head { display: none !important; }
 
-  /* Paksa semua overlay tersembunyi — kecuali reportModal */
   .modal-overlay {
     position: static !important;
     display: none !important;
@@ -832,7 +828,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   }
   #reportModalDoc { display: block !important; }
 
-  /* Dokumen: rapat agar muat 1 halaman A4 */
   .doc-header { margin-bottom: 4px !important; padding-bottom: 4px !important; }
   .doc-logo img { width: 70px !important; max-height: 38px !important; }
   .doc-title .t1 { font-size: 9px !important; }
@@ -846,7 +841,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .doc-sign .sig-cell { min-height: 90px !important; padding: 4px !important; }
   .doc-sign .sig-space img { max-height: 28px !important; max-width: 90px !important; }
 
-  /* Mencegah baris terpotong di tengah halaman */
   tr, .doc-header, .doc-info-bar, .doc-traffic-title, .doc-traffic-body {
     page-break-inside: avoid;
     break-inside: avoid;
@@ -911,7 +905,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 
   .report-btn { font-size: 22px; padding: 12px 18px; }
 
-    .report-type-btn { font-size: 20px; padding: 10px 18px; }
+  .report-type-btn { font-size: 20px; padding: 10px 18px; }
   .report-filter {
     padding: 10px;
     gap: 6px;
@@ -1160,7 +1154,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
         </div>
         <h2>Dashboard segera hadir</h2>
         <p>Nanti di sini akan menampilkan statistik laporan, grafik per jenis laporan, dan ringkasan aktivitas.</p>
-        <span class="badge"><span class="badge-dot"></span>Menunggu konfigurasi 9 jenis laporan</span>
       </div>
     </section>
 
@@ -1170,7 +1163,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
         <p>Pilih jenis laporan, lalu filter sesuai kebutuhan.</p>
       </div>
 
-         <div class="report-type-picker" id="reportTypePicker">
+      <div class="report-type-picker" id="reportTypePicker">
         <button type="button" class="report-type-btn" data-jenis="Mutasi">📋 Mutasi KSPT</button>
         <button type="button" class="report-type-btn" data-jenis="Checklist">📋 Checklist KSPT</button>
       </div>
@@ -1212,11 +1205,10 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
       </div>
 
       <div class="placeholder-card" style="text-align:left;">
-         <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
           <a href="mutasi.html" class="report-btn">📋 Mutasi KSPT</a>
           <a href="checklist.html" class="report-btn">📋 Checklist KSPT</a>
         </div>
-        <span class="badge" style="margin-top:18px;"><span class="badge-dot"></span>8 jenis laporan lain menyusul</span>
       </div>
     </section>
   </main>
@@ -1674,7 +1666,7 @@ function renderReportDoc(d) {
       </div>
     </div>
 
-           <div class="doc-info-bar">
+    <div class="doc-info-bar">
       <div><strong>Gerbang:</strong> ${escapeHtml(d.gerbang)}</div>
       <div><strong>Hari/Tanggal:</strong> ${nowStr}</div>
       <div><strong>${escapeHtml(d.shift)}</strong></div>
@@ -1745,18 +1737,14 @@ btnDownloadModal.addEventListener('click', () => {
   const safe = (s) => String(s || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
   const filename = `${safe(d.gerbang)}-${safe(d.tanggal)}-${safe(d.shift)}`;
 
-  // Pastikan modal content sudah ter-render (kalau belum, render dulu)
   if (!reportModalDoc.innerHTML.trim() || reportModalDoc.innerHTML.includes('Memuat')) {
     renderReportDoc(d);
   }
-
-  // Pastikan modal tetap terbuka (tidak di-close) → CSS print akan menampilkan modal
   reportModal.classList.add('show');
 
   const oldTitle = document.title;
   document.title = filename;
 
-  // Tunggu 1 frame supaya layout reflow, lalu print
   requestAnimationFrame(() => {
     setTimeout(() => {
       window.print();
@@ -1765,8 +1753,7 @@ btnDownloadModal.addEventListener('click', () => {
   });
 });
 
-/* Format tanggal: "Senin, 26-12-2026" (GMT+8)
-   Input bisa 'YYYY-MM-DD' atau ISO '2026-12-26T...' */
+/* Format tanggal: "Senin, 26-Desember-2026" (GMT+8) */
 const HARI_ID   = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const BULAN_ID  = ['Januari','Februari','Maret','April','Mei','Juni',
                    'Juli','Agustus','September','Oktober','November','Desember'];
@@ -1775,17 +1762,13 @@ function formatTanggalID(iso) {
   if (!iso) return '-';
   let y, m, d;
   let s = String(iso).trim();
-
-  // Kalau ISO (ada 'T') → konversi ke GMT+8
   if (s.indexOf('T') > 0) {
     try {
       const dt = new Date(s);
       if (!isNaN(dt.getTime())) {
         const utc = dt.getTime() + dt.getTimezoneOffset() * 60000;
         const g8 = new Date(utc + 8 * 3600000);
-        y = g8.getFullYear();
-        m = g8.getMonth() + 1;
-        d = g8.getDate();
+        y = g8.getFullYear(); m = g8.getMonth() + 1; d = g8.getDate();
       } else {
         [y, m, d] = s.split('T')[0].split('-').map(Number);
       }
@@ -1793,19 +1776,13 @@ function formatTanggalID(iso) {
       [y, m, d] = s.split('T')[0].split('-').map(Number);
     }
   } else {
-    // Format 'YYYY-MM-DD'
     [y, m, d] = s.split('-').map(Number);
   }
-
   if (!y || !m || !d) return s;
-
-  // Cari nama hari (pakai Date objek GMT+8)
   const dObj = new Date(Date.UTC(y, m - 1, d));
-  const hari = HARI_ID[dObj.getUTCDay()];
-  const bln  = BULAN_ID[m - 1];
-
-  return `${hari}, ${String(d).padStart(2,'0')}-${bln}-${y}`;
+  return `${HARI_ID[dObj.getUTCDay()]}, ${String(d).padStart(2,'0')}-${BULAN_ID[m-1]}-${y}`;
 }
+
 [filterTanggal, filterGerbang, filterShift].forEach(el => {
   el.addEventListener('change', () => {
     if (activeJenis) loadLaporanList(activeJenis);
