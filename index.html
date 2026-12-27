@@ -1122,8 +1122,9 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
         <p>Pilih jenis laporan, lalu filter sesuai kebutuhan.</p>
       </div>
 
-      <div class="report-type-picker" id="reportTypePicker">
+            <div class="report-type-picker" id="reportTypePicker">
         <button type="button" class="report-type-btn" data-jenis="Mutasi">📋 Mutasi KSPT</button>
+        <button type="button" class="report-type-btn" data-jenis="Checklist">📋 Checklist KSPT</button>
       </div>
 
       <div id="reportContent" class="hidden">
@@ -1163,8 +1164,9 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
       </div>
 
       <div class="placeholder-card" style="text-align:left;">
-        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+               <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
           <a href="mutasi.html" class="report-btn">📋 Mutasi KSPT</a>
+          <a href="checklist.html" class="report-btn">📋 Checklist KSPT</a>
         </div>
         <span class="badge" style="margin-top:18px;"><span class="badge-dot"></span>8 jenis laporan lain menyusul</span>
       </div>
@@ -1541,23 +1543,38 @@ function renderLaporan(list) {
     return;
   }
   reportList.innerHTML = '';
+  const isChecklist = (activeJenis === 'Checklist');
   list.forEach(item => {
     const div = document.createElement('div');
     div.className = 'report-item';
-    div.innerHTML = `
-      <div class="report-item-main">${escapeHtml(item.gerbang || '-')} — ${escapeHtml(item.nama || '-')}</div>
-      <div class="report-item-pills">
-        <span class="report-pill">${escapeHtml(item.shift || '-')}</span>
-      </div>
-      <div class="report-item-sub">
-        ${escapeHtml(formatTanggalID(item.tanggal))} · ${item.jumlahDetail || 0} deskripsi
-      </div>
-    `;
-    div.addEventListener('click', () => openReportModal(item));
+    if (isChecklist) {
+      div.innerHTML = `
+        <div class="report-item-main">${escapeHtml(item.gerbang || '-')} — ${escapeHtml(item.nama || '-')}</div>
+        <div class="report-item-pills">
+          <span class="report-pill">${escapeHtml(item.shift || '-')}</span>
+        </div>
+        <div class="report-item-sub">
+          ${escapeHtml(formatTanggalID(item.tanggal))} · ${escapeHtml(item.ringkas || '')}
+        </div>
+      `;
+      div.addEventListener('click', () => {
+        window.location.href = 'checklist.html?view=' + encodeURIComponent(item.id);
+      });
+    } else {
+      div.innerHTML = `
+        <div class="report-item-main">${escapeHtml(item.gerbang || '-')} — ${escapeHtml(item.nama || '-')}</div>
+        <div class="report-item-pills">
+          <span class="report-pill">${escapeHtml(item.shift || '-')}</span>
+        </div>
+        <div class="report-item-sub">
+          ${escapeHtml(formatTanggalID(item.tanggal))} · ${item.jumlahDetail || 0} deskripsi
+        </div>
+      `;
+      div.addEventListener('click', () => openReportModal(item));
+    }
     reportList.appendChild(div);
   });
 }
-
 /* POPUP DETAIL */
 function openReportModal(item) {
   reportModalDoc.innerHTML = '<em>Memuat laporan...</em>';
