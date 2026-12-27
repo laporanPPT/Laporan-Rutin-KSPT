@@ -605,7 +605,8 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   word-break: break-word;
   overflow-wrap: anywhere;
   padding: 2px 3px;
-  height: auto;
+  height: 1px;              /* ← TRIK: paksa browser mengembang ikuti teks + rowspan */
+  min-height: 0;
 }
 .doc-kategori-row td {
   background: #d9d9d9; font-weight: 700;
@@ -699,7 +700,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .doc-table td.no { font-size: 5.5px !important; }
   .doc-table td.nama { font-size: 5.5px !important; }
   .doc-table td.status { font-size: 8px !important; }
-   .doc-table td.ket-cell {
+     .doc-table td.ket-cell {
     font-size: 5px !important;
     line-height: 1.1 !important;
     padding: 0.5px 2px !important;
@@ -708,7 +709,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
     vertical-align: top !important;
-    height: auto !important;
+    height: 1px !important;      /* ← TRIK: expand sesuai teks + rowspan */
     text-align: left !important;
   }
   .doc-kategori-row td { font-size: 6px !important; padding: 0.5px 2px !important; }
