@@ -208,25 +208,28 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-family: 'Caveat', cursive;
   font-size: 22px; font-weight: 700; color: var(--ink);
 }
-.kategori-actions { display: flex; gap: 6px; }
-.icon-btn {
-  width: 34px; height: 34px;
-  display: grid; place-items: center;
+.kategori-actions { display: flex; gap: 6px; align-items: center; }
+
+/* Tombol Kelola per kategori */
+.btn-kelola {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  font-family: 'Caveat', cursive;
+  font-size: 18px; font-weight: 700;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px 30px 12px 30px;
   background: var(--paper-card);
-  border: 2px solid var(--ink);
-  border-radius: 50% 45% 55% 50%;
+  color: var(--ink);
   box-shadow: 2px 2px 0 var(--ink);
-  cursor: pointer; color: var(--ink);
+  cursor: pointer;
   transition: all 0.15s ease;
 }
-.icon-btn:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); background: var(--yellow); }
-.icon-btn.danger { border-color: var(--red); color: var(--red); }
-.icon-btn.danger:hover { background: var(--red); color: #fff; }
-.icon-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.5; }
+.btn-kelola:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); background: var(--blue-soft); }
+.btn-kelola svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2.5; }
 
 .kategori-body { padding: 10px; }
 
-/* Item row — 1 shift: nama item + centang Baik / Rusak di kanan */
+/* Item row — ringkas: nomor | nama | checkbox Baik/Rusak */
 .item-row {
   display: grid;
   grid-template-columns: 28px 1fr auto;
@@ -240,7 +243,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   transition: all 0.15s ease;
 }
 .item-row:last-child { margin-bottom: 0; }
-.item-row:hover { transform: translate(-1px,-1px); box-shadow: 2px 2px 0 rgba(31,41,55,0.4); }
 .item-num {
   font-family: 'Caveat', cursive;
   font-size: 18px; font-weight: 700; color: var(--ink-soft);
@@ -251,9 +253,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   font-size: 16px; color: var(--ink);
   line-height: 1.3;
 }
-.item-status {
-  display: flex; align-items: center; gap: 10px;
-}
+.item-status { display: flex; align-items: center; gap: 10px; }
 .status-opt {
   display: inline-flex; align-items: center; gap: 5px;
   font-family: 'Patrick Hand', cursive;
@@ -271,11 +271,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .status-opt.rusak input[type="checkbox"] { accent-color: var(--red); }
 
-.item-actions { display: flex; gap: 4px; }
-.item-row .icon-btn { width: 28px; height: 28px; }
-.item-row .icon-btn svg { width: 13px; height: 13px; }
-
-/* Keterangan per kategori (1 kolom — shift ini saja) */
+/* Keterangan */
 .keterangan-box {
   margin-top: 10px;
   padding-top: 10px;
@@ -302,7 +298,6 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   border-color: var(--blue);
   box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
 }
-/* Tombol salin keterangan shift sebelumnya */
 .btn-salin-ket {
   display: inline-flex; align-items: center; gap: 5px;
   margin-top: 6px;
@@ -362,7 +357,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 .confirm-card {
-  width: 100%; max-width: 420px;
+  width: 100%; max-width: 460px;
   background: var(--paper-card);
   border: 2.5px solid var(--ink);
   border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
@@ -422,6 +417,65 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 }
 .confirm-btn.ok:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
 .confirm-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* === Kelola Kategori (modal panel) === */
+.kelola-list {
+  text-align: left;
+  max-height: 340px;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 14px;
+  padding: 8px;
+  margin-bottom: 16px;
+}
+.kelola-item {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px 20px 10px 20px;
+  margin-bottom: 6px;
+}
+.kelola-item:last-child { margin-bottom: 0; }
+.kelola-item-num {
+  font-family: 'Caveat', cursive;
+  font-size: 17px; font-weight: 700; color: var(--ink-soft); text-align: center;
+}
+.kelola-item-name {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 15px; color: var(--ink);
+}
+.kelola-item-actions { display: flex; gap: 4px; }
+.kelola-item .icon-btn { width: 30px; height: 30px; }
+.kelola-item .icon-btn svg { width: 14px; height: 14px; }
+
+.icon-btn {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: 50% 45% 55% 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer; color: var(--ink);
+  transition: all 0.15s ease;
+}
+.icon-btn:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); background: var(--yellow); }
+.icon-btn.danger { border-color: var(--red); color: var(--red); }
+.icon-btn.danger:hover { background: var(--red); color: #fff; }
+.icon-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.5; }
+
+.kelola-footer {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.kelola-footer .btn-kelola { flex: 1 1 auto; justify-content: center; }
+.kelola-footer .btn-kelola.danger {
+  background: #fff5f0; border-color: var(--red); color: var(--red);
+}
+.kelola-footer .btn-kelola.danger:hover { background: var(--red); color: #fff; }
 
 /* Toast */
 .toast-wrap {
@@ -486,7 +540,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .preview-toolbar button.close { background: var(--paper-card); }
 .preview-toolbar button:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
 
-/* === Dokumen Checklist === */
+/* Dokumen cetak */
 .doc {
   background: #fff; color: #000;
   font-family: Arial, Helvetica, sans-serif;
@@ -516,8 +570,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   gap: 8px; align-items: center;
   border: 1px solid #000;
   padding: 4px 8px; margin-bottom: 6px;
-  font-size: 10px;
-  background: #fff;
+  font-size: 10px; background: #fff;
 }
 .doc-info-bar > div { min-width: 0; overflow-wrap: anywhere; }
 .doc-info-bar > div:nth-child(1) { text-align: left; }
@@ -525,25 +578,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
 .doc-info-bar > div:nth-child(3) { text-align: right; }
 .doc-info-bar strong { font-weight: 700; }
 
-/* Tabel Checklist (3 shift di hasil cetak) */
-.doc-table {
-  width: 100%; border-collapse: collapse; font-size: 9px;
-  margin-bottom: 8px;
-}
-.doc-table th, .doc-table td {
-  border: 1px solid #000; padding: 3px 4px;
-  vertical-align: middle;
-}
-.doc-table th {
-  background: #d9d9d9; text-align: center; font-weight: 700;
-}
+.doc-table { width: 100%; border-collapse: collapse; font-size: 9px; margin-bottom: 8px; }
+.doc-table th, .doc-table td { border: 1px solid #000; padding: 3px 4px; vertical-align: middle; }
+.doc-table th { background: #d9d9d9; text-align: center; font-weight: 700; }
 .doc-table td.no { width: 28px; text-align: center; }
 .doc-table td.nama { width: 34%; }
 .doc-table td.status { width: 22%; text-align: center; }
-.doc-kategori-row td {
-  background: #efefef; font-weight: 700;
-  font-size: 10px; letter-spacing: 0.5px;
-}
+.doc-kategori-row td { background: #efefef; font-weight: 700; font-size: 10px; letter-spacing: 0.5px; }
 .doc-check { font-weight: 700; }
 .doc-check.ok { color: #1f2937; }
 .doc-check.bad { color: #c0392b; }
@@ -591,12 +632,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   .item-status { gap: 6px; }
   .status-opt { font-size: 13px; padding: 3px 4px; }
   .status-opt input[type="checkbox"] { width: 16px; height: 16px; }
-  .item-actions { flex-direction: column; gap: 3px; }
-  .item-row .icon-btn { width: 26px; height: 26px; }
 
   .quick-actions { padding: 8px; gap: 6px; }
   .btn-quick { font-size: 16px; padding: 6px 12px; }
   .quick-actions-label { font-size: 16px; }
+
+  .btn-kelola { font-size: 15px; padding: 5px 10px; }
+  .btn-kelola svg { width: 13px; height: 13px; }
 
   .toast-wrap { top: 10px; right: 10px; left: 10px; }
   .toast { min-width: 0; max-width: none; font-size: 16px; }
@@ -781,6 +823,25 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
   </div>
 </div>
 
+<!-- MODAL KELOLA KATEGORI (daftar item + tombol tambah/edit/hapus) -->
+<div class="confirm-overlay" id="kelolaOverlay">
+  <div class="confirm-card" style="max-width:480px; text-align:left;">
+    <div class="confirm-title" id="kelolaTitle" style="text-align:center;">Kelola Kategori</div>
+    <div class="confirm-msg" id="kelolaSubtitle" style="text-align:center; margin-bottom:12px;">Daftar item</div>
+
+    <div class="kelola-list" id="kelolaList"></div>
+
+    <div class="kelola-footer">
+      <button type="button" class="btn-kelola" id="btnKelolaTambahItem">➕ Tambah Item</button>
+      <button type="button" class="btn-kelola" id="btnKelolaEditKat">✎ Ganti Nama Kategori</button>
+      <button type="button" class="btn-kelola danger" id="btnKelolaHapusKat">🗑 Hapus Kategori</button>
+    </div>
+    <div class="confirm-actions" style="margin-top:16px;">
+      <button type="button" class="confirm-btn ok" id="btnKelolaClose" style="background:var(--yellow); color:var(--ink);">Selesai</button>
+    </div>
+  </div>
+</div>
+
 <!-- PREVIEW CETAK -->
 <div class="preview-overlay" id="previewOverlay">
   <div class="preview-wrap">
@@ -804,9 +865,9 @@ input, textarea, select { user-select: text; -webkit-user-select: text; font-fam
    3. KEY DRAFT       → const DRAFT_KEY
    4. PASSWORD ADMIN  → const ADMIN_PASSWORD
    5. KATEGORI DEFAULT → const DEFAULT_CATEGORIES
-   6. FORM: 1 shift saja (shift yang dipilih)
-   7. HASIL (Lihat Laporan): gabungan 3 shift dari tanggal+gerbang sama
-   8. Tombol "Salin Ket." di Shift 2/3 → ambil dari shift sebelumnya
+   6. Form: 1 shift. Hasil: 3 shift gabungan
+   7. Kelola (admin): per kategori → tombol "Kelola"
+      Modal berisi: daftar item + Tambah/Edit/Hapus Item + Ganti Nama/Hapus Kategori
    ============================================================================ */
 
 const API_URL        = 'https://script.google.com/macros/s/AKfycbx3Z4DUG9Bux3qOLgQNvAfmetZ_ez4erGFK8CpF_L0Jz261LH-I6G1GSHFeynSs80-Y/exec';
@@ -845,35 +906,18 @@ const DEFAULT_CATEGORIES = [
   {
     id: 'ktg-2', nama: 'PERLENGKAPAN KERJA',
     items: [
-      'Kartu Back Up',
-      'Mobile Reader',
-      'HT Motorolla',
-      'Mantel',
-      'Sepatu booth',
-      'HT Point To Point',
-      'Payung'
+      'Kartu Back Up','Mobile Reader','HT Motorolla','Mantel',
+      'Sepatu booth','HT Point To Point','Payung'
     ]
   },
   {
     id: 'ktg-3', nama: 'SARANA DAN PRASARANA',
     items: [
-      'Kursi Longbooth/Ruangan KSPT',
-      'Kusi Pul-Tol',
-      'Tempat Sampah Dalam Ruangan',
-      'Tempat Sampah Luar Ruangan',
-      'Lampu Emergency',
-      'GTO',
-      'Gardu Hybrid',
-      'AC Gardu',
-      'AC Longbooth & Ruangan Pul-Tol',
-      'Lampu Penerangan Ruangan',
-      'Lampu Penerangan Gerbang',
-      'Mantel Peralatan GTO',
-      'Mantel Peralatan TFI',
-      'Dispenser',
-      'Meja Gardu',
-      'Meja Longbooth/Ruangan',
-      'Webbing Sling'
+      'Kursi Longbooth/Ruangan KSPT','Kusi Pul-Tol','Tempat Sampah Dalam Ruangan',
+      'Tempat Sampah Luar Ruangan','Lampu Emergency','GTO','Gardu Hybrid',
+      'AC Gardu','AC Longbooth & Ruangan Pul-Tol','Lampu Penerangan Ruangan',
+      'Lampu Penerangan Gerbang','Mantel Peralatan GTO','Mantel Peralatan TFI',
+      'Dispenser','Meja Gardu','Meja Longbooth/Ruangan','Webbing Sling'
     ]
   }
 ];
@@ -909,6 +953,14 @@ const adminOverlay     = document.getElementById('adminOverlay');
 const adminPassword    = document.getElementById('adminPassword');
 const btnAdminCancel   = document.getElementById('btnAdminCancel');
 const btnAdminOk       = document.getElementById('btnAdminOk');
+const kelolaOverlay    = document.getElementById('kelolaOverlay');
+const kelolaTitle      = document.getElementById('kelolaTitle');
+const kelolaSubtitle   = document.getElementById('kelolaSubtitle');
+const kelolaList       = document.getElementById('kelolaList');
+const btnKelolaTambahItem = document.getElementById('btnKelolaTambahItem');
+const btnKelolaEditKat    = document.getElementById('btnKelolaEditKat');
+const btnKelolaHapusKat   = document.getElementById('btnKelolaHapusKat');
+const btnKelolaClose      = document.getElementById('btnKelolaClose');
 const previewOverlay   = document.getElementById('previewOverlay');
 const docPreview       = document.getElementById('docPreview');
 const btnClosePreview  = document.getElementById('btnClosePreview');
@@ -918,10 +970,9 @@ const toastWrap        = document.getElementById('toastWrap');
 let categories = [];
 let isAdmin = false;
 let pendingAdminAction = null;
+let kelolaKatId = null;   /* kategori yang sedang dikelola */
 
-/* ============================================================
-   SESSION
-   ============================================================ */
+/* SESSION */
 function getSession() {
   try {
     const raw = sessionStorage.getItem('kspt_user');
@@ -929,7 +980,7 @@ function getSession() {
   } catch { return null; }
 }
 
-/* Waktu GMT+8 & shift */
+/* Waktu GMT+8 */
 function nowGMT8() {
   const now = new Date();
   const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -990,7 +1041,6 @@ function showToast(message, type = 'success', duration = 2600) {
     toast.addEventListener('animationend', () => toast.remove(), { once: true });
   }, duration);
 }
-
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -998,9 +1048,7 @@ function escapeHtml(s) {
 }
 function escapeAttr(s) { return escapeHtml(s).replace(/`/g, '&#96;'); }
 
-/* ============================================================
-   KATEGORI (localStorage)
-   ============================================================ */
+/* KATEGORI (localStorage) */
 function loadCategories() {
   try {
     const raw = localStorage.getItem(CATS_KEY);
@@ -1016,9 +1064,7 @@ function saveCategories() {
 }
 function genId(prefix) { return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2,6); }
 
-/* ============================================================
-   GERBANG
-   ============================================================ */
+/* GERBANG */
 async function loadGerbang() {
   try {
     const res = await fetch(API_URL + '?action=gerbang');
@@ -1045,13 +1091,8 @@ function populateGerbang(list) {
 }
 
 /* ============================================================
-   RENDER KATEGORI (1 shift — hanya checkbox Baik/Rusak)
-   Checkbox:
-     data-jenis="baik"|"rusak"
-     data-kat="{katId}"
-     data-item="{iIdx}"
-   Keterangan:
-     textarea data-kat="{katId}"
+   RENDER KATEGORI (ringkas: tanpa tombol per item)
+   Setiap kategori punya 1 tombol "Kelola"
    ============================================================ */
 function renderKategori() {
   kategoriList.innerHTML = '';
@@ -1066,16 +1107,12 @@ function renderKategori() {
     head.innerHTML = `
       <div class="kategori-title">${escapeHtml(kat.nama)}</div>
       <div class="kategori-actions">
-        <button type="button" class="icon-btn" data-action="edit-kat" title="Edit kategori">
+        <button type="button" class="btn-kelola" data-action="kelola-kat" data-kat="${kat.id}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
-        </button>
-        <button type="button" class="icon-btn danger" data-action="hapus-kat" title="Hapus kategori">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-            <path d="M10 11v6M14 11v6"/>
-          </svg>
+          Kelola (${kat.items.length})
         </button>
       </div>
     `;
@@ -1101,32 +1138,10 @@ function renderKategori() {
             Rusak
           </label>
         </div>
-        <div class="item-actions">
-          <button type="button" class="icon-btn" data-action="edit-item" title="Edit item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-            </svg>
-          </button>
-          <button type="button" class="icon-btn danger" data-action="hapus-item" title="Hapus item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-              <path d="M10 11v6M14 11v6"/>
-            </svg>
-          </button>
-        </div>
       `;
       body.appendChild(itemRow);
     });
 
-    const tambahItemBtn = document.createElement('button');
-    tambahItemBtn.type = 'button';
-    tambahItemBtn.className = 'btn-quick';
-    tambahItemBtn.style.marginTop = '6px';
-    tambahItemBtn.dataset.action = 'tambah-item';
-    tambahItemBtn.innerHTML = '➕ Tambah Item';
-    body.appendChild(tambahItemBtn);
-
-    // Keterangan untuk shift aktif (1 kotak) + tombol salin dari shift sebelumnya
     const ketBox = document.createElement('div');
     ketBox.className = 'keterangan-box';
     ketBox.innerHTML = `
@@ -1150,30 +1165,30 @@ function renderKategori() {
   applyDraftToDOM();
 }
 
-/* ============================================================
-   Tombol Salin Keterangan dari Shift Sebelumnya
-   - Shift 1: disabled (tidak ada sebelumnya)
-   - Shift 2: salin dari Shift 1
-   - Shift 3: salin dari Shift 2
-   ============================================================ */
 function updateTombolSalin() {
   const curShift = shiftSelect.value;
   const disabled = (curShift === 'Shift 1');
   kategoriList.querySelectorAll('.btn-salin-ket').forEach(btn => {
     btn.disabled = disabled;
-    if (disabled) {
-      btn.title = 'Shift 1 tidak punya shift sebelumnya.';
-    } else {
-      btn.title = '';
-    }
+    btn.title = disabled ? 'Shift 1 tidak punya shift sebelumnya.' : '';
   });
 }
 
+/* ============================================================
+   HANDLER KLIK DI KATEGORI LIST
+   - kelola-kat → buka modal kelola
+   - salin-ket → salin keterangan dari shift sebelumnya
+   ============================================================ */
 kategoriList.addEventListener('click', async (e) => {
   const btn = e.target.closest('button');
   if (!btn) return;
 
-  // Tombol salin keterangan
+  if (btn.dataset.action === 'kelola-kat') {
+    const katId = btn.dataset.kat;
+    requireAdmin(() => openKelolaModal(katId));
+    return;
+  }
+
   if (btn.dataset.action === 'salin-ket') {
     const katId = btn.dataset.kat;
     const curShift = shiftSelect.value;
@@ -1193,10 +1208,7 @@ kategoriList.addEventListener('click', async (e) => {
         showToast('Lengkapi tanggal & gerbang dulu.', 'warn');
         btn.disabled = false; btn.innerHTML = origText; return;
       }
-      const params = new URLSearchParams({
-        action: 'checklistPrev',
-        tanggal, gerbang, shift: prevShift
-      });
+      const params = new URLSearchParams({ action: 'checklistPrev', tanggal, gerbang, shift: prevShift });
       const res = await fetch(API_URL + '?' + params.toString());
       const data = await res.json();
       if (!data.success || !data.laporan) {
@@ -1227,87 +1239,11 @@ kategoriList.addEventListener('click', async (e) => {
     }
     return;
   }
-
-  // Tombol edit/hapus kategori / item / tambah item
-  const action = btn.dataset.action;
-  const block = btn.closest('.kategori-block');
-  if (!block) return;
-  const katId = block.dataset.kategori;
-  const kat = categories.find(k => k.id === katId);
-  if (!kat) return;
-
-  if (action === 'tambah-item') {
-    requireAdmin(() => {
-      const nama = prompt('Nama item baru:');
-      if (!nama || !nama.trim()) return;
-      kat.items.push(nama.trim());
-      saveCategories();
-      renderKategori();
-      showToast('Item ditambahkan.', 'success');
-    });
-    return;
-  }
-  if (action === 'edit-kat') {
-    requireAdmin(() => {
-      const baru = prompt('Nama kategori baru:', kat.nama);
-      if (!baru || !baru.trim()) return;
-      kat.nama = baru.trim();
-      saveCategories();
-      renderKategori();
-      showToast('Kategori diubah.', 'success');
-    });
-    return;
-  }
-  if (action === 'hapus-kat') {
-    requireAdmin(() => {
-      if (!confirm('Hapus kategori "' + kat.nama + '" beserta semua itemnya?')) return;
-      categories = categories.filter(k => k.id !== katId);
-      saveCategories();
-      renderKategori();
-      showToast('Kategori dihapus.', 'info');
-    });
-    return;
-  }
-  if (action === 'edit-item') {
-    requireAdmin(() => {
-      const row = btn.closest('.item-row');
-      const iIdx = Number(row.dataset.itemIdx);
-      const baru = prompt('Nama item:', kat.items[iIdx]);
-      if (!baru || !baru.trim()) return;
-      kat.items[iIdx] = baru.trim();
-      saveCategories();
-      renderKategori();
-      showToast('Item diubah.', 'success');
-    });
-    return;
-  }
-  if (action === 'hapus-item') {
-    requireAdmin(() => {
-      const row = btn.closest('.item-row');
-      const iIdx = Number(row.dataset.itemIdx);
-      if (!confirm('Hapus item "' + kat.items[iIdx] + '"?')) return;
-      kat.items.splice(iIdx, 1);
-      saveCategories();
-      renderKategori();
-      showToast('Item dihapus.', 'info');
-    });
-    return;
-  }
 });
 
-/* Tambah kategori */
-btnTambahKategori.addEventListener('click', () => {
-  requireAdmin(() => {
-    const nama = prompt('Nama kategori baru:');
-    if (!nama || !nama.trim()) return;
-    categories.push({ id: genId('ktg'), nama: nama.trim(), items: [] });
-    saveCategories();
-    renderKategori();
-    showToast('Kategori ditambahkan.', 'success');
-  });
-});
-
-/* Admin login */
+/* ============================================================
+   ADMIN LOGIN
+   ============================================================ */
 function requireAdmin(callback) {
   if (isAdmin) { callback(); return; }
   pendingAdminAction = callback;
@@ -1342,7 +1278,141 @@ adminOverlay.addEventListener('click', (e) => {
   if (e.target === adminOverlay) btnAdminCancel.click();
 });
 
-/* Quick actions */
+/* ============================================================
+   MODAL KELOLA KATEGORI
+   ============================================================ */
+function openKelolaModal(katId) {
+  const kat = categories.find(k => k.id === katId);
+  if (!kat) return;
+  kelolaKatId = katId;
+  kelolaTitle.textContent = 'Kelola: ' + kat.nama;
+  kelolaSubtitle.textContent = 'Daftar item (' + kat.items.length + ')';
+  renderKelolaList();
+  kelolaOverlay.classList.add('show');
+}
+function renderKelolaList() {
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
+  kelolaTitle.textContent = 'Kelola: ' + kat.nama;
+  kelolaSubtitle.textContent = 'Daftar item (' + kat.items.length + ')';
+  kelolaList.innerHTML = '';
+  if (!kat.items.length) {
+    kelolaList.innerHTML = '<div style="text-align:center; font-family:Caveat,cursive; font-size:18px; color:var(--ink-soft); padding:16px;">Belum ada item. Klik "Tambah Item".</div>';
+    return;
+  }
+  kat.items.forEach((itemName, iIdx) => {
+    const div = document.createElement('div');
+    div.className = 'kelola-item';
+    div.innerHTML = `
+      <div class="kelola-item-num">${iIdx + 1}</div>
+      <div class="kelola-item-name">${escapeHtml(itemName)}</div>
+      <div class="kelola-item-actions">
+        <button type="button" class="icon-btn" data-kelola="edit-item" data-idx="${iIdx}" title="Edit item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn danger" data-kelola="hapus-item" data-idx="${iIdx}" title="Hapus item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6M14 11v6"/>
+          </svg>
+        </button>
+      </div>
+    `;
+    kelolaList.appendChild(div);
+  });
+}
+
+kelolaList.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const action = btn.dataset.kelola;
+  const idx = Number(btn.dataset.idx);
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
+
+  if (action === 'edit-item') {
+    const baru = prompt('Nama item:', kat.items[idx]);
+    if (!baru || !baru.trim()) return;
+    kat.items[idx] = baru.trim();
+    saveCategories();
+    renderKelolaList();
+    renderKategori();
+    showToast('Item diubah.', 'success');
+  }
+  if (action === 'hapus-item') {
+    if (!confirm('Hapus item "' + kat.items[idx] + '"?')) return;
+    kat.items.splice(idx, 1);
+    saveCategories();
+    renderKelolaList();
+    renderKategori();
+    showToast('Item dihapus.', 'info');
+  }
+});
+
+btnKelolaTambahItem.addEventListener('click', () => {
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
+  const nama = prompt('Nama item baru:');
+  if (!nama || !nama.trim()) return;
+  kat.items.push(nama.trim());
+  saveCategories();
+  renderKelolaList();
+  renderKategori();
+  showToast('Item ditambahkan.', 'success');
+});
+
+btnKelolaEditKat.addEventListener('click', () => {
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
+  const baru = prompt('Nama kategori baru:', kat.nama);
+  if (!baru || !baru.trim()) return;
+  kat.nama = baru.trim();
+  saveCategories();
+  renderKelolaList();
+  renderKategori();
+  showToast('Nama kategori diubah.', 'success');
+});
+
+btnKelolaHapusKat.addEventListener('click', () => {
+  const kat = categories.find(k => k.id === kelolaKatId);
+  if (!kat) return;
+  if (!confirm('Hapus kategori "' + kat.nama + '" beserta semua itemnya?')) return;
+  categories = categories.filter(k => k.id !== kelolaKatId);
+  saveCategories();
+  kelolaOverlay.classList.remove('show');
+  renderKategori();
+  showToast('Kategori dihapus.', 'info');
+});
+
+btnKelolaClose.addEventListener('click', () => {
+  kelolaOverlay.classList.remove('show');
+  kelolaKatId = null;
+});
+kelolaOverlay.addEventListener('click', (e) => {
+  if (e.target === kelolaOverlay) {
+    kelolaOverlay.classList.remove('show');
+    kelolaKatId = null;
+  }
+});
+
+/* Tombol Tambah Kategori (di luar modal) */
+btnTambahKategori.addEventListener('click', () => {
+  requireAdmin(() => {
+    const nama = prompt('Nama kategori baru:');
+    if (!nama || !nama.trim()) return;
+    const newId = genId('ktg');
+    categories.push({ id: newId, nama: nama.trim(), items: [] });
+    saveCategories();
+    renderKategori();
+    showToast('Kategori ditambahkan. Klik "Kelola" untuk menambah item.', 'success');
+  });
+});
+
+/* ============================================================
+   QUICK ACTIONS
+   ============================================================ */
 btnAllBaik.addEventListener('click', () => {
   setAllCheckbox('baik');
   showToast('Semua item = Baik ✓', 'success');
@@ -1363,7 +1433,7 @@ function setAllCheckbox(jenis) {
   saveDraft();
 }
 
-/* Saling eksklusif Baik ↔ Rusak per item */
+/* Saling eksklusif Baik ↔ Rusak */
 kategoriList.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches('input[type="checkbox"][data-jenis]')) {
@@ -1379,17 +1449,13 @@ kategoriList.addEventListener('change', (e) => {
 kategoriList.addEventListener('input', (e) => {
   if (e.target.matches('textarea[data-ket]')) saveDraft();
 });
-
-/* Saat ganti shift → update tombol salin */
 shiftSelect.addEventListener('change', () => {
   updateTombolSalin();
   saveDraft();
 });
 
 /* ============================================================
-   DRAFT (localStorage) — 1 shift
-   Format items:
-   [{ katId, katNama, items:[{nama, status:'Baik'|'Rusak'|''}], ket: '' }]
+   DRAFT
    ============================================================ */
 function saveDraft() {
   const user = getSession();
@@ -1429,9 +1495,7 @@ function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
 function applyDraftToDOM() {
   const draft = loadDraft();
   if (!draft) return;
-  // Hanya terapkan kalau shift di draft = shift sekarang
   if (draft.shift && draft.shift !== shiftSelect.value) return;
-
   kategoriList.querySelectorAll('.kategori-block').forEach(block => {
     const katId = block.dataset.kategori;
     const katNama = (categories.find(k => k.id === katId) || {}).nama;
@@ -1510,7 +1574,7 @@ function resetFormToBlank() {
 }
 
 /* ============================================================
-   COLLECT & VALIDATE (1 shift)
+   COLLECT & VALIDATE
    ============================================================ */
 function collectData() {
   const items = [];
@@ -1549,9 +1613,7 @@ function validateForm(data) {
 }
 
 /* ============================================================
-   RENDER DOKUMEN CHECKLIST — 3 SHIFT (hasil cetak)
-   Data gabungan (dari backend ?action=checklistDetail&id=...):
-   - items: [{ katId, katNama, items:[{nama}], status: {'Shift 1':'Baik'|'Rusak'|'', ...}, ket: {'Shift 1':'...', ...} }]
+   RENDER DOKUMEN — 3 SHIFT
    ============================================================ */
 function renderDocTo(target, data) {
   const nowStr = formatTanggalID(data.tanggal);
@@ -1626,9 +1688,7 @@ function renderDocTo(target, data) {
             <th>SHIFT 3</th>
           </tr>
         </thead>
-        <tbody>
-          ${rowsHtml}
-        </tbody>
+        <tbody>${rowsHtml}</tbody>
       </table>
 
       <div class="doc-sign">
@@ -1669,37 +1729,6 @@ function renderDocTo(target, data) {
    ============================================================ */
 btnPreview.addEventListener('click', () => {
   const data = collectData();
-  // Susun data untuk renderDocTo (status per shift — hanya 1 shift terisi = shift aktif)
-  const nowShift = data.shift;
-  const combinedItems = data.items.map(kat => {
-    const status = {};
-    const ket = {};
-    ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
-      status[sh] = '';
-      ket[sh] = '';
-    });
-    kat.items.forEach(it => {
-      status[nowShift] = status[nowShift]; // placeholder
-    });
-    // Susun status per shift sesuai data form
-    const itemsForRender = kat.items.map(it => {
-      const st = {};
-      st[nowShift] = it.status || '';
-      return { nama: it.nama, status: st };
-    });
-    ket[nowShift] = kat.ket || '';
-    return {
-      katId: kat.katId,
-      katNama: kat.katNama,
-      items: itemsForRender.map(it => ({
-        nama: it.nama,
-        status: { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'', [nowShift]: it.status[nowShift] }
-      })),
-      ket
-    };
-  });
-
-  // Panggil server untuk ambil data 3 shift (jika ada) — kalau tidak ada, tampilkan data lokal saja
   renderPreview3Shift(data);
 });
 btnClosePreview.addEventListener('click', () => previewOverlay.classList.remove('show'));
@@ -1708,32 +1737,24 @@ btnPrint.addEventListener('click', () => window.print());
 async function renderPreview3Shift(data) {
   docPreview.innerHTML = '<em>Memuat data 3 shift...</em>';
   previewOverlay.classList.add('show');
-
-  // Ambil gabungan 3 shift dari server (untuk tanggal+gerbang sama)
   try {
-    const params = new URLSearchParams({
-      action: 'checklistGrup',
-      tanggal: data.tanggal,
-      gerbang: data.gerbang
-    });
+    const params = new URLSearchParams({ action: 'checklistGrup', tanggal: data.tanggal, gerbang: data.gerbang });
     const res = await fetch(API_URL + '?' + params.toString());
     const resp = await res.json();
     if (resp.success && resp.grup) {
-      // Gabungkan: data lokal (shift sekarang) + data dari server (shift lain)
-      const merged = mergeGrupChecklist(resp.grup, data);
+      const merged = mergeGrupChecklist(resp.grup, resp.namaShift || {}, data);
       renderDocTo(docPreview, merged);
       window.__previewData = merged;
     } else {
-      // Fallback: tampilkan data lokal saja
-      const fallback = buildSingleShiftDoc(data);
-      renderDocTo(docPreview, fallback);
-      window.__previewData = fallback;
+      const fb = buildSingleShiftDoc(data);
+      renderDocTo(docPreview, fb);
+      window.__previewData = fb;
     }
   } catch (err) {
     console.error(err);
-    const fallback = buildSingleShiftDoc(data);
-    renderDocTo(docPreview, fallback);
-    window.__previewData = fallback;
+    const fb = buildSingleShiftDoc(data);
+    renderDocTo(docPreview, fb);
+    window.__previewData = fb;
   }
 }
 
@@ -1742,8 +1763,7 @@ function buildSingleShiftDoc(data) {
     const ket = { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' };
     ket[data.shift] = kat.ket || '';
     return {
-      katId: kat.katId,
-      katNama: kat.katNama,
+      katId: kat.katId, katNama: kat.katNama,
       items: kat.items.map(it => {
         const st = { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' };
         st[data.shift] = it.status || '';
@@ -1754,22 +1774,11 @@ function buildSingleShiftDoc(data) {
   });
   const namaShift = { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' };
   namaShift[data.shift] = data.nama;
-  return {
-    tanggal: data.tanggal,
-    gerbang: data.gerbang,
-    shift:   data.shift,
-    nama:    data.nama,
-    items,
-    namaShift
-  };
+  return { tanggal: data.tanggal, gerbang: data.gerbang, shift: data.shift, nama: data.nama, items, namaShift };
 }
 
-/* Gabungkan data server (per shift) + data lokal (shift sekarang) */
-function mergeGrupChecklist(grup, localData) {
-  // grup = { 'Shift 1': itemsArr, 'Shift 2': itemsArr, 'Shift 3': itemsArr }
-  // itemsArr: [{ katId, katNama, items:[{nama, status}], ket }]
-  const katMap = {}; // key: katNama → { katId, katNama, itemsMap: {itemNama: {nama, status:{}}, ket:{} } }
-
+function mergeGrupChecklist(grup, namaShiftSrv, localData) {
+  const katMap = {};
   function ensureKat(katId, katNama) {
     if (!katMap[katNama]) katMap[katNama] = { katId, katNama, itemsMap: {}, ket: { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' } };
     return katMap[katNama];
@@ -1778,8 +1787,6 @@ function mergeGrupChecklist(grup, localData) {
     if (!katObj.itemsMap[namaItem]) katObj.itemsMap[namaItem] = { nama: namaItem, status: { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' } };
     return katObj.itemsMap[namaItem];
   }
-
-  // Masukkan dari data server
   ['Shift 1','Shift 2','Shift 3'].forEach(sh => {
     const arr = (grup && grup[sh]) || [];
     arr.forEach(kat => {
@@ -1791,8 +1798,6 @@ function mergeGrupChecklist(grup, localData) {
       kObj.ket[sh] = kat.ket || '';
     });
   });
-
-  // Timpa dengan data lokal (shift sekarang lebih baru)
   const curShift = localData.shift;
   localData.items.forEach(kat => {
     const kObj = ensureKat(kat.katId, kat.katNama);
@@ -1802,28 +1807,14 @@ function mergeGrupChecklist(grup, localData) {
     });
     kObj.ket[curShift] = kat.ket || '';
   });
-
-  // Susun kembali ke array
   const items = Object.values(katMap).map(k => ({
-    katId: k.katId,
-    katNama: k.katNama,
-    items: Object.values(k.itemsMap),
-    ket: k.ket
+    katId: k.katId, katNama: k.katNama,
+    items: Object.values(k.itemsMap), ket: k.ket
   }));
-
-  // Nama shift (dari server + lokal)
   const namaShift = { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' };
-  if (grup && grup.namaShift) Object.assign(namaShift, grup.namaShift);
+  if (namaShiftSrv) Object.assign(namaShift, namaShiftSrv);
   namaShift[curShift] = localData.nama;
-
-  return {
-    tanggal: localData.tanggal,
-    gerbang: localData.gerbang,
-    shift:   curShift,
-    nama:    localData.nama,
-    items,
-    namaShift
-  };
+  return { tanggal: localData.tanggal, gerbang: localData.gerbang, shift: curShift, nama: localData.nama, items, namaShift };
 }
 
 /* Submit */
@@ -1832,14 +1823,12 @@ btnSubmit.addEventListener('click', () => {
   if (!validateForm(data)) return;
 
   let total = 0, baik = 0, rusak = 0, kosong = 0;
-  data.items.forEach(kat => {
-    kat.items.forEach(it => {
-      total++;
-      if (it.status === 'Baik') baik++;
-      else if (it.status === 'Rusak') rusak++;
-      else kosong++;
-    });
-  });
+  data.items.forEach(kat => kat.items.forEach(it => {
+    total++;
+    if (it.status === 'Baik') baik++;
+    else if (it.status === 'Rusak') rusak++;
+    else kosong++;
+  }));
 
   confirmSummary.innerHTML = `
     <div><span>Tanggal</span><b>${escapeHtml(formatTanggalID(data.tanggal))}</b></div>
@@ -1889,7 +1878,7 @@ btnOkConfirm.addEventListener('click', () => {
 });
 
 /* ============================================================
-   MODE VIEW — checklist.html?view=ID (tampil 3 shift)
+   MODE VIEW — checklist.html?view=ID
    ============================================================ */
 function initViewMode(id) {
   formContainer.classList.add('hidden');
@@ -1918,14 +1907,9 @@ function initViewMode(id) {
         return;
       }
       const d = resp.laporan;
-      // d.items sudah berupa struktur per kategori: [{katId, katNama, items:[{nama, status:{'Shift 1':'Baik'|...}}], ket:{...}}]
-      // plus namaShift dari server (opsional)
       const data = {
-        tanggal: d.tanggal,
-        gerbang: d.gerbang,
-        shift:   d.shift,
-        nama:    d.nama,
-        items:   d.items || [],
+        tanggal: d.tanggal, gerbang: d.gerbang, shift: d.shift, nama: d.nama,
+        items: d.items || [],
         namaShift: d.namaShift || { 'Shift 1':'', 'Shift 2':'', 'Shift 3':'' }
       };
       window.__viewData = data;
@@ -1954,11 +1938,8 @@ btnViewPrint.addEventListener('click', () => {
 (function init() {
   const params = new URLSearchParams(window.location.search);
   const viewId = params.get('view');
-  if (viewId) {
-    initViewMode(viewId);
-  } else {
-    initFormMode();
-  }
+  if (viewId) initViewMode(viewId);
+  else initFormMode();
 })();
 </script>
 </body>
