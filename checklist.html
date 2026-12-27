@@ -1189,7 +1189,7 @@ kategoriList.addEventListener('click', async (e) => {
     return;
   }
 
-  if (btn.dataset.action === 'salin-ket') {
+   if (btn.dataset.action === 'salin-ket') {
     const katId = btn.dataset.kat;
     const curShift = shiftSelect.value;
     const prevShift = curShift === 'Shift 2' ? 'Shift 1'
@@ -1208,26 +1208,47 @@ kategoriList.addEventListener('click', async (e) => {
         showToast('Lengkapi tanggal & gerbang dulu.', 'warn');
         btn.disabled = false; btn.innerHTML = origText; return;
       }
+
+      // Ambil data checklist shift sebelumnya
+      // Cocokkan: tanggal + gerbang + shift = prevShift
       const params = new URLSearchParams({ action: 'checklistPrev', tanggal, gerbang, shift: prevShift });
       const res = await fetch(API_URL + '?' + params.toString());
       const data = await res.json();
+
       if (!data.success || !data.laporan) {
-        showToast('Data shift sebelumnya belum ada.', 'warn');
+        showToast('Belum ada data ' + prevShift + ' untuk ' + gerbang + ' tanggal ini.', 'warn', 3200);
         btn.disabled = false; btn.innerHTML = origText; return;
       }
+
       const prevItems = data.laporan.items || [];
-      const katPrev = prevItems.find(k => k.katNama === (categories.find(c=>c.id===katId)||{}).nama)
-                  || prevItems.find(k => k.katId === katId);
-      const ketPrev = katPrev && katPrev.ket ? (katPrev.ket || '') : '';
+      // Cari kategori yang cocok: utamakan by katNama, fallback by katId
+      const curKat = categories.find(c => c.id === katId);
+      const curKatNama = curKat ? curKat.nama : '';
+      const katPrev = prevItems.find(k => String(k.katNama || '').trim() === curKatNama)
+                   || prevItems.find(k => k.katId === katId);
+
+      // Ambil keterangan — PASTIKAN string
+      let ketPrev = '';
+      if (katPrev) {
+        if (typeof katPrev.ket === 'string') {
+          ketPrev = katPrev.ket;
+        } else if (katPrev.ket && typeof katPrev.ket === 'object') {
+          // Fallback untuk data lama yang masih berbentuk object { 'Shift 1': '...', ... }
+          ketPrev = String(katPrev.ket[prevShift] || '');
+        }
+      }
+      ketPrev = ketPrev.trim();
+
       if (!ketPrev) {
-        showToast('Keterangan shift sebelumnya kosong.', 'info');
+        showToast('Keterangan ' + prevShift + ' kosong untuk kategori ini.', 'info', 3000);
         btn.disabled = false; btn.innerHTML = origText; return;
       }
+
       const ta = kategoriList.querySelector(`textarea[data-kat="${katId}"]`);
       if (ta) {
         ta.value = ketPrev;
         saveDraft();
-        showToast('Keterangan disalin dari ' + prevShift + '.', 'success');
+        showToast(`Keterangan disalin dari ${prevShift} (${gerbang}).`, 'success', 3000);
       }
     } catch (err) {
       console.error(err);
