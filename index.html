@@ -1522,10 +1522,14 @@ function renderDocPreview(shiftData, meta) {
       </tbody>
     </table>
 
-    <div class="doc-sign">
+        <div class="doc-sign">
       <div class="sig-cell">
         <div class="sig-role">Mengetahui,</div>
-        <div class="sig-space"></div>
+        <div class="sig-space">
+          ${meta.ttdMengetahui
+            ? `<img src="${escapeAttr(meta.ttdMengetahui)}" alt="TTD Mengetahui" onerror="this.style.display='none'" />`
+            : ''}
+        </div>
         <div>
           <div class="sig-name">Bambang Haryanto</div>
           <div>Head Of Toll Gate Operation</div>
@@ -1533,7 +1537,11 @@ function renderDocPreview(shiftData, meta) {
       </div>
       <div class="sig-cell">
         <div class="sig-role">KSPT Shift 1</div>
-        <div class="sig-space"></div>
+        <div class="sig-space">
+          ${shiftData['Shift 1']?.ttd
+            ? `<img src="${escapeAttr(shiftData['Shift 1'].ttd)}" alt="TTD Shift 1" onerror="this.style.display='none'" />`
+            : ''}
+        </div>
         <div>
           <div class="sig-name">${escapeHtml(shiftData['Shift 1']?.nama || '(.................)')}</div>
           <div>KSPT</div>
@@ -1541,7 +1549,11 @@ function renderDocPreview(shiftData, meta) {
       </div>
       <div class="sig-cell">
         <div class="sig-role">KSPT Shift 2</div>
-        <div class="sig-space"></div>
+        <div class="sig-space">
+          ${shiftData['Shift 2']?.ttd
+            ? `<img src="${escapeAttr(shiftData['Shift 2'].ttd)}" alt="TTD Shift 2" onerror="this.style.display='none'" />`
+            : ''}
+        </div>
         <div>
           <div class="sig-name">${escapeHtml(shiftData['Shift 2']?.nama || '(.................)')}</div>
           <div>KSPT</div>
@@ -1552,7 +1564,11 @@ function renderDocPreview(shiftData, meta) {
     <div class="doc-sign" style="margin-top:4px;">
       <div class="sig-cell">
         <div class="sig-role">KSPT Shift 3</div>
-        <div class="sig-space"></div>
+        <div class="sig-space">
+          ${shiftData['Shift 3']?.ttd
+            ? `<img src="${escapeAttr(shiftData['Shift 3'].ttd)}" alt="TTD Shift 3" onerror="this.style.display='none'" />`
+            : ''}
+        </div>
         <div>
           <div class="sig-name">${escapeHtml(shiftData['Shift 3']?.nama || '(.................)')}</div>
           <div>KSPT</div>
